@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import CocktailDetailSheet from './components/CocktailDetailSheet';
+import AboutSheet from './components/AboutSheet';
 import type { Cocktail } from './types/cocktail';
 
 function App() {
@@ -12,6 +13,8 @@ function App() {
   const [debouncedQuery, setDebouncedQuery] = useState('');
   const [selectedCocktail, setSelectedCocktail] = useState<Cocktail | null>(null);
   const [showAgeGate, setShowAgeGate] = useState(false);
+  const [showMenu, setShowMenu] = useState(false);
+  const [showAbout, setShowAbout] = useState(false);
 
   useEffect(() => {
     const fadeTimer = window.setTimeout(() => {
@@ -85,6 +88,27 @@ function App() {
     }
   }, [showAgeGate]);
 
+  useEffect(() => {
+    if (showAbout) {
+      document.body.style.overflow = 'hidden';
+      return () => {
+        document.body.style.overflow = '';
+      };
+    }
+  }, [showAbout]);
+
+  useEffect(() => {
+    function handleWindowClick() {
+      setShowMenu(false);
+    }
+
+    if (!showMenu) return;
+    window.addEventListener('click', handleWindowClick);
+    return () => {
+      window.removeEventListener('click', handleWindowClick);
+    };
+  }, [showMenu]);
+
   function handleConfirmAdult() {
     window.localStorage.setItem('dashool_age_verified', 'true');
     setShowAgeGate(false);
@@ -121,6 +145,45 @@ function App() {
             <span className='text-[#f4af25]'>D</span>
             <span className='text-white'>ashool</span>
           </h1>
+          <div className='relative'>
+            <button
+              type='button'
+              aria-label='Open menu'
+              onClick={(event) => {
+                event.stopPropagation();
+                setShowMenu((prev) => !prev);
+              }}
+              className='flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-white/5 text-white/80'>
+              <svg
+                viewBox='0 0 24 24'
+                fill='none'
+                xmlns='http://www.w3.org/2000/svg'
+                className='h-5 w-5'>
+                <path
+                  d='M4 7H20M4 12H20M4 17H20'
+                  stroke='currentColor'
+                  strokeWidth='1.8'
+                  strokeLinecap='round'
+                />
+              </svg>
+            </button>
+
+            {showMenu && (
+              <div
+                className='absolute right-0 top-12 min-w-32 rounded-xl border border-white/15 bg-[#1a1a1a] py-1 shadow-lg'
+                onClick={(event) => event.stopPropagation()}>
+                <button
+                  type='button'
+                  onClick={() => {
+                    setShowMenu(false);
+                    setShowAbout(true);
+                  }}
+                  className='block w-full px-4 py-2 text-left text-sm text-white/90 hover:bg-white/10'>
+                  About
+                </button>
+              </div>
+            )}
+          </div>
         </header>
 
         <div className='mb-5 flex items-center gap-3 rounded-2xl bg-white/10 px-4 py-3 text-white/60'>
@@ -194,6 +257,8 @@ function App() {
         open={Boolean(selectedCocktail)}
         onClose={() => setSelectedCocktail(null)}
       />
+
+      <AboutSheet open={showAbout} onClose={() => setShowAbout(false)} />
 
       {showAgeGate && (
         <div className='fixed inset-0 z-[100] flex items-center justify-center bg-black/85 px-6'>
