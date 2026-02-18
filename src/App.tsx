@@ -19,6 +19,8 @@ function App() {
   const [rows, setRows] = useState<NotionRow[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [query, setQuery] = useState('');
+  const [debouncedQuery, setDebouncedQuery] = useState('');
 
   useEffect(() => {
     async function loadNotionData() {
@@ -42,7 +44,21 @@ function App() {
     loadNotionData();
   }, []);
 
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      setDebouncedQuery(query);
+    }, 300);
+
+    return () => {
+      window.clearTimeout(timer);
+    };
+  }, [query]);
+
   const cocktails = rows.filter((row) => row.published);
+  const normalizedQuery = debouncedQuery.trim().toLowerCase();
+  const filteredCocktails = cocktails.filter((row) =>
+    row.name.toLowerCase().includes(normalizedQuery),
+  );
 
   return (
     <main className='min-h-screen bg-[#040507] text-white'>
@@ -53,7 +69,13 @@ function App() {
 
         <div className='mb-5 flex items-center gap-3 rounded-2xl bg-white/10 px-4 py-3 text-white/60'>
           <span>⌕</span>
-          <span className='text-sm'>Search cocktails...</span>
+          <input
+            type='search'
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            placeholder='Search cocktails...'
+            className='w-full bg-transparent text-sm text-white placeholder:text-white/40 focus:outline-none'
+          />
         </div>
 
         <p className='mb-3 text-xs font-semibold uppercase tracking-[0.25em] text-white/45'>
@@ -62,14 +84,14 @@ function App() {
 
         {loading && <p className='text-white/70'>Loading...</p>}
         {error && <p className='text-red-300'>Error: {error}</p>}
-        {!loading && !error && cocktails.length === 0 && (
+        {!loading && !error && filteredCocktails.length === 0 && (
           <p className='text-white/70'>No data found.</p>
         )}
 
         <section className='space-y-6'>
           {!loading &&
             !error &&
-            cocktails.map((row, index) => (
+            filteredCocktails.map((row, index) => (
               <article
                 key={`${row.name || 'cocktail'}-${index}`}
                 className='group'>
