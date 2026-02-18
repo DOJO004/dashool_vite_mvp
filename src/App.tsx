@@ -42,39 +42,60 @@ function App() {
     loadNotionData();
   }, []);
 
+  const cocktails = rows.filter((row) => row.published);
+
   return (
-    <main>
-      <h1>dashool</h1>
-      {loading && <p>Loading...</p>}
-      {error && <p>Error: {error}</p>}
-      {!loading && !error && rows.length === 0 && <p>No data found.</p>}
-      {!loading &&
-        !error &&
-        rows.map((row, index) => (
-          <article key={`${row.name || 'cocktail'}-${index}`}>
-            <h2>{row.name || `Cocktail ${index + 1}`}</h2>
-            <p>Method: {row.method || '-'}</p>
-            <p>Glass Type: {row.glass_type || '-'}</p>
-            <p>Published: {String(row.published)}</p>
-            <p>Step: {row.step || '-'}</p>
-            <p>Image URL: {row.image_url || '-'}</p>
-            {row.ingredients.length > 0 && (
-              <>
-                <h3>Ingredients</h3>
-                <ul>
-                  {row.ingredients.map((ingredient, ingredientIndex) => (
-                    <li
-                      key={`${ingredient.name || 'ingredient'}-${ingredientIndex}`}>
-                      {ingredient.name || `Ingredient ${ingredientIndex + 1}`} /
-                      Qty: {ingredient.quantity ?? '-'} / Unit:{' '}
-                      {ingredient.unit || '-'} / Type: {ingredient.type || '-'}
-                    </li>
-                  ))}
-                </ul>
-              </>
-            )}
-          </article>
-        ))}
+    <main className='min-h-screen bg-[#040507] text-white'>
+      <div className='mx-auto flex w-full max-w-md flex-col px-5 pb-28 pt-6'>
+        <header className='mb-6 flex items-center justify-between'>
+          <h1 className='text-3xl font-semibold tracking-tight'>dashool</h1>
+        </header>
+
+        <div className='mb-5 flex items-center gap-3 rounded-2xl bg-white/10 px-4 py-3 text-white/60'>
+          <span>⌕</span>
+          <span className='text-sm'>Search cocktails...</span>
+        </div>
+
+        <p className='mb-3 text-xs font-semibold uppercase tracking-[0.25em] text-white/45'>
+          Explore Classics
+        </p>
+
+        {loading && <p className='text-white/70'>Loading...</p>}
+        {error && <p className='text-red-300'>Error: {error}</p>}
+        {!loading && !error && cocktails.length === 0 && (
+          <p className='text-white/70'>No data found.</p>
+        )}
+
+        <section className='space-y-6'>
+          {!loading &&
+            !error &&
+            cocktails.map((row, index) => (
+              <article
+                key={`${row.name || 'cocktail'}-${index}`}
+                className='group'>
+                <div className='relative overflow-hidden rounded-3xl border border-white/10 bg-[#0b0d11]'>
+                  {row.image_url ? (
+                    <img
+                      src={row.image_url}
+                      alt={row.name}
+                      className='h-52 w-full object-cover'
+                      loading='lazy'
+                    />
+                  ) : (
+                    <div className='h-52 w-full bg-gradient-to-b from-[#1b1f27] to-[#0d1017]' />
+                  )}
+                </div>
+                <div className='mt-3 flex items-start justify-between gap-2'>
+                  <div>
+                    <h2 className='text-3xl font-medium leading-none'>
+                      {row.name}
+                    </h2>
+                  </div>
+                </div>
+              </article>
+            ))}
+        </section>
+      </div>
     </main>
   );
 }
