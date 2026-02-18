@@ -72,30 +72,13 @@ function App() {
   }, []);
 
   useEffect(() => {
-    document.body.style.overflow = selectedCocktail ? 'hidden' : '';
+    const shouldLockBody = Boolean(selectedCocktail || showAgeGate || showAbout);
+    document.body.style.overflow = shouldLockBody ? 'hidden' : '';
 
     return () => {
       document.body.style.overflow = '';
     };
-  }, [selectedCocktail]);
-
-  useEffect(() => {
-    if (showAgeGate) {
-      document.body.style.overflow = 'hidden';
-      return () => {
-        document.body.style.overflow = '';
-      };
-    }
-  }, [showAgeGate]);
-
-  useEffect(() => {
-    if (showAbout) {
-      document.body.style.overflow = 'hidden';
-      return () => {
-        document.body.style.overflow = '';
-      };
-    }
-  }, [showAbout]);
+  }, [selectedCocktail, showAgeGate, showAbout]);
 
   useEffect(() => {
     function handleWindowClick() {

@@ -282,6 +282,15 @@ function toBoolean(value) {
   return false;
 }
 
+function toNullableString(value) {
+  if (value === null || value === undefined) return null;
+  if (typeof value === 'string') return value;
+  if (typeof value === 'number' || typeof value === 'boolean') {
+    return String(value);
+  }
+  return null;
+}
+
 function formatIngredient(ingredientRow) {
   return {
     name: getField(ingredientRow.properties, ['Name', 'name'], ''),
@@ -294,6 +303,12 @@ function formatIngredient(ingredientRow) {
 function formatCocktail(cocktailRow, ingredientRows) {
   return {
     name: getField(cocktailRow.properties, ['Name', 'name'], ''),
+    prep_time: toNullableString(
+      getField(cocktailRow.properties, ['Prep Time', 'prep_time', 'prep time'], null),
+    ),
+    strength: toNullableString(
+      getField(cocktailRow.properties, ['Strength', 'strength'], null),
+    ),
     method: getField(cocktailRow.properties, ['Method', 'method'], null),
     step: getField(cocktailRow.properties, ['Step', 'step'], null),
     image_url: toImageUrl(getField(cocktailRow.properties, ['Image', 'image'], [])),

@@ -30,7 +30,7 @@ function parseInstructionSteps(step: string | null): string[] {
 }
 
 function valueOrUndefind(value: string | null | undefined): string {
-  return value && value.trim() ? value : 'undefind';
+  return value && value.trim() ? value : 'N/A';
 }
 
 export default function CocktailDetailSheet({
