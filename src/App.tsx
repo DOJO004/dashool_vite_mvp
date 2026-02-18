@@ -215,7 +215,7 @@ function App() {
                       <img
                         src={row.image_url}
                         alt={row.name}
-                        className='h-52 w-full object-cover'
+                        className='h-52 w-full object-cover object-[50%_32%]'
                         loading='lazy'
                       />
                     ) : (
