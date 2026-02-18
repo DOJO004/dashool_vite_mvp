@@ -35,10 +35,16 @@ function App() {
   useEffect(() => {
     async function loadNotionData() {
       try {
-        const response = await fetch('/notion-data.json');
+        const dataUrl = `${import.meta.env.BASE_URL}notion-data.json`;
+        const response = await fetch(dataUrl);
         if (!response.ok) {
+          throw new Error(`Failed to load ${dataUrl} (${response.status})`);
+        }
+
+        const contentType = response.headers.get('content-type') || '';
+        if (!contentType.includes('application/json')) {
           throw new Error(
-            `Failed to load notion-data.json (${response.status})`,
+            `notion-data.json is missing or served as HTML. Check deploy build step includes: npm run notion:export`,
           );
         }
         const data = (await response.json()) as Cocktail[];

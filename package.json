@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
+    "build:prod": "npm run notion:export && tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview",
     "notion:test": "node scripts/notion-test.mjs",
