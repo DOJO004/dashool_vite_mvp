@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState } from 'react';
 
 type NotionRow = {
   name: string;
@@ -23,14 +23,16 @@ function App() {
   useEffect(() => {
     async function loadNotionData() {
       try {
-        const response = await fetch("/notion-data.json");
+        const response = await fetch('/notion-data.json');
         if (!response.ok) {
-          throw new Error(`Failed to load notion-data.json (${response.status})`);
+          throw new Error(
+            `Failed to load notion-data.json (${response.status})`,
+          );
         }
         const data = (await response.json()) as NotionRow[];
         setRows(data);
       } catch (err) {
-        const message = err instanceof Error ? err.message : "Unknown error";
+        const message = err instanceof Error ? err.message : 'Unknown error';
         setError(message);
       } finally {
         setLoading(false);
@@ -42,29 +44,30 @@ function App() {
 
   return (
     <main>
-      <h1>Notion Data</h1>
+      <h1>dashool</h1>
       {loading && <p>Loading...</p>}
       {error && <p>Error: {error}</p>}
       {!loading && !error && rows.length === 0 && <p>No data found.</p>}
       {!loading &&
         !error &&
         rows.map((row, index) => (
-          <article key={`${row.name || "cocktail"}-${index}`}>
+          <article key={`${row.name || 'cocktail'}-${index}`}>
             <h2>{row.name || `Cocktail ${index + 1}`}</h2>
-            <p>Method: {row.method || "-"}</p>
-            <p>Glass Type: {row.glass_type || "-"}</p>
+            <p>Method: {row.method || '-'}</p>
+            <p>Glass Type: {row.glass_type || '-'}</p>
             <p>Published: {String(row.published)}</p>
-            <p>Step: {row.step || "-"}</p>
-            <p>Image URL: {row.image_url || "-"}</p>
+            <p>Step: {row.step || '-'}</p>
+            <p>Image URL: {row.image_url || '-'}</p>
             {row.ingredients.length > 0 && (
               <>
                 <h3>Ingredients</h3>
                 <ul>
                   {row.ingredients.map((ingredient, ingredientIndex) => (
-                    <li key={`${ingredient.name || "ingredient"}-${ingredientIndex}`}>
-                      {ingredient.name || `Ingredient ${ingredientIndex + 1}`} / Qty:{" "}
-                      {ingredient.quantity ?? "-"} / Unit: {ingredient.unit || "-"} / Type:{" "}
-                      {ingredient.type || "-"}
+                    <li
+                      key={`${ingredient.name || 'ingredient'}-${ingredientIndex}`}>
+                      {ingredient.name || `Ingredient ${ingredientIndex + 1}`} /
+                      Qty: {ingredient.quantity ?? '-'} / Unit:{' '}
+                      {ingredient.unit || '-'} / Type: {ingredient.type || '-'}
                     </li>
                   ))}
                 </ul>
