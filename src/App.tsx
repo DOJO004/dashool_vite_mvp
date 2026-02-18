@@ -5,11 +5,29 @@ import type { Cocktail } from './types/cocktail';
 function App() {
   const [rows, setRows] = useState<Cocktail[]>([]);
   const [loading, setLoading] = useState(true);
+  const [isBooting, setIsBooting] = useState(true);
+  const [isBootFading, setIsBootFading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [query, setQuery] = useState('');
   const [debouncedQuery, setDebouncedQuery] = useState('');
   const [selectedCocktail, setSelectedCocktail] = useState<Cocktail | null>(null);
   const [showAgeGate, setShowAgeGate] = useState(false);
+
+  useEffect(() => {
+    const fadeTimer = window.setTimeout(() => {
+      setIsBootFading(true);
+    }, 700);
+
+    const hideTimer = window.setTimeout(() => {
+      setIsBooting(false);
+      setIsBootFading(false);
+    }, 1000);
+
+    return () => {
+      window.clearTimeout(fadeTimer);
+      window.clearTimeout(hideTimer);
+    };
+  }, []);
 
   useEffect(() => {
     async function loadNotionData() {
@@ -84,6 +102,19 @@ function App() {
 
   return (
     <main className='min-h-screen bg-[#121212] text-white'>
+      {isBooting && (
+        <div
+          className={`fixed inset-0 z-[110] flex flex-col items-center justify-center bg-[#121212] transition-opacity duration-300 ${
+            isBootFading ? 'opacity-0' : 'opacity-100'
+          }`}>
+          <h1 className='text-5xl font-semibold tracking-tight'>
+            <span className='text-[#f4af25]'>D</span>
+            <span className='text-white'>ashool</span>
+          </h1>
+          <p className='mt-4 text-sm text-white/70'>Loading...</p>
+        </div>
+      )}
+
       <div className='mx-auto flex w-full max-w-md flex-col px-5 pb-28 pt-6'>
         <header className='mb-6 flex items-center justify-between'>
           <h1 className='text-3xl font-semibold tracking-tight'>
@@ -99,6 +130,7 @@ function App() {
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             placeholder='Search cocktails...'
+            disabled={loading}
             className='w-full bg-transparent text-sm text-white placeholder:text-white/40 focus:outline-none'
           />
         </div>
@@ -107,13 +139,21 @@ function App() {
           Explore Classics
         </p>
 
-        {loading && <p className='text-white/70'>Loading...</p>}
         {error && <p className='text-red-300'>Error: {error}</p>}
         {!loading && !error && filteredCocktails.length === 0 && (
           <p className='text-white/70'>No data found.</p>
         )}
 
         <section className='space-y-6'>
+          {loading &&
+            [0, 1, 2].map((item) => (
+              <article key={`skeleton-${item}`} className='animate-pulse'>
+                <div className='h-52 w-full rounded-3xl bg-white/10' />
+                <div className='mt-3 h-8 w-2/3 rounded-lg bg-white/10' />
+                <p className='mt-2 text-xs text-white/40'>Loading cocktail...</p>
+              </article>
+            ))}
+
           {!loading &&
             !error &&
             filteredCocktails.map((row, index) => (
