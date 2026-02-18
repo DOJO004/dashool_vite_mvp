@@ -1,26 +1,14 @@
 import { useEffect, useState } from 'react';
-
-type NotionRow = {
-  name: string;
-  method: string | null;
-  step: string | null;
-  image_url: string | null;
-  glass_type: string | null;
-  published: boolean;
-  ingredients: {
-    name: string;
-    quantity: number | string | null;
-    unit: string | null;
-    type: string | null;
-  }[];
-};
+import CocktailDetailSheet from './components/CocktailDetailSheet';
+import type { Cocktail } from './types/cocktail';
 
 function App() {
-  const [rows, setRows] = useState<NotionRow[]>([]);
+  const [rows, setRows] = useState<Cocktail[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [query, setQuery] = useState('');
   const [debouncedQuery, setDebouncedQuery] = useState('');
+  const [selectedCocktail, setSelectedCocktail] = useState<Cocktail | null>(null);
 
   useEffect(() => {
     async function loadNotionData() {
@@ -31,7 +19,7 @@ function App() {
             `Failed to load notion-data.json (${response.status})`,
           );
         }
-        const data = (await response.json()) as NotionRow[];
+        const data = (await response.json()) as Cocktail[];
         setRows(data);
       } catch (err) {
         const message = err instanceof Error ? err.message : 'Unknown error';
@@ -53,6 +41,14 @@ function App() {
       window.clearTimeout(timer);
     };
   }, [query]);
+
+  useEffect(() => {
+    document.body.style.overflow = selectedCocktail ? 'hidden' : '';
+
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [selectedCocktail]);
 
   const cocktails = rows.filter((row) => row.published);
   const normalizedQuery = debouncedQuery.trim().toLowerCase();
@@ -95,18 +91,23 @@ function App() {
               <article
                 key={`${row.name || 'cocktail'}-${index}`}
                 className='group'>
-                <div className='relative overflow-hidden rounded-3xl border border-white/10 bg-[#0b0d11]'>
-                  {row.image_url ? (
-                    <img
-                      src={row.image_url}
-                      alt={row.name}
-                      className='h-52 w-full object-cover'
-                      loading='lazy'
-                    />
-                  ) : (
-                    <div className='h-52 w-full bg-gradient-to-b from-[#1b1f27] to-[#0d1017]' />
-                  )}
-                </div>
+                <button
+                  type='button'
+                  onClick={() => setSelectedCocktail(row)}
+                  className='block w-full text-left'>
+                  <div className='relative overflow-hidden rounded-3xl border border-white/10 bg-[#0b0d11]'>
+                    {row.image_url ? (
+                      <img
+                        src={row.image_url}
+                        alt={row.name}
+                        className='h-52 w-full object-cover'
+                        loading='lazy'
+                      />
+                    ) : (
+                      <div className='h-52 w-full bg-gradient-to-b from-[#1b1f27] to-[#0d1017]' />
+                    )}
+                  </div>
+                </button>
                 <div className='mt-3 flex items-start justify-between gap-2'>
                   <div>
                     <h2 className='text-3xl font-medium leading-none'>
@@ -118,6 +119,12 @@ function App() {
             ))}
         </section>
       </div>
+
+      <CocktailDetailSheet
+        cocktail={selectedCocktail}
+        open={Boolean(selectedCocktail)}
+        onClose={() => setSelectedCocktail(null)}
+      />
     </main>
   );
 }

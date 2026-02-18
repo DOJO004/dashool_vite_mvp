@@ -1,0 +1,175 @@
+import type { Cocktail, Ingredient } from '../types/cocktail';
+
+type CocktailDetailSheetProps = {
+  cocktail: Cocktail | null;
+  open: boolean;
+  onClose: () => void;
+};
+
+function formatIngredientAmount(ingredient: Ingredient) {
+  if (
+    ingredient.quantity === null ||
+    ingredient.quantity === undefined ||
+    ingredient.quantity === ''
+  ) {
+    return ingredient.unit?.toLowerCase().includes('garnish') ? 'Garnish' : '-';
+  }
+
+  return `${ingredient.quantity}${ingredient.unit ? ` ${ingredient.unit}` : ''}`;
+}
+
+function parseInstructionSteps(step: string | null): string[] {
+  if (!step) return [];
+
+  return step
+    .split('\n')
+    .map((line) => line.trim())
+    .filter(Boolean)
+    .map((line) => line.replace(/^\d+\.\s*/, ''));
+}
+
+function valueOrUndefind(value: string | null | undefined): string {
+  return value && value.trim() ? value : 'undefind';
+}
+
+export default function CocktailDetailSheet({
+  cocktail,
+  open,
+  onClose,
+}: CocktailDetailSheetProps) {
+  return (
+    <>
+      <div
+        className={`fixed inset-0 z-40 bg-black/60 transition-opacity duration-300 ${
+          open ? 'opacity-100' : 'pointer-events-none opacity-0'
+        }`}
+        onClick={onClose}
+      />
+
+      <section
+        className={`fixed inset-x-0 bottom-0 top-4 z-50 mx-auto w-full max-w-md overflow-y-auto rounded-t-3xl border border-white/10 bg-[#090b0f] transition-transform duration-300 ${
+          open ? 'translate-y-0' : 'translate-y-full'
+        }`}>
+        {cocktail && (
+          <>
+            <div className='relative'>
+              {cocktail.image_url ? (
+                <img
+                  src={cocktail.image_url}
+                  alt={cocktail.name}
+                  className='h-80 w-full object-cover'
+                />
+              ) : (
+                <div className='h-80 w-full bg-gradient-to-b from-[#1b1f27] to-[#0d1017]' />
+              )}
+
+              <div className='absolute inset-0 bg-gradient-to-b from-black/30 via-black/35 to-[#090b0f]' />
+
+              <div className='absolute left-4 right-4 top-4 flex items-center justify-between'>
+                <button
+                  type='button'
+                  onClick={onClose}
+                  className='flex h-10 w-10 items-center justify-center rounded-full bg-black/45 text-xl text-white'>
+                  <svg
+                    viewBox='0 0 24 24'
+                    fill='none'
+                    xmlns='http://www.w3.org/2000/svg'
+                    className='h-5 w-5'>
+                    <path
+                      d='M6 9L12 15L18 9'
+                      stroke='currentColor'
+                      strokeWidth='2.2'
+                      strokeLinecap='round'
+                      strokeLinejoin='round'
+                    />
+                  </svg>
+                </button>
+              </div>
+
+              <div className='absolute bottom-5 left-4 right-4'>
+                <h2 className='text-5xl font-semibold leading-none'>
+                  {cocktail.name}
+                </h2>
+              </div>
+            </div>
+
+            <div className='px-4 pb-28'>
+              <div className='mb-6 grid grid-cols-4 gap-2 border-b border-white/10 pb-4 pt-5'>
+                <div>
+                  <p className='text-[10px] font-semibold uppercase tracking-[0.2em] text-white/40'>
+                    Prep Time
+                  </p>
+                  <p className='mt-1 text-sm font-semibold'>
+                    {valueOrUndefind(cocktail.prep_time)}
+                  </p>
+                </div>
+                <div>
+                  <p className='text-[10px] font-semibold uppercase tracking-[0.2em] text-white/40'>
+                    Strength
+                  </p>
+                  <p className='mt-1 text-sm font-semibold'>
+                    {valueOrUndefind(cocktail.strength)}
+                  </p>
+                </div>
+                <div>
+                  <p className='text-[10px] font-semibold uppercase tracking-[0.2em] text-white/40'>
+                    Method
+                  </p>
+                  <p className='mt-1 text-sm font-semibold'>
+                    {valueOrUndefind(cocktail.method)}
+                  </p>
+                </div>
+                <div>
+                  <p className='text-[10px] font-semibold uppercase tracking-[0.2em] text-white/40'>
+                    Glass
+                  </p>
+                  <p className='mt-1 text-sm font-semibold'>
+                    {valueOrUndefind(cocktail.glass_type)}
+                  </p>
+                </div>
+              </div>
+
+              <div className='border-b border-white/10 pb-5'>
+                <h3 className='mb-2 text-xs font-semibold uppercase tracking-[0.25em] text-white/45'>
+                  Ingredients
+                </h3>
+                {cocktail.ingredients.length === 0 ? (
+                  <p className='text-sm text-white/60'>No ingredients data.</p>
+                ) : (
+                  <ul className='divide-y divide-white/10'>
+                    {cocktail.ingredients.map((ingredient, index) => (
+                      <li
+                        key={`${ingredient.name}-${index}`}
+                        className='flex items-center justify-between py-3 text-sm'>
+                        <span className='text-white/85'>{ingredient.name}</span>
+                        <span className='font-semibold text-[#f0b52f]'>
+                          {formatIngredientAmount(ingredient)}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+
+              <div className='pt-5'>
+                <h3 className='mb-2 text-xs font-semibold uppercase tracking-[0.25em] text-white/45'>
+                  Instructions
+                </h3>
+                <ol className='space-y-4'>
+                  {parseInstructionSteps(cocktail.step).map((line, index) => (
+                    <li key={`${line}-${index}`} className='flex gap-3 text-sm'>
+                      <span className='w-7 shrink-0 font-bold text-[#f0b52f]'>
+                        {String(index + 1).padStart(2, '0')}.
+                      </span>
+                      <p className='leading-relaxed text-white/78'>{line}</p>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            </div>
+          </>
+        )}
+      </section>
+    </>
+  );
+}
