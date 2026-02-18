@@ -1,0 +1,242 @@
+[
+  {
+    "name": "Gin Tonic",
+    "method": "Build (直調法)",
+    "step": "1. 在杯中放入砂糖與苦精。\n2. 加入少量水後壓碎砂糖（或直接加入糖漿）。\n3. 加入大冰塊。倒入威士忌攪拌約15秒。\n4. 擠壓橙皮油脂後放入杯中裝飾。",
+    "image_url": "https://prod-files-secure.s3.us-west-2.amazonaws.com/ccdcfb3a-8fd0-44da-9bce-ba6c57fb0386/af5b9d5c-9576-425d-becc-2237724934f4/old_fashion.jpg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ASIAZI2LB4663FMDGCSM%2F20260218%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20260218T110335Z&X-Amz-Expires=3600&X-Amz-Security-Token=IQoJb3JpZ2luX2VjEJv%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaCXVzLXdlc3QtMiJHMEUCIAyZFuCBWHlKOOnACaVcBHK4uryU7hokzEiDp0u36lF1AiEAh0HUUMxG8DBR6I13CUdRVz4VU6Wjne9UPuOekNAZm6gq%2FwMIZBAAGgw2Mzc0MjMxODM4MDUiDGmpuN2cSKt33qnSXyrcA8LuFT7pypjfoktOY4Oe%2FdEPg5jd2edeaxdyNTy7xnqVlrqwQFL73BaWgk7h9fFzUA764w5esuKKN%2BlEyN%2FWUlNFgBgAncp4AKiUAIna5tvlKA4eRFnOhcY8d5t8rasRkMOhFa2AZQKaRt6kB2X8Thf2DrRfyyKOUj66OFEudpJ30bOCKTEgGsPY8CQteb9YRI4OM%2B9dtvpeoexMn%2BAHJUYAoEQjXxHwl2BFRou%2FBIgOkouxyl2gaZv2WuqyN0zPbdfAbxj7r1kmAThIYQlG89Al0hUa%2FQiiEJ1N1eqratHa8wuJvURXZE1CRJad4Bw0elgmBGh1nr0m6q1Hc7pBoOOXmQseSWr7768%2BbWUOQibwUHzde6weFaoZkhkW01aZf4tm7qHhaLG6AyfSHxpyzBqEY%2FAnynbXOTEhbI0yP5pXzQVbosRby2uUkPEOB5oRRnjrTTERALJ6p%2Fyjq4hdTl1HUq0io7ndBjGoHCpkAOkBhZE63cTLXJA6nJcYyp6ipWvbZl0iazYBMs9nU%2Bp18ofoVElC7ZjGSuyWPmB3i%2B4oF3nRHKM7fQ3js92phlqCjQKGUhKe2mBjX3gYp%2ByELOpFcWeF3HNmbL%2FpGKnEwqufp%2Bnlt08vDilJ5c6SMKC01swGOqUBGyWofyG57qotFlDIH260gJVwI%2B%2B9oxL1eHGYEen8dIRjCF%2FQ5Dfu6CV5pZs2ibQmnDvpb1TwD3r%2FUi4HeM6iGj3ggL%2BMcqg5%2BGck5A7GxfF9UGdwqpXEyB5E2cRFMZlcdDPrT%2BRdz0fClGeMMSwz9ch1rSy5DBRwOalL9XwWqbMRztk8PCOSPjQRdGgb62KTIQ3gU60Q7baTe4ZRQ7AW5QTLhIYf&X-Amz-Signature=3cb1ff274240520b431eae0ebcfe5463c0e3a7011f49c88e02828b9f18f3fd3c&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject",
+    "glass_type": "Rock Glass (古典杯)",
+    "published": true,
+    "ingredients": [
+      {
+        "name": "苦精",
+        "quantity": 2,
+        "unit": "dash",
+        "type": "材料"
+      },
+      {
+        "name": "方糖",
+        "quantity": 1,
+        "unit": "one",
+        "type": "材料"
+      },
+      {
+        "name": "橙皮",
+        "quantity": 1,
+        "unit": "piece",
+        "type": "裝飾"
+      },
+      {
+        "name": "波本威士忌",
+        "quantity": 60,
+        "unit": "ml",
+        "type": "基酒"
+      }
+    ]
+  },
+  {
+    "name": "Martini",
+    "method": "Stir (攪拌法)",
+    "step": "1. 攪拌杯加入冰塊。\n2. 倒入琴酒與不甜苦艾酒。\n3. 攪拌約20秒至充分冰鎮。\n4. 過濾倒入預冰的馬丁尼杯。\n5. 以橄欖或檸檬皮裝飾。",
+    "image_url": "https://prod-files-secure.s3.us-west-2.amazonaws.com/ccdcfb3a-8fd0-44da-9bce-ba6c57fb0386/862353df-381b-4f29-af74-8f0e0ee52df9/Martini.jpg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ASIAZI2LB4663FMDGCSM%2F20260218%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20260218T110335Z&X-Amz-Expires=3600&X-Amz-Security-Token=IQoJb3JpZ2luX2VjEJv%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaCXVzLXdlc3QtMiJHMEUCIAyZFuCBWHlKOOnACaVcBHK4uryU7hokzEiDp0u36lF1AiEAh0HUUMxG8DBR6I13CUdRVz4VU6Wjne9UPuOekNAZm6gq%2FwMIZBAAGgw2Mzc0MjMxODM4MDUiDGmpuN2cSKt33qnSXyrcA8LuFT7pypjfoktOY4Oe%2FdEPg5jd2edeaxdyNTy7xnqVlrqwQFL73BaWgk7h9fFzUA764w5esuKKN%2BlEyN%2FWUlNFgBgAncp4AKiUAIna5tvlKA4eRFnOhcY8d5t8rasRkMOhFa2AZQKaRt6kB2X8Thf2DrRfyyKOUj66OFEudpJ30bOCKTEgGsPY8CQteb9YRI4OM%2B9dtvpeoexMn%2BAHJUYAoEQjXxHwl2BFRou%2FBIgOkouxyl2gaZv2WuqyN0zPbdfAbxj7r1kmAThIYQlG89Al0hUa%2FQiiEJ1N1eqratHa8wuJvURXZE1CRJad4Bw0elgmBGh1nr0m6q1Hc7pBoOOXmQseSWr7768%2BbWUOQibwUHzde6weFaoZkhkW01aZf4tm7qHhaLG6AyfSHxpyzBqEY%2FAnynbXOTEhbI0yP5pXzQVbosRby2uUkPEOB5oRRnjrTTERALJ6p%2Fyjq4hdTl1HUq0io7ndBjGoHCpkAOkBhZE63cTLXJA6nJcYyp6ipWvbZl0iazYBMs9nU%2Bp18ofoVElC7ZjGSuyWPmB3i%2B4oF3nRHKM7fQ3js92phlqCjQKGUhKe2mBjX3gYp%2ByELOpFcWeF3HNmbL%2FpGKnEwqufp%2Bnlt08vDilJ5c6SMKC01swGOqUBGyWofyG57qotFlDIH260gJVwI%2B%2B9oxL1eHGYEen8dIRjCF%2FQ5Dfu6CV5pZs2ibQmnDvpb1TwD3r%2FUi4HeM6iGj3ggL%2BMcqg5%2BGck5A7GxfF9UGdwqpXEyB5E2cRFMZlcdDPrT%2BRdz0fClGeMMSwz9ch1rSy5DBRwOalL9XwWqbMRztk8PCOSPjQRdGgb62KTIQ3gU60Q7baTe4ZRQ7AW5QTLhIYf&X-Amz-Signature=937203b021925a18106233624812a3afad16612187f0c779cc046280a92b4884&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject",
+    "glass_type": "Martini Glass (馬丁尼杯)",
+    "published": true,
+    "ingredients": [
+      {
+        "name": "不甜苦艾酒",
+        "quantity": 10,
+        "unit": "ml",
+        "type": "材料"
+      },
+      {
+        "name": "橄欖",
+        "quantity": 1,
+        "unit": "one",
+        "type": "裝飾"
+      },
+      {
+        "name": "琴酒",
+        "quantity": 60,
+        "unit": "ml",
+        "type": "基酒"
+      }
+    ]
+  },
+  {
+    "name": "Negroni",
+    "method": "Build (直調法)",
+    "step": "1. 杯中加入冰塊。\n2. 依序倒入琴酒、Campari、甜苦艾酒。\n3. 輕輕攪拌約15秒。\n4. 擠壓橙皮油脂後放入裝飾。",
+    "image_url": "https://prod-files-secure.s3.us-west-2.amazonaws.com/ccdcfb3a-8fd0-44da-9bce-ba6c57fb0386/83fb90d2-37ca-4082-b2cf-422ccc1c87ed/negroni.jpg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ASIAZI2LB4663FMDGCSM%2F20260218%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20260218T110335Z&X-Amz-Expires=3600&X-Amz-Security-Token=IQoJb3JpZ2luX2VjEJv%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaCXVzLXdlc3QtMiJHMEUCIAyZFuCBWHlKOOnACaVcBHK4uryU7hokzEiDp0u36lF1AiEAh0HUUMxG8DBR6I13CUdRVz4VU6Wjne9UPuOekNAZm6gq%2FwMIZBAAGgw2Mzc0MjMxODM4MDUiDGmpuN2cSKt33qnSXyrcA8LuFT7pypjfoktOY4Oe%2FdEPg5jd2edeaxdyNTy7xnqVlrqwQFL73BaWgk7h9fFzUA764w5esuKKN%2BlEyN%2FWUlNFgBgAncp4AKiUAIna5tvlKA4eRFnOhcY8d5t8rasRkMOhFa2AZQKaRt6kB2X8Thf2DrRfyyKOUj66OFEudpJ30bOCKTEgGsPY8CQteb9YRI4OM%2B9dtvpeoexMn%2BAHJUYAoEQjXxHwl2BFRou%2FBIgOkouxyl2gaZv2WuqyN0zPbdfAbxj7r1kmAThIYQlG89Al0hUa%2FQiiEJ1N1eqratHa8wuJvURXZE1CRJad4Bw0elgmBGh1nr0m6q1Hc7pBoOOXmQseSWr7768%2BbWUOQibwUHzde6weFaoZkhkW01aZf4tm7qHhaLG6AyfSHxpyzBqEY%2FAnynbXOTEhbI0yP5pXzQVbosRby2uUkPEOB5oRRnjrTTERALJ6p%2Fyjq4hdTl1HUq0io7ndBjGoHCpkAOkBhZE63cTLXJA6nJcYyp6ipWvbZl0iazYBMs9nU%2Bp18ofoVElC7ZjGSuyWPmB3i%2B4oF3nRHKM7fQ3js92phlqCjQKGUhKe2mBjX3gYp%2ByELOpFcWeF3HNmbL%2FpGKnEwqufp%2Bnlt08vDilJ5c6SMKC01swGOqUBGyWofyG57qotFlDIH260gJVwI%2B%2B9oxL1eHGYEen8dIRjCF%2FQ5Dfu6CV5pZs2ibQmnDvpb1TwD3r%2FUi4HeM6iGj3ggL%2BMcqg5%2BGck5A7GxfF9UGdwqpXEyB5E2cRFMZlcdDPrT%2BRdz0fClGeMMSwz9ch1rSy5DBRwOalL9XwWqbMRztk8PCOSPjQRdGgb62KTIQ3gU60Q7baTe4ZRQ7AW5QTLhIYf&X-Amz-Signature=30a832056dbb830f2d3e7844a2ce1ef836d37a4f6a944a3c34bfe34db21da014&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject",
+    "glass_type": "Rock Glass (古典杯)",
+    "published": true,
+    "ingredients": []
+  },
+  {
+    "name": "Margarita",
+    "method": "Shake (搖盪法)",
+    "step": "1. 先以檸檬角沾濕杯口並裹上鹽（可選）。\n2. 雪克壺加入冰塊。\n3. 倒入龍舌蘭、橙味利口酒（Triple Sec/Cointreau）、萊姆汁。\n4. 用力搖盪約10–15秒。\n5. 過濾倒入杯中，以萊姆片裝飾。",
+    "image_url": null,
+    "glass_type": "Martini Glass (馬丁尼杯)",
+    "published": true,
+    "ingredients": [
+      {
+        "name": "萊姆片",
+        "quantity": 1,
+        "unit": "piece",
+        "type": "裝飾"
+      },
+      {
+        "name": "龍舌蘭",
+        "quantity": 50,
+        "unit": "ml",
+        "type": "基酒"
+      },
+      {
+        "name": "鹽",
+        "quantity": 1,
+        "unit": "piece",
+        "type": "材料"
+      },
+      {
+        "name": "橙味利口酒",
+        "quantity": 20,
+        "unit": "ml",
+        "type": "材料"
+      },
+      {
+        "name": "萊姆汁",
+        "quantity": 25,
+        "unit": "ml",
+        "type": "材料"
+      }
+    ]
+  },
+  {
+    "name": "Old Fashioned",
+    "method": "Stir (攪拌法)",
+    "step": "1. 杯中加入方糖（或糖漿）與苦精。\n2. 若用方糖，加入少量水後壓碎溶解。\n3. 加入大冰塊，倒入波本或黑麥威士忌。\n4. 攪拌約15–20秒至充分冰鎮。\n5. 擠壓橙皮油脂後放入杯中，視喜好加櫻桃裝飾。",
+    "image_url": null,
+    "glass_type": "Rock Glass (古典杯)",
+    "published": true,
+    "ingredients": [
+      {
+        "name": "櫻桃",
+        "quantity": 1,
+        "unit": "piece",
+        "type": "裝飾"
+      },
+      {
+        "name": "橙皮",
+        "quantity": 1,
+        "unit": "piece",
+        "type": "裝飾"
+      },
+      {
+        "name": "砂糖（或糖漿）",
+        "quantity": 1,
+        "unit": "tsp",
+        "type": "材料"
+      },
+      {
+        "name": "苦精",
+        "quantity": 2,
+        "unit": "dash",
+        "type": "材料"
+      },
+      {
+        "name": "波本或黑麥威士忌",
+        "quantity": 60,
+        "unit": "ml",
+        "type": "基酒"
+      }
+    ]
+  },
+  {
+    "name": "Daiquiri",
+    "method": "Shake (搖盪法)",
+    "step": "1. 雪克壺加入冰塊。\n2. 倒入白蘭姆酒、萊姆汁、糖漿。\n3. 搖盪約10–15秒。\n4. 過濾倒入預冰的杯中。",
+    "image_url": null,
+    "glass_type": "Martini Glass (馬丁尼杯)",
+    "published": true,
+    "ingredients": [
+      {
+        "name": "糖漿",
+        "quantity": 15,
+        "unit": "ml",
+        "type": "材料"
+      },
+      {
+        "name": "白蘭姆酒",
+        "quantity": 60,
+        "unit": "ml",
+        "type": "基酒"
+      },
+      {
+        "name": "萊姆汁",
+        "quantity": 25,
+        "unit": "ml",
+        "type": "材料"
+      }
+    ]
+  },
+  {
+    "name": "Mojito",
+    "method": "Muddle (搗碎法)",
+    "step": "1. 杯中加入薄荷葉與砂糖（或糖漿），加入萊姆角輕輕搗壓出香氣（不要過度壓碎薄荷）。\n2. 加入碎冰或冰塊。\n3. 倒入白蘭姆酒並稍微攪拌。\n4. 補滿蘇打水，輕輕攪拌。\n5. 以薄荷枝與萊姆片裝飾。",
+    "image_url": null,
+    "glass_type": "Rock Glass (古典杯)",
+    "published": true,
+    "ingredients": [
+      {
+        "name": "萊姆角",
+        "quantity": 4,
+        "unit": "piece",
+        "type": "材料"
+      },
+      {
+        "name": "薄荷葉",
+        "quantity": 10,
+        "unit": "piece",
+        "type": "材料"
+      },
+      {
+        "name": "白蘭姆酒",
+        "quantity": 60,
+        "unit": "ml",
+        "type": "基酒"
+      },
+      {
+        "name": "砂糖（或糖漿）",
+        "quantity": 2,
+        "unit": "tsp",
+        "type": "材料"
+      },
+      {
+        "name": "萊姆片",
+        "quantity": 1,
+        "unit": "piece",
+        "type": "裝飾"
+      },
+      {
+        "name": "薄荷枝",
+        "quantity": 1,
+        "unit": "piece",
+        "type": "裝飾"
+      },
+      {
+        "name": "蘇打水",
+        "quantity": 90,
+        "unit": "ml",
+        "type": "材料"
+      }
+    ]
+  },
+  {
+    "name": "Whiskey Sour",
+    "method": "Shake (搖盪法)",
+    "step": "1. 雪克壺加入威士忌、檸檬汁、糖漿（可選加蛋白）。\n2. 若有蛋白，先不加冰乾搖約10秒；再加入冰塊濕搖10–15秒。\n3. 過濾倒入裝冰的古典杯。\n4. 以檸檬皮或櫻桃裝飾（可選滴少量苦精在泡沫上）。",
+    "image_url": null,
+    "glass_type": "Rock Glass (古典杯)",
+    "published": true,
+    "ingredients": []
+  }
+]

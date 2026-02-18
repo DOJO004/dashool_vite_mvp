@@ -1,40 +1,56 @@
-import "dotenv/config";
-import { Client, APIErrorCode, isNotionClientError } from "@notionhq/client";
+import 'dotenv/config';
+import { Client, APIErrorCode, isNotionClientError } from '@notionhq/client';
 
 const token = process.env.NOTION_TOKEN;
-const dataSourceId = process.env.NOTION_DATA_SOURCE_ID;
+const databaseId = process.env.NOTION_DATA_SOURCE_ID;
+const cocktailsTable = process.env.NOTION_COCKTAILS_TABLE;
+const ingredientsTable = process.env.NOTION_INGREDIENTS_TABLE;
+const ingredientsRelationField = process.env.NOTION_INGREDIENTS_RELATION_FIELD;
 const pageSize = Number(process.env.NOTION_PAGE_SIZE || 10);
 
 if (!token) {
-  console.error("Missing NOTION_TOKEN in .env");
+  console.error('Missing NOTION_TOKEN in .env');
   process.exit(1);
 }
 
-if (!dataSourceId) {
-  console.error("Missing NOTION_DATA_SOURCE_ID in .env");
+if (!databaseId) {
+  console.error('Missing NOTION_DATA_SOURCE_ID in .env');
+  process.exit(1);
+}
+
+if (!cocktailsTable) {
+  console.error('Missing NOTION_COCKTAILS_TABLE in .env');
+  process.exit(1);
+}
+
+if (!ingredientsTable) {
+  console.error('Missing NOTION_INGREDIENTS_TABLE in .env');
   process.exit(1);
 }
 
 const notion = new Client({
   auth: token,
-  notionVersion: "2025-09-03",
+  notionVersion: '2025-09-03',
 });
 
 function toPlainText(items = []) {
-  return items.map((item) => item.plain_text || "").join("").trim();
+  return items
+    .map((item) => item.plain_text || '')
+    .join('')
+    .trim();
 }
 
 function mapFormulaValue(formula) {
   if (!formula) return null;
 
   switch (formula.type) {
-    case "string":
+    case 'string':
       return formula.string;
-    case "number":
+    case 'number':
       return formula.number;
-    case "boolean":
+    case 'boolean':
       return formula.boolean;
-    case "date":
+    case 'date':
       return formula.date ? formula.date.start : null;
     default:
       return null;
@@ -45,19 +61,19 @@ function mapRollupValue(rollup) {
   if (!rollup) return null;
 
   switch (rollup.type) {
-    case "number":
+    case 'number':
       return rollup.number;
-    case "date":
+    case 'date':
       return rollup.date ? rollup.date.start : null;
-    case "array":
+    case 'array':
       return rollup.array.map((item) => {
-        if (item.type === "title") return toPlainText(item.title);
-        if (item.type === "rich_text") return toPlainText(item.rich_text);
-        if (item.type === "number") return item.number;
-        if (item.type === "checkbox") return item.checkbox;
-        if (item.type === "date") return item.date ? item.date.start : null;
-        if (item.type === "select") return item.select?.name || null;
-        if (item.type === "status") return item.status?.name || null;
+        if (item.type === 'title') return toPlainText(item.title);
+        if (item.type === 'rich_text') return toPlainText(item.rich_text);
+        if (item.type === 'number') return item.number;
+        if (item.type === 'checkbox') return item.checkbox;
+        if (item.type === 'date') return item.date ? item.date.start : null;
+        if (item.type === 'select') return item.select?.name || null;
+        if (item.type === 'status') return item.status?.name || null;
         return null;
       });
     default:
@@ -67,21 +83,21 @@ function mapRollupValue(rollup) {
 
 function mapPropertyValue(property) {
   switch (property.type) {
-    case "title":
+    case 'title':
       return toPlainText(property.title);
-    case "rich_text":
+    case 'rich_text':
       return toPlainText(property.rich_text);
-    case "number":
+    case 'number':
       return property.number;
-    case "checkbox":
+    case 'checkbox':
       return property.checkbox;
-    case "select":
+    case 'select':
       return property.select?.name || null;
-    case "status":
+    case 'status':
       return property.status?.name || null;
-    case "multi_select":
+    case 'multi_select':
       return property.multi_select.map((item) => item.name);
-    case "date":
+    case 'date':
       return property.date
         ? {
             start: property.date.start,
@@ -89,39 +105,39 @@ function mapPropertyValue(property) {
             time_zone: property.date.time_zone,
           }
         : null;
-    case "email":
+    case 'email':
       return property.email;
-    case "phone_number":
+    case 'phone_number':
       return property.phone_number;
-    case "url":
+    case 'url':
       return property.url;
-    case "files":
+    case 'files':
       return property.files.map((file) => ({
         name: file.name,
         type: file.type,
-        url: file.type === "file" ? file.file.url : file.external.url,
+        url: file.type === 'file' ? file.file.url : file.external.url,
       }));
-    case "relation":
+    case 'relation':
       return property.relation.map((item) => item.id);
-    case "people":
+    case 'people':
       return property.people.map((person) => ({
         id: person.id,
         name: person.name || null,
         type: person.type,
       }));
-    case "formula":
+    case 'formula':
       return mapFormulaValue(property.formula);
-    case "rollup":
+    case 'rollup':
       return mapRollupValue(property.rollup);
-    case "created_time":
+    case 'created_time':
       return property.created_time;
-    case "last_edited_time":
+    case 'last_edited_time':
       return property.last_edited_time;
-    case "created_by":
+    case 'created_by':
       return property.created_by?.id || null;
-    case "last_edited_by":
+    case 'last_edited_by':
       return property.last_edited_by?.id || null;
-    case "unique_id":
+    case 'unique_id':
       return property.unique_id
         ? {
             number: property.unique_id.number,
@@ -142,26 +158,209 @@ function mapNotionPage(page) {
     properties: {},
   };
 
-  for (const [propertyName, propertyValue] of Object.entries(page.properties || {})) {
+  for (const [propertyName, propertyValue] of Object.entries(
+    page.properties || {},
+  )) {
     clean.properties[propertyName] = mapPropertyValue(propertyValue);
   }
 
   return clean;
 }
 
+async function queryAllPages(dataSourceId) {
+  const pages = [];
+  let hasMore = true;
+  let startCursor = undefined;
+
+  while (hasMore) {
+    const response = await notion.dataSources.query({
+      data_source_id: dataSourceId,
+      page_size: pageSize,
+      start_cursor: startCursor,
+    });
+
+    pages.push(...response.results.filter((item) => item.object === 'page'));
+    hasMore = response.has_more;
+    startCursor = response.next_cursor || undefined;
+  }
+
+  return pages;
+}
+
+function normalizeName(name) {
+  return name.trim().toLowerCase();
+}
+
+function looksLikeId(value) {
+  return /^[0-9a-f]{32}$/i.test(value) || /^[0-9a-f-]{36}$/i.test(value);
+}
+
+async function resolveDataSourceId(tableOrId, availableDataSources) {
+  if (looksLikeId(tableOrId)) return tableOrId;
+
+  const matched = availableDataSources.find(
+    (source) => normalizeName(source.name) === normalizeName(tableOrId),
+  );
+  if (!matched) {
+    const allNames = availableDataSources
+      .map((source) => source.name)
+      .join(', ');
+    throw new Error(
+      `Cannot find table "${tableOrId}" in database ${databaseId}. Available tables: ${allNames}`,
+    );
+  }
+
+  return matched.id;
+}
+
+function findIngredientRelationIds(cocktailRow, ingredientIdsSet) {
+  if (ingredientsRelationField) {
+    const relationValue = cocktailRow.properties[ingredientsRelationField];
+    if (
+      Array.isArray(relationValue) &&
+      relationValue.every((item) => typeof item === 'string')
+    ) {
+      return relationValue;
+    }
+  }
+
+  for (const value of Object.values(cocktailRow.properties)) {
+    if (!Array.isArray(value) || value.length === 0) continue;
+    if (!value.every((item) => typeof item === 'string')) continue;
+    if (value.every((id) => ingredientIdsSet.has(id))) {
+      return value;
+    }
+  }
+
+  return [];
+}
+
+function buildIngredientIdsByCocktailFromIngredientRows(
+  ingredientRows,
+  cocktailIdsSet,
+) {
+  const idsByCocktail = new Map();
+
+  for (const ingredientRow of ingredientRows) {
+    for (const value of Object.values(ingredientRow.properties)) {
+      if (!Array.isArray(value) || value.length === 0) continue;
+      if (!value.every((item) => typeof item === 'string')) continue;
+      if (!value.every((id) => cocktailIdsSet.has(id))) continue;
+
+      for (const cocktailId of value) {
+        const current = idsByCocktail.get(cocktailId) || [];
+        current.push(ingredientRow.id);
+        idsByCocktail.set(cocktailId, current);
+      }
+    }
+  }
+
+  return idsByCocktail;
+}
+
+function getField(properties, names, fallback = null) {
+  for (const name of names) {
+    if (name in properties) return properties[name];
+  }
+  return fallback;
+}
+
+function toImageUrl(imageValue) {
+  if (!Array.isArray(imageValue) || imageValue.length === 0) return null;
+  const first = imageValue[0];
+  return first?.url || null;
+}
+
+function toBoolean(value) {
+  if (typeof value === 'boolean') return value;
+  if (typeof value === 'string') return value.toLowerCase() === 'true';
+  return false;
+}
+
+function formatIngredient(ingredientRow) {
+  return {
+    name: getField(ingredientRow.properties, ['Name', 'name'], ''),
+    quantity: getField(ingredientRow.properties, ['Quantity', 'quantity'], null),
+    unit: getField(ingredientRow.properties, ['Unit', 'unit'], null),
+    type: getField(ingredientRow.properties, ['Type', 'type'], null),
+  };
+}
+
+function formatCocktail(cocktailRow, ingredientRows) {
+  return {
+    name: getField(cocktailRow.properties, ['Name', 'name'], ''),
+    method: getField(cocktailRow.properties, ['Method', 'method'], null),
+    step: getField(cocktailRow.properties, ['Step', 'step'], null),
+    image_url: toImageUrl(getField(cocktailRow.properties, ['Image', 'image'], [])),
+    glass_type: getField(
+      cocktailRow.properties,
+      ['Glass Type', 'glass_type', 'glass type'],
+      null,
+    ),
+    published: toBoolean(
+      getField(cocktailRow.properties, ['Published', 'published'], false),
+    ),
+    ingredients: ingredientRows.map((row) => formatIngredient(row)),
+  };
+}
+
 async function main() {
-  const response = await notion.dataSources.query({
-    data_source_id: dataSourceId,
-    page_size: pageSize,
+  const database = await notion.databases.retrieve({
+    database_id: databaseId,
+  });
+  const availableDataSources = database.data_sources || [];
+  if (!availableDataSources.length) {
+    throw new Error(`No data sources found in database ${databaseId}.`);
+  }
+
+  const cocktailsDataSourceId = await resolveDataSourceId(
+    cocktailsTable,
+    availableDataSources,
+  );
+  const ingredientsDataSourceId = await resolveDataSourceId(
+    ingredientsTable,
+    availableDataSources,
+  );
+
+  const cocktailPages = await queryAllPages(cocktailsDataSourceId);
+
+  let rows = cocktailPages.map((page) => mapNotionPage(page));
+  const ingredientPages = await queryAllPages(ingredientsDataSourceId);
+  const ingredientRows = ingredientPages.map((page) => mapNotionPage(page));
+
+  const ingredientsById = new Map(ingredientRows.map((row) => [row.id, row]));
+  const ingredientIdsSet = new Set(ingredientRows.map((row) => row.id));
+  const cocktailIdsSet = new Set(rows.map((row) => row.id));
+  const reverseIngredientIdsByCocktail =
+    buildIngredientIdsByCocktailFromIngredientRows(ingredientRows, cocktailIdsSet);
+
+  rows = rows.map((cocktailRow) => {
+    const directIngredientIds = findIngredientRelationIds(
+      cocktailRow,
+      ingredientIdsSet,
+    );
+    const ingredientIds =
+      directIngredientIds.length > 0
+        ? directIngredientIds
+        : reverseIngredientIdsByCocktail.get(cocktailRow.id) || [];
+    const ingredients = ingredientIds
+      .map((id) => ingredientsById.get(id))
+      .filter((item) => Boolean(item));
+
+    return {
+      ...cocktailRow,
+      ingredient_ids: ingredientIds,
+      ingredients,
+    };
   });
 
-  const rows = response.results
-    .filter((item) => item.object === "page")
-    .map((page) => mapNotionPage(page));
+  const outputRows = rows.map((row) =>
+    formatCocktail(row, Array.isArray(row.ingredients) ? row.ingredients : []),
+  );
 
-  console.log(JSON.stringify(rows, null, 2));
+  console.log(JSON.stringify(outputRows, null, 2));
   console.error(
-    `Fetched ${response.results.length} rows from data source ${dataSourceId}.`
+    `Fetched ${outputRows.length} cocktails from table "${cocktailsTable}" in database ${databaseId}.`,
   );
 }
 
@@ -169,15 +368,15 @@ main().catch((error) => {
   if (isNotionClientError(error)) {
     if (error.code === APIErrorCode.ObjectNotFound) {
       console.error(
-        "Notion object not found. Ensure this data source is shared with your integration."
+        'Notion object not found. Ensure this data source is shared with your integration.',
       );
     } else if (error.code === APIErrorCode.Unauthorized) {
-      console.error("Unauthorized. Check NOTION_TOKEN.");
+      console.error('Unauthorized. Check NOTION_TOKEN.');
     } else {
       console.error(`Notion API error: ${error.code}`);
     }
   } else {
-    console.error("Unexpected error:", error);
+    console.error('Unexpected error:', error);
   }
 
   process.exit(1);
