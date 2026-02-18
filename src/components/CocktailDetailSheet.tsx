@@ -1,3 +1,4 @@
+import { useRef, type TouchEvent } from 'react';
 import type { Cocktail, Ingredient } from '../types/cocktail';
 
 type CocktailDetailSheetProps = {
@@ -37,6 +38,55 @@ export default function CocktailDetailSheet({
   open,
   onClose,
 }: CocktailDetailSheetProps) {
+  const topDragStartY = useRef<number | null>(null);
+  const edgeSwipeStart = useRef<{ x: number; y: number } | null>(null);
+
+  function handleTopDragStart(event: TouchEvent<HTMLDivElement>) {
+    topDragStartY.current = event.touches[0]?.clientY ?? null;
+  }
+
+  function handleTopDragEnd(event: TouchEvent<HTMLDivElement>) {
+    if (topDragStartY.current === null) return;
+    const endY = event.changedTouches[0]?.clientY ?? topDragStartY.current;
+    const deltaY = endY - topDragStartY.current;
+    topDragStartY.current = null;
+
+    if (deltaY > 70) {
+      onClose();
+    }
+  }
+
+  function handleSheetTouchStart(event: TouchEvent<HTMLElement>) {
+    const touch = event.touches[0];
+    if (!touch) return;
+
+    const nearLeftEdge = touch.clientX <= 32;
+    if (!nearLeftEdge) {
+      edgeSwipeStart.current = null;
+      return;
+    }
+
+    edgeSwipeStart.current = { x: touch.clientX, y: touch.clientY };
+  }
+
+  function handleSheetTouchEnd(event: TouchEvent<HTMLElement>) {
+    if (!edgeSwipeStart.current) return;
+
+    const touch = event.changedTouches[0];
+    if (!touch) {
+      edgeSwipeStart.current = null;
+      return;
+    }
+
+    const deltaX = touch.clientX - edgeSwipeStart.current.x;
+    const deltaY = Math.abs(touch.clientY - edgeSwipeStart.current.y);
+    edgeSwipeStart.current = null;
+
+    if (deltaX > 80 && deltaY < 60) {
+      onClose();
+    }
+  }
+
   return (
     <>
       <div
@@ -49,9 +99,18 @@ export default function CocktailDetailSheet({
       <section
         className={`fixed inset-x-0 bottom-0 top-4 z-50 mx-auto w-full max-w-md overflow-y-auto rounded-t-3xl border border-white/10 bg-[#090b0f] transition-transform duration-300 ${
           open ? 'translate-y-0' : 'translate-y-full'
-        }`}>
+        }`}
+        onTouchStart={handleSheetTouchStart}
+        onTouchEnd={handleSheetTouchEnd}>
         {cocktail && (
           <>
+            <div
+              className='flex h-8 w-full items-center justify-center'
+              onTouchStart={handleTopDragStart}
+              onTouchEnd={handleTopDragEnd}>
+              <div className='h-1.5 w-12 rounded-full bg-white/30' />
+            </div>
+
             <div className='relative'>
               {cocktail.image_url ? (
                 <img
