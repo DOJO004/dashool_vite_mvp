@@ -97,7 +97,7 @@ export default function CocktailDetailSheet({
       />
 
       <section
-        className={`fixed inset-x-0 bottom-0 top-4 z-50 mx-auto w-full max-w-md overflow-y-auto rounded-t-3xl border border-white/10 bg-[#090b0f] transition-transform duration-300 ${
+        className={`fixed inset-x-0 bottom-0 top-4 z-50 mx-auto w-full max-w-md overflow-y-auto rounded-t-3xl border border-white/10 bg-[#121212] transition-transform duration-300 ${
           open ? 'translate-y-0' : 'translate-y-full'
         }`}
         onTouchStart={handleSheetTouchStart}
@@ -119,10 +119,10 @@ export default function CocktailDetailSheet({
                   className='h-80 w-full object-cover'
                 />
               ) : (
-                <div className='h-80 w-full bg-gradient-to-b from-[#1b1f27] to-[#0d1017]' />
+                <div className='h-80 w-full bg-[#121212]' />
               )}
 
-              <div className='absolute inset-0 bg-gradient-to-b from-black/30 via-black/35 to-[#090b0f]' />
+              <div className='absolute inset-0 bg-gradient-to-b from-black/30 via-black/35 to-[#121212]' />
 
               <div className='absolute left-4 right-4 top-4 flex items-center justify-between'>
                 <button
@@ -201,7 +201,7 @@ export default function CocktailDetailSheet({
                         key={`${ingredient.name}-${index}`}
                         className='flex items-center justify-between py-3 text-sm'>
                         <span className='text-white/85'>{ingredient.name}</span>
-                        <span className='font-semibold text-[#f0b52f]'>
+                        <span className='font-semibold text-[#f4af25]'>
                           {formatIngredientAmount(ingredient)}
                         </span>
                       </li>
@@ -217,7 +217,7 @@ export default function CocktailDetailSheet({
                 <ol className='space-y-4'>
                   {parseInstructionSteps(cocktail.step).map((line, index) => (
                     <li key={`${line}-${index}`} className='flex gap-3 text-sm'>
-                      <span className='w-7 shrink-0 font-bold text-[#f0b52f]'>
+                      <span className='w-7 shrink-0 font-bold text-[#f4af25]'>
                         {String(index + 1).padStart(2, '0')}.
                       </span>
                       <p className='leading-relaxed text-white/78'>{line}</p>

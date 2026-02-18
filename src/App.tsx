@@ -9,6 +9,7 @@ function App() {
   const [query, setQuery] = useState('');
   const [debouncedQuery, setDebouncedQuery] = useState('');
   const [selectedCocktail, setSelectedCocktail] = useState<Cocktail | null>(null);
+  const [showAgeGate, setShowAgeGate] = useState(false);
 
   useEffect(() => {
     async function loadNotionData() {
@@ -43,12 +44,37 @@ function App() {
   }, [query]);
 
   useEffect(() => {
+    const ageVerified = window.localStorage.getItem('dashool_age_verified');
+    if (ageVerified !== 'true') {
+      setShowAgeGate(true);
+    }
+  }, []);
+
+  useEffect(() => {
     document.body.style.overflow = selectedCocktail ? 'hidden' : '';
 
     return () => {
       document.body.style.overflow = '';
     };
   }, [selectedCocktail]);
+
+  useEffect(() => {
+    if (showAgeGate) {
+      document.body.style.overflow = 'hidden';
+      return () => {
+        document.body.style.overflow = '';
+      };
+    }
+  }, [showAgeGate]);
+
+  function handleConfirmAdult() {
+    window.localStorage.setItem('dashool_age_verified', 'true');
+    setShowAgeGate(false);
+  }
+
+  function handleRejectAdult() {
+    window.location.replace('about:blank');
+  }
 
   const cocktails = rows.filter((row) => row.published);
   const normalizedQuery = debouncedQuery.trim().toLowerCase();
@@ -57,7 +83,7 @@ function App() {
   );
 
   return (
-    <main className='min-h-screen bg-[#040507] text-white'>
+    <main className='min-h-screen bg-[#121212] text-white'>
       <div className='mx-auto flex w-full max-w-md flex-col px-5 pb-28 pt-6'>
         <header className='mb-6 flex items-center justify-between'>
           <h1 className='text-3xl font-semibold tracking-tight'>dashool</h1>
@@ -95,7 +121,7 @@ function App() {
                   type='button'
                   onClick={() => setSelectedCocktail(row)}
                   className='block w-full text-left'>
-                  <div className='relative overflow-hidden rounded-3xl border border-white/10 bg-[#0b0d11]'>
+                  <div className='relative overflow-hidden rounded-3xl border border-white/10 bg-[#121212]'>
                     {row.image_url ? (
                       <img
                         src={row.image_url}
@@ -125,6 +151,29 @@ function App() {
         open={Boolean(selectedCocktail)}
         onClose={() => setSelectedCocktail(null)}
       />
+
+      {showAgeGate && (
+        <div className='fixed inset-0 z-[100] flex items-center justify-center bg-black/85 px-6'>
+          <div className='w-full max-w-sm rounded-2xl border border-white/20 bg-[#121212] p-6 text-center'>
+            <h2 className='text-2xl font-semibold'>年齡確認</h2>
+            <p className='mt-3 text-white/80'>請問你是否已滿 18 歲？</p>
+            <div className='mt-6 grid grid-cols-2 gap-3'>
+              <button
+                type='button'
+                onClick={handleConfirmAdult}
+                className='rounded-xl bg-[#f4af25] px-4 py-3 font-semibold text-[#18120b]'>
+                是
+              </button>
+              <button
+                type='button'
+                onClick={handleRejectAdult}
+                className='rounded-xl border border-white/20 px-4 py-3 font-semibold text-white'>
+                否
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </main>
   );
 }

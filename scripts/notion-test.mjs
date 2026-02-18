@@ -1,5 +1,8 @@
 import 'dotenv/config';
 import { Client, APIErrorCode, isNotionClientError } from '@notionhq/client';
+import { mkdir, writeFile } from 'node:fs/promises';
+import path from 'node:path';
+import { createHash } from 'node:crypto';
 
 const token = process.env.NOTION_TOKEN;
 const databaseId = process.env.NOTION_DATA_SOURCE_ID;
@@ -7,6 +10,8 @@ const cocktailsTable = process.env.NOTION_COCKTAILS_TABLE;
 const ingredientsTable = process.env.NOTION_INGREDIENTS_TABLE;
 const ingredientsRelationField = process.env.NOTION_INGREDIENTS_RELATION_FIELD;
 const pageSize = Number(process.env.NOTION_PAGE_SIZE || 10);
+const localizeImages = process.env.NOTION_LOCALIZE_IMAGES !== 'false';
+const imageOutputDir = path.resolve(process.cwd(), 'public/notion-images');
 
 if (!token) {
   console.error('Missing NOTION_TOKEN in .env');
@@ -304,6 +309,84 @@ function formatCocktail(cocktailRow, ingredientRows) {
   };
 }
 
+function slugify(value) {
+  return String(value || '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/(^-|-$)/g, '')
+    .slice(0, 50);
+}
+
+function inferFileExtension(contentType, urlString) {
+  if (contentType?.includes('image/png')) return '.png';
+  if (contentType?.includes('image/webp')) return '.webp';
+  if (contentType?.includes('image/gif')) return '.gif';
+  if (contentType?.includes('image/svg+xml')) return '.svg';
+  if (contentType?.includes('image/avif')) return '.avif';
+  if (contentType?.includes('image/jpeg')) return '.jpg';
+
+  try {
+    const pathname = new URL(urlString).pathname;
+    const ext = path.extname(pathname);
+    return ext || '.jpg';
+  } catch {
+    return '.jpg';
+  }
+}
+
+async function downloadImageToPublic(imageUrl, cocktailName, cache) {
+  if (!imageUrl) return null;
+  if (cache.has(imageUrl)) return cache.get(imageUrl);
+
+  try {
+    const response = await fetch(imageUrl);
+    if (!response.ok) {
+      throw new Error(`HTTP ${response.status}`);
+    }
+
+    const extension = inferFileExtension(
+      response.headers.get('content-type'),
+      imageUrl,
+    );
+    const hash = createHash('sha1').update(imageUrl).digest('hex').slice(0, 12);
+    const fileName = `${slugify(cocktailName) || 'cocktail'}-${hash}${extension}`;
+
+    await mkdir(imageOutputDir, { recursive: true });
+    const targetFile = path.join(imageOutputDir, fileName);
+    const buffer = Buffer.from(await response.arrayBuffer());
+    await writeFile(targetFile, buffer);
+
+    const localPath = `/notion-images/${fileName}`;
+    cache.set(imageUrl, localPath);
+    return localPath;
+  } catch (error) {
+    console.error(`Image download failed for ${cocktailName}:`, error);
+    cache.set(imageUrl, imageUrl);
+    return imageUrl;
+  }
+}
+
+async function localizeCocktailImageUrls(cocktails) {
+  if (!localizeImages) return cocktails;
+
+  const cache = new Map();
+  const localized = [];
+
+  for (const cocktail of cocktails) {
+    const imageUrl = await downloadImageToPublic(
+      cocktail.image_url,
+      cocktail.name,
+      cache,
+    );
+    localized.push({
+      ...cocktail,
+      image_url: imageUrl,
+    });
+  }
+
+  return localized;
+}
+
 async function main() {
   const database = await notion.databases.retrieve({
     database_id: databaseId,
@@ -357,10 +440,11 @@ async function main() {
   const outputRows = rows.map((row) =>
     formatCocktail(row, Array.isArray(row.ingredients) ? row.ingredients : []),
   );
+  const localizedRows = await localizeCocktailImageUrls(outputRows);
 
-  console.log(JSON.stringify(outputRows, null, 2));
+  console.log(JSON.stringify(localizedRows, null, 2));
   console.error(
-    `Fetched ${outputRows.length} cocktails from table "${cocktailsTable}" in database ${databaseId}.`,
+    `Fetched ${localizedRows.length} cocktails from table "${cocktailsTable}" in database ${databaseId}.`,
   );
 }
 
