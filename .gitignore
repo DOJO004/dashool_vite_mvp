@@ -26,3 +26,4 @@ dist-ssr
 .env
 /public/notion-images
 /public/example-images
+/public/notion-data.json
