@@ -86,7 +86,10 @@ function App() {
     <main className='min-h-screen bg-[#121212] text-white'>
       <div className='mx-auto flex w-full max-w-md flex-col px-5 pb-28 pt-6'>
         <header className='mb-6 flex items-center justify-between'>
-          <h1 className='text-3xl font-semibold tracking-tight'>dashool</h1>
+          <h1 className='text-3xl font-semibold tracking-tight'>
+            <span className='text-[#f4af25]'>D</span>
+            <span className='text-white'>ashool</span>
+          </h1>
         </header>
 
         <div className='mb-5 flex items-center gap-3 rounded-2xl bg-white/10 px-4 py-3 text-white/60'>
