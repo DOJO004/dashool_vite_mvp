@@ -1,4 +1,5 @@
 import { useRef, type TouchEvent } from 'react';
+import { useI18n } from '../i18n';
 
 type AboutSheetProps = {
   open: boolean;
@@ -6,6 +7,7 @@ type AboutSheetProps = {
 };
 
 export default function AboutSheet({ open, onClose }: AboutSheetProps) {
+  const { t } = useI18n();
   const topDragStartY = useRef<number | null>(null);
   const edgeSwipeStart = useRef<{ x: number; y: number } | null>(null);
 
@@ -99,20 +101,15 @@ export default function AboutSheet({ open, onClose }: AboutSheetProps) {
           </header>
 
           <section className='space-y-5 text-white/85'>
-            <h3 className='text-xl font-semibold text-white'>About</h3>
-            <p className='leading-relaxed'>
-              Dashool
-              提供經典調酒的材料與步驟，讓你在手機上也能快速找到想要的配方。
-            </p>
-            <p className='leading-relaxed'>
-              資料整理自公開網路來源，內容僅供參考，請依實際情況調整。
-            </p>
+            <h3 className='text-xl font-semibold text-white'>{t('aboutTitle')}</h3>
+            <p className='leading-relaxed'>{t('aboutIntro')}</p>
+            <p className='leading-relaxed'>{t('aboutDisclaimer')}</p>
             <div className='rounded-2xl border border-white/15 bg-white/5 p-4'>
               <p className='text-sm uppercase tracking-wider text-white/55'>
-                Contact
+                {t('aboutContactLabel')}
               </p>
               <p className='mt-2 text-sm text-white/75'>
-                若有問題、建議或想合作，歡迎來信。
+                {t('aboutContactHint')}
               </p>
               <a
                 href='mailto:dojo@dashool.com'

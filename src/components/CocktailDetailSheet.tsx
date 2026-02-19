@@ -1,5 +1,7 @@
 import { useRef, type TouchEvent } from 'react';
 import type { Cocktail, Ingredient } from '../types/cocktail';
+import { useI18n } from '../i18n';
+import { localizeCocktailTerm } from '../cocktailTerms';
 
 type CocktailDetailSheetProps = {
   cocktail: Cocktail | null;
@@ -7,13 +9,19 @@ type CocktailDetailSheetProps = {
   onClose: () => void;
 };
 
-function formatIngredientAmount(ingredient: Ingredient) {
+function formatIngredientAmount(
+  ingredient: Ingredient,
+  garnishLabel: string,
+  emptyLabel: string,
+) {
   if (
     ingredient.quantity === null ||
     ingredient.quantity === undefined ||
     ingredient.quantity === ''
   ) {
-    return ingredient.unit?.toLowerCase().includes('garnish') ? 'Garnish' : '-';
+    return ingredient.unit?.toLowerCase().includes('garnish')
+      ? garnishLabel
+      : emptyLabel;
   }
 
   return `${ingredient.quantity}${ingredient.unit ? ` ${ingredient.unit}` : ''}`;
@@ -51,8 +59,31 @@ function parseInstructionSteps(step: string[] | string | null): string[] {
     .map((line) => line.replace(/^\d+\.\s*/, ''));
 }
 
-function valueOrUndefind(value: string | null | undefined): string {
-  return value && value.trim() ? value : 'N/A';
+function valueOrUndefined(
+  value: string | null | undefined,
+  emptyValueLabel: string,
+): string {
+  return value && value.trim() ? value : emptyValueLabel;
+}
+
+function formatPrepTimeValue(
+  value: string | null | undefined,
+  language: 'zh-TW' | 'en',
+): string | null {
+  if (!value?.trim()) return null;
+
+  const trimmed = value.trim();
+  if (language === 'zh-TW') {
+    if (/(分鐘|min|minute)/i.test(trimmed)) {
+      return trimmed.replace(/min(ute)?s?/gi, '分鐘');
+    }
+    return `${trimmed} 分鐘`;
+  }
+
+  if (/(分鐘|min|minute)/i.test(trimmed)) {
+    return trimmed.replace(/分鐘/g, 'min');
+  }
+  return `${trimmed} min`;
 }
 
 export default function CocktailDetailSheet({
@@ -60,8 +91,16 @@ export default function CocktailDetailSheet({
   open,
   onClose,
 }: CocktailDetailSheetProps) {
+  const { language, t } = useI18n();
   const topDragStartY = useRef<number | null>(null);
   const edgeSwipeStart = useRef<{ x: number; y: number } | null>(null);
+
+  function getIngredientDisplayName(ingredient: Ingredient): string {
+    if (language === 'zh-TW' && ingredient.name_zhtw?.trim()) {
+      return ingredient.name_zhtw.trim();
+    }
+    return ingredient.name;
+  }
 
   function handleTopDragStart(event: TouchEvent<HTMLDivElement>) {
     topDragStartY.current = event.touches[0]?.clientY ?? null;
@@ -178,53 +217,81 @@ export default function CocktailDetailSheet({
               <div className='mb-6 grid grid-cols-4 gap-2 border-b border-white/10 pb-4 pt-5'>
                 <div>
                   <p className='text-[10px] font-semibold uppercase tracking-[0.2em] text-white/40'>
-                    Prep Time
+                    {t('detailPrepTime')}
                   </p>
                   <p className='mt-1 text-sm font-semibold'>
-                    {valueOrUndefind(cocktail.prep_time)}
+                    {valueOrUndefined(
+                      formatPrepTimeValue(cocktail.prep_time, language),
+                      t('detailValueNA'),
+                    )}
                   </p>
                 </div>
                 <div>
                   <p className='text-[10px] font-semibold uppercase tracking-[0.2em] text-white/40'>
-                    Strength
+                    {t('detailStrength')}
                   </p>
                   <p className='mt-1 text-sm font-semibold'>
-                    {valueOrUndefind(cocktail.strength)}
+                    {valueOrUndefined(
+                      localizeCocktailTerm(
+                        language,
+                        'strength',
+                        cocktail.strength,
+                      ),
+                      t('detailValueNA'),
+                    )}
                   </p>
                 </div>
                 <div>
                   <p className='text-[10px] font-semibold uppercase tracking-[0.2em] text-white/40'>
-                    Method
+                    {t('detailMethod')}
                   </p>
                   <p className='mt-1 text-sm font-semibold'>
-                    {valueOrUndefind(cocktail.method)}
+                    {valueOrUndefined(
+                      localizeCocktailTerm(language, 'method', cocktail.method),
+                      t('detailValueNA'),
+                    )}
                   </p>
                 </div>
                 <div>
                   <p className='text-[10px] font-semibold uppercase tracking-[0.2em] text-white/40'>
-                    Glass
+                    {t('detailGlass')}
                   </p>
                   <p className='mt-1 text-sm font-semibold'>
-                    {valueOrUndefind(cocktail.glass_type)}
+                    {valueOrUndefined(
+                      localizeCocktailTerm(
+                        language,
+                        'glass',
+                        cocktail.glass_type,
+                      ),
+                      t('detailValueNA'),
+                    )}
                   </p>
                 </div>
               </div>
 
               <div className='border-b border-white/10 pb-5'>
                 <h3 className='mb-2 text-xs font-semibold uppercase tracking-[0.25em] text-white/45'>
-                  Ingredients
+                  {t('detailIngredients')}
                 </h3>
                 {cocktail.ingredients.length === 0 ? (
-                  <p className='text-sm text-white/60'>No ingredients data.</p>
+                  <p className='text-sm text-white/60'>
+                    {t('detailNoIngredients')}
+                  </p>
                 ) : (
                   <ul className='divide-y divide-white/10'>
                     {cocktail.ingredients.map((ingredient, index) => (
                       <li
                         key={`${ingredient.name}-${index}`}
                         className='flex items-center justify-between py-3 text-sm'>
-                        <span className='text-white/85'>{ingredient.name}</span>
+                        <span className='text-white/85'>
+                          {getIngredientDisplayName(ingredient)}
+                        </span>
                         <span className='font-semibold text-[#f4af25]'>
-                          {formatIngredientAmount(ingredient)}
+                          {formatIngredientAmount(
+                            ingredient,
+                            t('detailAmountGarnish'),
+                            t('detailAmountEmpty'),
+                          )}
                         </span>
                       </li>
                     ))}
@@ -234,7 +301,7 @@ export default function CocktailDetailSheet({
 
               <div className='pt-5'>
                 <h3 className='mb-2 text-xs font-semibold uppercase tracking-[0.25em] text-white/45'>
-                  Instructions
+                  {t('detailInstructions')}
                 </h3>
                 <ol className='space-y-4'>
                   {parseInstructionSteps(cocktail.step).map((line, index) => (

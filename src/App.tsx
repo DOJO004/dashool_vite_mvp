@@ -3,8 +3,10 @@ import CocktailDetailSheet from './components/CocktailDetailSheet';
 import AboutSheet from './components/AboutSheet';
 import DownloadAppSheet from './components/DownloadAppSheet';
 import type { Cocktail } from './types/cocktail';
+import { useI18n } from './i18n';
 
 function App() {
+  const { language, setLanguage, t } = useI18n();
   const [rows, setRows] = useState<Cocktail[]>([]);
   const [loading, setLoading] = useState(true);
   const [isBooting, setIsBooting] = useState(true);
@@ -130,7 +132,7 @@ function App() {
             <span className='text-[#f4af25]'>D</span>
             <span className='text-white'>ashool</span>
           </h1>
-          <p className='mt-4 text-sm text-white/70'>Loading...</p>
+          <p className='mt-4 text-sm text-white/70'>{t('appBootLoading')}</p>
         </div>
       )}
 
@@ -143,7 +145,7 @@ function App() {
           <div className='relative'>
             <button
               type='button'
-              aria-label='Open menu'
+              aria-label={t('menuOpenAria')}
               onClick={(event) => {
                 event.stopPropagation();
                 setShowMenu((prev) => !prev);
@@ -165,7 +167,7 @@ function App() {
 
             {showMenu && (
               <div
-                className='absolute right-0 top-12 min-w-32 rounded-xl border border-white/15 bg-[#1a1a1a] py-1 shadow-lg'
+                className='absolute right-0 top-12 z-[120] min-w-32 rounded-xl border border-white/15 bg-[#1a1a1a] py-1 shadow-lg'
                 onClick={(event) => event.stopPropagation()}>
                 <button
                   type='button'
@@ -174,7 +176,7 @@ function App() {
                     setShowAbout(true);
                   }}
                   className='block w-full px-4 py-2 text-left text-sm text-white/90 hover:bg-white/10'>
-                  About
+                  {t('menuAbout')}
                 </button>
                 <button
                   type='button'
@@ -183,8 +185,32 @@ function App() {
                     setShowDownloadApp(true);
                   }}
                   className='block w-full px-4 py-2 text-left text-sm text-white/90 hover:bg-white/10'>
-                  Download App
+                  {t('menuDownloadApp')}
                 </button>
+                <div className='mt-1 border-t border-white/10 px-2 pb-2 pt-2'>
+                  <div className='grid grid-cols-2 gap-2'>
+                    <button
+                      type='button'
+                      onClick={() => setLanguage('zh-TW')}
+                      className={`rounded-md px-2 py-1 text-xs ${
+                        language === 'zh-TW'
+                          ? 'bg-white text-black'
+                          : 'bg-white/10 text-white/80 hover:bg-white/20'
+                      }`}>
+                      {t('menuLanguageZh')}
+                    </button>
+                    <button
+                      type='button'
+                      onClick={() => setLanguage('en')}
+                      className={`rounded-md px-2 py-1 text-xs ${
+                        language === 'en'
+                          ? 'bg-white text-black'
+                          : 'bg-white/10 text-white/80 hover:bg-white/20'
+                      }`}>
+                      {t('menuLanguageEn')}
+                    </button>
+                  </div>
+                </div>
               </div>
             )}
           </div>
@@ -196,19 +222,23 @@ function App() {
             type='search'
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder='Search cocktails...'
+            placeholder={t('searchPlaceholder')}
             disabled={loading}
             className='w-full bg-transparent text-base text-white placeholder:text-white/40 focus:outline-none'
           />
         </div>
 
         <p className='mb-3 text-xs font-semibold uppercase tracking-[0.25em] text-white/45'>
-          Explore Classics
+          {t('sectionExploreClassics')}
         </p>
 
-        {error && <p className='text-red-300'>Error: {error}</p>}
+        {error && (
+          <p className='text-red-300'>
+            {t('errorPrefix')}: {error}
+          </p>
+        )}
         {!loading && !error && filteredCocktails.length === 0 && (
-          <p className='text-white/70'>No data found.</p>
+          <p className='text-white/70'>{t('noDataFound')}</p>
         )}
 
         <section className='space-y-6'>
@@ -218,7 +248,7 @@ function App() {
                 <div className='h-52 w-full rounded-3xl bg-white/10' />
                 <div className='mt-3 h-8 w-2/3 rounded-lg bg-white/10' />
                 <p className='mt-2 text-xs text-white/40'>
-                  Loading cocktail...
+                  {t('loadingCocktail')}
                 </p>
               </article>
             ))}
@@ -273,20 +303,20 @@ function App() {
       {showAgeGate && (
         <div className='fixed inset-0 z-[100] flex items-center justify-center bg-black/85 px-6'>
           <div className='w-full max-w-sm rounded-2xl border border-white/20 bg-[#121212] p-6 text-center'>
-            <h2 className='text-2xl font-semibold'>年齡確認</h2>
-            <p className='mt-3 text-white/80'>請問你是否已滿 18 歲？</p>
+            <h2 className='text-2xl font-semibold'>{t('ageGateTitle')}</h2>
+            <p className='mt-3 text-white/80'>{t('ageGateQuestion')}</p>
             <div className='mt-6 grid grid-cols-2 gap-3'>
               <button
                 type='button'
                 onClick={handleConfirmAdult}
                 className='rounded-xl bg-[#f4af25] px-4 py-3 font-semibold text-[#18120b]'>
-                是
+                {t('ageGateYes')}
               </button>
               <button
                 type='button'
                 onClick={handleRejectAdult}
                 className='rounded-xl border border-white/20 px-4 py-3 font-semibold text-white'>
-                否
+                {t('ageGateNo')}
               </button>
             </div>
           </div>
