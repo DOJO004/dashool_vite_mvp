@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import CocktailDetailSheet from './components/CocktailDetailSheet';
 import AboutSheet from './components/AboutSheet';
+import DownloadAppSheet from './components/DownloadAppSheet';
 import type { Cocktail } from './types/cocktail';
 
 function App() {
@@ -11,10 +12,13 @@ function App() {
   const [error, setError] = useState<string | null>(null);
   const [query, setQuery] = useState('');
   const [debouncedQuery, setDebouncedQuery] = useState('');
-  const [selectedCocktail, setSelectedCocktail] = useState<Cocktail | null>(null);
+  const [selectedCocktail, setSelectedCocktail] = useState<Cocktail | null>(
+    null,
+  );
   const [showAgeGate, setShowAgeGate] = useState(false);
   const [showMenu, setShowMenu] = useState(false);
   const [showAbout, setShowAbout] = useState(false);
+  const [showDownloadApp, setShowDownloadApp] = useState(false);
 
   useEffect(() => {
     const fadeTimer = window.setTimeout(() => {
@@ -78,13 +82,15 @@ function App() {
   }, []);
 
   useEffect(() => {
-    const shouldLockBody = Boolean(selectedCocktail || showAgeGate || showAbout);
+    const shouldLockBody = Boolean(
+      selectedCocktail || showAgeGate || showAbout || showDownloadApp,
+    );
     document.body.style.overflow = shouldLockBody ? 'hidden' : '';
 
     return () => {
       document.body.style.overflow = '';
     };
-  }, [selectedCocktail, showAgeGate, showAbout]);
+  }, [selectedCocktail, showAgeGate, showAbout, showDownloadApp]);
 
   useEffect(() => {
     function handleWindowClick() {
@@ -170,6 +176,15 @@ function App() {
                   className='block w-full px-4 py-2 text-left text-sm text-white/90 hover:bg-white/10'>
                   About
                 </button>
+                <button
+                  type='button'
+                  onClick={() => {
+                    setShowMenu(false);
+                    setShowDownloadApp(true);
+                  }}
+                  className='block w-full px-4 py-2 text-left text-sm text-white/90 hover:bg-white/10'>
+                  Download App
+                </button>
               </div>
             )}
           </div>
@@ -202,7 +217,9 @@ function App() {
               <article key={`skeleton-${item}`} className='animate-pulse'>
                 <div className='h-52 w-full rounded-3xl bg-white/10' />
                 <div className='mt-3 h-8 w-2/3 rounded-lg bg-white/10' />
-                <p className='mt-2 text-xs text-white/40'>Loading cocktail...</p>
+                <p className='mt-2 text-xs text-white/40'>
+                  Loading cocktail...
+                </p>
               </article>
             ))}
 
@@ -248,6 +265,10 @@ function App() {
       />
 
       <AboutSheet open={showAbout} onClose={() => setShowAbout(false)} />
+      <DownloadAppSheet
+        open={showDownloadApp}
+        onClose={() => setShowDownloadApp(false)}
+      />
 
       {showAgeGate && (
         <div className='fixed inset-0 z-[100] flex items-center justify-center bg-black/85 px-6'>
