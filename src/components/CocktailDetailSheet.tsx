@@ -1,8 +1,10 @@
 import { useRef, type TouchEvent } from 'react';
 import type { Cocktail, Ingredient } from '../types/cocktail';
+import type { CocktailRecommendation } from '../services/recommendation';
 
 type CocktailDetailSheetProps = {
   cocktail: Cocktail | null;
+  recommendation: CocktailRecommendation | null;
   open: boolean;
   onClose: () => void;
 };
@@ -55,8 +57,18 @@ function valueOrUndefind(value: string | null | undefined): string {
   return value && value.trim() ? value : 'N/A';
 }
 
+function renderStatusLabel(recommendation: CocktailRecommendation | null): string {
+  if (!recommendation) return 'No recommendation';
+  if (recommendation.status === 'can_make') return 'Can make now';
+  if (recommendation.status === 'almost') {
+    return `Almost ready (missing ${recommendation.missingIngredients.length})`;
+  }
+  return `Missing ${recommendation.missingIngredients.length}`;
+}
+
 export default function CocktailDetailSheet({
   cocktail,
+  recommendation,
   open,
   onClose,
 }: CocktailDetailSheetProps) {
@@ -108,6 +120,12 @@ export default function CocktailDetailSheet({
       onClose();
     }
   }
+
+  const ownedIngredients = recommendation
+    ? recommendation.requiredIngredients.filter(
+        (item) => !recommendation.missingIngredients.includes(item),
+      )
+    : [];
 
   return (
     <>
@@ -171,6 +189,9 @@ export default function CocktailDetailSheet({
                 <h2 className='text-5xl font-semibold leading-none'>
                   {cocktail.name}
                 </h2>
+                <p className='mt-3 inline-flex rounded-full bg-black/45 px-3 py-1 text-xs font-semibold text-[#f4af25]'>
+                  {renderStatusLabel(recommendation)}
+                </p>
               </div>
             </div>
 
@@ -208,6 +229,33 @@ export default function CocktailDetailSheet({
                     {valueOrUndefind(cocktail.glass_type)}
                   </p>
                 </div>
+              </div>
+
+              <div className='mb-5 rounded-2xl border border-white/10 bg-white/[0.03] p-4'>
+                <h3 className='mb-2 text-xs font-semibold uppercase tracking-[0.25em] text-white/45'>
+                  Inventory Match
+                </h3>
+                {recommendation ? (
+                  <>
+                    <p className='text-sm text-white/80'>
+                      Owned {ownedIngredients.length} / Required{' '}
+                      {recommendation.requiredIngredients.length}
+                    </p>
+                    {recommendation.missingIngredients.length > 0 ? (
+                      <p className='mt-2 text-sm text-[#f4af25]'>
+                        Missing: {recommendation.missingIngredients.join(', ')}
+                      </p>
+                    ) : (
+                      <p className='mt-2 text-sm text-green-300'>
+                        All required ingredients are available.
+                      </p>
+                    )}
+                  </>
+                ) : (
+                  <p className='text-sm text-white/70'>
+                    Sign in to view your inventory match for this cocktail.
+                  </p>
+                )}
               </div>
 
               <div className='border-b border-white/10 pb-5'>

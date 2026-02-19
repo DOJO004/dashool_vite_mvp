@@ -10,10 +10,12 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "notion:test": "node scripts/notion-test.mjs",
-    "notion:export": "node scripts/notion-test.mjs > public/notion-data.json"
+    "notion:export": "node scripts/notion-test.mjs > public/notion-data.json",
+    "ingredients:sql": "node scripts/generate-ingredients-sql.mjs"
   },
   "dependencies": {
     "@notionhq/client": "^5.9.0",
+    "@supabase/supabase-js": "^2.97.0",
     "@tailwindcss/vite": "^4.1.18",
     "dotenv": "^17.3.1",
     "react": "^19.2.0",
