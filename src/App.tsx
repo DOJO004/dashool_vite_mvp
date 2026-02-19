@@ -183,7 +183,7 @@ function App() {
             onChange={(event) => setQuery(event.target.value)}
             placeholder='Search cocktails...'
             disabled={loading}
-            className='w-full bg-transparent text-sm text-white placeholder:text-white/40 focus:outline-none'
+            className='w-full bg-transparent text-base text-white placeholder:text-white/40 focus:outline-none'
           />
         </div>
 
