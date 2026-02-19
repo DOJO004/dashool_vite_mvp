@@ -224,8 +224,16 @@ function App() {
             onChange={(event) => setQuery(event.target.value)}
             placeholder={t('searchPlaceholder')}
             disabled={loading}
-            className='w-full bg-transparent text-base text-white placeholder:text-white/40 focus:outline-none'
+            className='min-w-0 flex-1 bg-transparent text-base text-white placeholder:text-white/40 focus:outline-none'
           />
+          <button
+            type='button'
+            onClick={() => setQuery('')}
+            aria-label={t('searchClearAria')}
+            disabled={!query || loading}
+            className='shrink-0 rounded-full px-1 text-lg leading-none text-white/60 transition hover:text-white/95 disabled:cursor-default disabled:opacity-30'>
+            ×
+          </button>
         </div>
 
         <p className='mb-3 text-xs font-semibold uppercase tracking-[0.25em] text-white/45'>

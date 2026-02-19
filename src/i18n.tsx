@@ -16,6 +16,7 @@ type Dictionary = {
   menuDownloadApp: string;
   menuLanguageZh: string;
   menuLanguageEn: string;
+  searchClearAria: string;
   searchPlaceholder: string;
   sectionExploreClassics: string;
   errorPrefix: string;
@@ -94,6 +95,7 @@ const dictionaries: Record<Language, Dictionary> = {
     menuDownloadApp: '下載 App',
     menuLanguageZh: '中文',
     menuLanguageEn: 'English',
+    searchClearAria: '清除搜尋',
     searchPlaceholder: '搜尋調酒...',
     sectionExploreClassics: '經典調酒',
     errorPrefix: '錯誤',
@@ -170,6 +172,7 @@ const dictionaries: Record<Language, Dictionary> = {
     menuDownloadApp: 'Download App',
     menuLanguageZh: '中文',
     menuLanguageEn: 'English',
+    searchClearAria: 'Clear search',
     searchPlaceholder: 'Search cocktails...',
     sectionExploreClassics: 'Explore Classics',
     errorPrefix: 'Error',

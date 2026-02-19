@@ -1,1 +1,8 @@
 @import 'tailwindcss';
+
+/* Use a custom clear button in UI to keep behavior consistent across platforms. */
+input[type='search']::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+  display: none;
+}
