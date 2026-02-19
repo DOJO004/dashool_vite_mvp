@@ -10,7 +10,7 @@ export type Cocktail = {
   prep_time?: string | null;
   strength?: string | null;
   method: string | null;
-  step: string | null;
+  step: string[] | string | null;
   image_url: string | null;
   glass_type: string | null;
   published: boolean;

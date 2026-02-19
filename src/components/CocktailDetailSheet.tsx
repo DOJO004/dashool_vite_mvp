@@ -19,8 +19,30 @@ function formatIngredientAmount(ingredient: Ingredient) {
   return `${ingredient.quantity}${ingredient.unit ? ` ${ingredient.unit}` : ''}`;
 }
 
-function parseInstructionSteps(step: string | null): string[] {
+function parseInstructionSteps(step: string[] | string | null): string[] {
   if (!step) return [];
+
+  if (Array.isArray(step)) {
+    return step
+      .map((line) => String(line).trim())
+      .filter(Boolean)
+      .map((line) => line.replace(/^\d+\.\s*/, ''));
+  }
+
+  const trimmed = step.trim();
+  if (trimmed.startsWith('[') && trimmed.endsWith(']')) {
+    try {
+      const parsed = JSON.parse(trimmed);
+      if (Array.isArray(parsed)) {
+        return parsed
+          .map((line) => String(line).trim())
+          .filter(Boolean)
+          .map((line) => line.replace(/^\d+\.\s*/, ''));
+      }
+    } catch {
+      // Fallback to line-splitting for non-JSON strings.
+    }
+  }
 
   return step
     .split('\n')

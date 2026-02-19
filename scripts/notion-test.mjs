@@ -291,27 +291,85 @@ function toNullableString(value) {
   return null;
 }
 
+function normalizeStep(value) {
+  const step = toNullableString(value);
+  if (!step) return null;
+
+  const trimmed = step.trim();
+  if (trimmed.startsWith('[') && trimmed.endsWith(']')) {
+    try {
+      const parsed = JSON.parse(trimmed);
+      if (Array.isArray(parsed)) {
+        return JSON.stringify(parsed);
+      }
+    } catch {
+      // Fall through to generic newline cleanup.
+    }
+  }
+
+  return step
+    .replace(/\r?\n/g, ' ')
+    .replace(/\s{2,}/g, ' ')
+    .trim();
+}
+
 function formatIngredient(ingredientRow) {
   return {
     name: getField(ingredientRow.properties, ['Name', 'name'], ''),
-    quantity: getField(ingredientRow.properties, ['Quantity', 'quantity'], null),
+    quantity: getField(
+      ingredientRow.properties,
+      ['Quantity', 'quantity'],
+      null,
+    ),
     unit: getField(ingredientRow.properties, ['Unit', 'unit'], null),
     type: getField(ingredientRow.properties, ['Type', 'type'], null),
   };
+}
+
+function sortIngredientsByType(ingredients) {
+  const typePriority = new Map([
+    ['base wine', 0],
+    ['ingredients', 1],
+    ['decorations', 2],
+    ['decoration', 2],
+  ]);
+
+  return [...ingredients].sort((a, b) => {
+    const aType = String(a.type || '')
+      .trim()
+      .toLowerCase();
+    const bType = String(b.type || '')
+      .trim()
+      .toLowerCase();
+
+    const aPriority = typePriority.get(aType) ?? 99;
+    const bPriority = typePriority.get(bType) ?? 99;
+
+    if (aPriority !== bPriority) return aPriority - bPriority;
+    return String(a.name || '').localeCompare(String(b.name || ''));
+  });
 }
 
 function formatCocktail(cocktailRow, ingredientRows) {
   return {
     name: getField(cocktailRow.properties, ['Name', 'name'], ''),
     prep_time: toNullableString(
-      getField(cocktailRow.properties, ['Prep Time', 'prep_time', 'prep time'], null),
+      getField(
+        cocktailRow.properties,
+        ['Prep Time', 'prep_time', 'prep time'],
+        null,
+      ),
     ),
     strength: toNullableString(
       getField(cocktailRow.properties, ['Strength', 'strength'], null),
     ),
     method: getField(cocktailRow.properties, ['Method', 'method'], null),
-    step: getField(cocktailRow.properties, ['Step', 'step'], null),
-    image_url: toImageUrl(getField(cocktailRow.properties, ['Image', 'image'], [])),
+    step: normalizeStep(
+      getField(cocktailRow.properties, ['Step', 'step'], null),
+    ),
+    image_url: toImageUrl(
+      getField(cocktailRow.properties, ['Image', 'image'], []),
+    ),
     glass_type: getField(
       cocktailRow.properties,
       ['Glass Type', 'glass_type', 'glass type'],
@@ -320,7 +378,9 @@ function formatCocktail(cocktailRow, ingredientRows) {
     published: toBoolean(
       getField(cocktailRow.properties, ['Published', 'published'], false),
     ),
-    ingredients: ingredientRows.map((row) => formatIngredient(row)),
+    ingredients: sortIngredientsByType(
+      ingredientRows.map((row) => formatIngredient(row)),
+    ),
   };
 }
 
@@ -430,7 +490,10 @@ async function main() {
   const ingredientIdsSet = new Set(ingredientRows.map((row) => row.id));
   const cocktailIdsSet = new Set(rows.map((row) => row.id));
   const reverseIngredientIdsByCocktail =
-    buildIngredientIdsByCocktailFromIngredientRows(ingredientRows, cocktailIdsSet);
+    buildIngredientIdsByCocktailFromIngredientRows(
+      ingredientRows,
+      cocktailIdsSet,
+    );
 
   rows = rows.map((cocktailRow) => {
     const directIngredientIds = findIngredientRelationIds(
