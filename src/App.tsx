@@ -3,6 +3,10 @@ import CocktailDetailSheet from './components/CocktailDetailSheet';
 import AboutSheet from './components/AboutSheet';
 import DownloadAppSheet from './components/DownloadAppSheet';
 import InventorySheet from './components/InventorySheet';
+import LoginSheet from './components/LoginSheet';
+import AppHeader from './components/AppHeader';
+import SearchBar from './components/SearchBar';
+import GuestLoginCTA from './components/GuestLoginCTA';
 import { useI18n } from './i18n';
 import type { Cocktail } from './types/cocktail';
 import {
@@ -79,6 +83,7 @@ function App() {
   const [session, setSession] = useState<AuthSession | null>(null);
   const [email, setEmail] = useState('');
   const [magicLinkSent, setMagicLinkSent] = useState(false);
+  const [showAuthForm, setShowAuthForm] = useState(false);
 
   const [inventoryNames, setInventoryNames] = useState<string[]>([]);
   const [catalogIngredients, setCatalogIngredients] = useState<
@@ -185,7 +190,8 @@ function App() {
       showAgeGate ||
       showAbout ||
       showDownloadApp ||
-      showInventory,
+      showInventory ||
+      showAuthForm,
     );
     document.body.style.overflow = shouldLockBody ? 'hidden' : '';
 
@@ -198,6 +204,7 @@ function App() {
     showAbout,
     showDownloadApp,
     showInventory,
+    showAuthForm,
   ]);
 
   useEffect(() => {
@@ -397,7 +404,7 @@ function App() {
   if (authLoading) {
     return (
       <main className='flex min-h-screen items-center justify-center bg-[#121212] text-white'>
-        <p className='text-sm text-white/70'>Checking session...</p>
+        <p className='text-sm text-white/70'>{t('authCheckingSession')}</p>
       </main>
     );
   }
@@ -418,166 +425,65 @@ function App() {
       )}
 
       <div className='mx-auto flex w-full max-w-md flex-col px-5 pb-28 pt-6'>
-        <header className='mb-6 flex items-center justify-between'>
-          <h1 className='text-3xl font-semibold tracking-tight'>
-            <span className='text-[#f4af25]'>D</span>
-            <span className='text-white'>ashool</span>
-          </h1>
-          <div className='relative'>
-            <button
-              type='button'
-              aria-label={t('menuOpenAria')}
-              onClick={(event) => {
-                event.stopPropagation();
-                setShowMenu((prev) => !prev);
-              }}
-              className='flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-white/5 text-white/80'>
-              <svg
-                viewBox='0 0 24 24'
-                fill='none'
-                xmlns='http://www.w3.org/2000/svg'
-                className='h-5 w-5'>
-                <path
-                  d='M4 7H20M4 12H20M4 17H20'
-                  stroke='currentColor'
-                  strokeWidth='1.8'
-                  strokeLinecap='round'
-                />
-              </svg>
-            </button>
+        <AppHeader
+          session={session}
+          showMenu={showMenu}
+          setShowMenu={setShowMenu}
+          onOpenInventory={() => {
+            setShowMenu(false);
+            setShowInventory(true);
+          }}
+          onOpenAbout={() => {
+            setShowMenu(false);
+            setShowAbout(true);
+          }}
+          onOpenDownloadApp={() => {
+            setShowMenu(false);
+            setShowDownloadApp(true);
+          }}
+          onSignOut={handleLogout}
+          onSignInWithGoogle={() => {
+            setShowMenu(false);
+            handleGoogleLogin();
+          }}
+        />
 
-            {showMenu && (
-              <div
-                className='absolute right-0 top-12 z-[120] min-w-40 rounded-xl border border-white/15 bg-[#1a1a1a] py-1 shadow-lg'
-                onClick={(event) => event.stopPropagation()}>
-                {session && (
-                  <button
-                    type='button'
-                    onClick={() => {
-                      setShowMenu(false);
-                      setShowInventory(true);
-                    }}
-                    className='block w-full px-4 py-2 text-left text-sm text-white/90 hover:bg-white/10'>
-                    {t('menuMyInventory')}
-                  </button>
-                )}
-                <button
-                  type='button'
-                  onClick={() => {
-                    setShowMenu(false);
-                    setShowAbout(true);
-                  }}
-                  className='block w-full px-4 py-2 text-left text-sm text-white/90 hover:bg-white/10'>
-                  {t('menuAbout')}
-                </button>
-                <button
-                  type='button'
-                  onClick={() => {
-                    setShowMenu(false);
-                    setShowDownloadApp(true);
-                  }}
-                  className='block w-full px-4 py-2 text-left text-sm text-white/90 hover:bg-white/10'>
-                  {t('menuDownloadApp')}
-                </button>
-                {session ? (
-                  <button
-                    type='button'
-                    onClick={handleLogout}
-                    className='block w-full px-4 py-2 text-left text-sm text-red-300 hover:bg-white/10'>
-                    Sign out
-                  </button>
-                ) : (
-                  <button
-                    type='button'
-                    onClick={() => {
-                      setShowMenu(false);
-                      handleGoogleLogin();
-                    }}
-                    className='block w-full px-4 py-2 text-left text-sm text-white/90 hover:bg-white/10'>
-                    Sign in with Google
-                  </button>
-                )}
-              </div>
+        {session && (
+          <p className='mb-3 text-xs text-white/50'>
+            {t('authSignedInAs').replace(
+              '{user}',
+              session.user.email || session.user.id,
             )}
-          </div>
-        </header>
-
-        <p className='mb-3 text-xs text-white/50'>
-          {session
-            ? t('authSignedInAs').replace(
-                '{user}',
-                session.user.email || session.user.id,
-              )
-            : t('authGuestMode')}
-        </p>
-
-        {!session && (
-          <div className='mb-5 rounded-2xl border border-white/15 bg-white/5 p-4'>
-            <p className='mb-2 text-xs uppercase tracking-[0.2em] text-white/45'>
-              {t('authSignInForInventory')}
-            </p>
-            <input
-              type='email'
-              value={email}
-              onChange={(event) => setEmail(event.target.value)}
-              placeholder={t('authEmailPlaceholder')}
-              className='mb-3 w-full rounded-xl border border-white/15 bg-[#0f0f0f] px-3 py-2 text-sm text-white placeholder:text-white/40 focus:outline-none'
-            />
-            <button
-              type='button'
-              onClick={handleSendMagicLink}
-              disabled={!email.trim() || Boolean(setupError)}
-              className='w-full rounded-xl bg-[#f4af25] px-4 py-2 font-semibold text-[#18120b] disabled:cursor-not-allowed disabled:opacity-50'>
-              {t('authSendMagicLink')}
-            </button>
-            <button
-              type='button'
-              onClick={handleGoogleLogin}
-              disabled={Boolean(setupError)}
-              className='mt-2 w-full rounded-xl border border-white/20 px-4 py-2 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50'>
-              {t('authContinueWithGoogle')}
-            </button>
-            {magicLinkSent && (
-              <p className='mt-3 text-xs text-green-300'>
-                {t('authMagicLinkSent')}
-              </p>
-            )}
-            {setupError && (
-              <p className='mt-2 text-sm text-red-300'>{setupError}</p>
-            )}
-          </div>
+          </p>
         )}
 
-        <div className='mb-5 flex items-center gap-3 rounded-2xl bg-white/10 px-4 py-3 text-white/60'>
-          <span>⌕</span>
-          <input
-            type='search'
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
-            placeholder={t('searchPlaceholder')}
-            disabled={loading}
-            className='min-w-0 flex-1 bg-transparent text-base text-white placeholder:text-white/40 focus:outline-none'
-          />
-          <button
-            type='button'
-            onClick={() => setQuery('')}
-            aria-label={t('searchClearAria')}
-            disabled={!query || loading}
-            className='shrink-0 rounded-full px-1 text-lg leading-none text-white/60 transition hover:text-white/95 disabled:cursor-default disabled:opacity-30'>
-            ×
-          </button>
-        </div>
+        {!session && (
+          <GuestLoginCTA onOpenLogin={() => setShowAuthForm((prev) => !prev)} />
+        )}
+
+        <SearchBar
+          query={query}
+          onQueryChange={setQuery}
+          loading={loading}
+          onClear={() => setQuery('')}
+        />
 
         <p className='mb-3 text-xs font-semibold uppercase tracking-[0.25em] text-white/45'>
           {t('sectionExploreClassics')}
         </p>
 
         {authError && (
-          <p className='mb-4 text-sm text-red-300'>Auth error: {authError}</p>
+          <p className='mb-4 text-sm text-red-300'>
+            {t('authErrorPrefix')}: {authError}
+          </p>
         )}
-        {error && <p className='text-red-300'>Error: {error}</p>}
+        {error && (
+          <p className='text-red-300'>
+            {t('errorPrefix')}: {error}
+          </p>
+        )}
         {!loading && !error && cocktailCards.length === 0 && (
-          <p className='text-white/70'>No data found.</p>
+          <p className='text-white/70'>{t('noDataFound')}</p>
         )}
 
         <section className='space-y-6'>
@@ -613,15 +519,14 @@ function App() {
                     ) : (
                       <div className='h-52 w-full bg-gradient-to-b from-[#1b1f27] to-[#0d1017]' />
                     )}
+                    <div className='absolute inset-0 bg-gradient-to-t from-black/70 via-black/25 to-transparent' />
+                    <div className='absolute bottom-3 left-3 right-3'>
+                      <h2 className='text-3xl font-medium leading-none text-white'>
+                        {row.name}
+                      </h2>
+                    </div>
                   </div>
                 </button>
-                <div className='mt-3 flex items-start justify-between gap-2'>
-                  <div>
-                    <h2 className='text-3xl font-medium leading-none'>
-                      {row.name}
-                    </h2>
-                  </div>
-                </div>
               </article>
             ))}
         </section>
@@ -632,6 +537,14 @@ function App() {
         recommendation={selectedRecommendation}
         open={Boolean(selectedCocktail)}
         onClose={() => setSelectedCocktail(null)}
+        onRequestLogin={() => setShowAuthForm(true)}
+        onManageInventory={() => {
+          if (session) {
+            setShowInventory(true);
+            return;
+          }
+          setShowAuthForm(true);
+        }}
       />
 
       <InventorySheet
@@ -647,6 +560,18 @@ function App() {
       <DownloadAppSheet
         open={showDownloadApp}
         onClose={() => setShowDownloadApp(false)}
+      />
+
+      <LoginSheet
+        open={showAuthForm}
+        onClose={() => setShowAuthForm(false)}
+        email={email}
+        onEmailChange={setEmail}
+        onSendMagicLink={handleSendMagicLink}
+        onContinueWithGoogle={handleGoogleLogin}
+        canSendMagicLink={Boolean(email.trim()) && !setupError}
+        setupError={setupError}
+        magicLinkSent={magicLinkSent}
       />
 
       {showAgeGate && (

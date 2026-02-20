@@ -13,6 +13,7 @@ type Dictionary = {
   appBootLoading: string;
   menuOpenAria: string;
   menuMyInventory: string;
+  menuSignOut: string;
   menuAbout: string;
   menuDownloadApp: string;
   menuLanguageZh: string;
@@ -86,6 +87,16 @@ type Dictionary = {
   detailAmountGarnish: string;
   detailAmountEmpty: string;
   detailValueNA: string;
+  detailStatusNoRecommendation: string;
+  detailStatusCanMakeNow: string;
+  detailStatusAlmostReady: string;
+  detailStatusMissingCount: string;
+  detailInventoryStatus: string;
+  detailInventoryManageAria: string;
+  detailInventoryHave: string;
+  detailInventoryNeed: string;
+  detailInventoryNoMatchingItems: string;
+  detailInventoryNoMissingItems: string;
 
   inventorySearchPlaceholder: string;
   inventoryOwnedLabel: string;
@@ -99,6 +110,10 @@ type Dictionary = {
   authMagicLinkSent: string;
   authSignedInAs: string;
   authGuestMode: string;
+  authGuestModeTitle: string;
+  authMenuSignInWithGoogle: string;
+  authCheckingSession: string;
+  authErrorPrefix: string;
 };
 
 const dictionaries: Record<Language, Dictionary> = {
@@ -106,6 +121,7 @@ const dictionaries: Record<Language, Dictionary> = {
     appBootLoading: '載入中...',
     menuOpenAria: '開啟選單',
     menuMyInventory: '我的庫存',
+    menuSignOut: '登出',
     menuAbout: '關於',
     menuDownloadApp: '下載 App',
     menuLanguageZh: '中文',
@@ -179,6 +195,16 @@ const dictionaries: Record<Language, Dictionary> = {
     detailAmountGarnish: '裝飾',
     detailAmountEmpty: '-',
     detailValueNA: '無',
+    detailStatusNoRecommendation: '尚無推薦結果',
+    detailStatusCanMakeNow: '現在可調製',
+    detailStatusAlmostReady: '快完成了（缺少 {count} 項）',
+    detailStatusMissingCount: '缺少 {count} 項',
+    detailInventoryStatus: '庫存狀態',
+    detailInventoryManageAria: '管理庫存',
+    detailInventoryHave: '已擁有',
+    detailInventoryNeed: '尚需',
+    detailInventoryNoMatchingItems: '沒有符合的項目',
+    detailInventoryNoMissingItems: '不缺任何材料',
 
     inventorySearchPlaceholder: '搜尋原料...',
     inventoryOwnedLabel: '已擁有',
@@ -192,11 +218,16 @@ const dictionaries: Record<Language, Dictionary> = {
     authMagicLinkSent: '登入連結已寄出，請到信箱收信。',
     authSignedInAs: '已登入：{user}',
     authGuestMode: '訪客模式：你可以瀏覽酒譜，登入後可管理個人庫存。',
+    authGuestModeTitle: '訪客模式',
+    authMenuSignInWithGoogle: '使用 Google 登入',
+    authCheckingSession: '檢查登入狀態中...',
+    authErrorPrefix: '登入錯誤',
   },
   en: {
     appBootLoading: 'Loading...',
     menuOpenAria: 'Open menu',
     menuMyInventory: 'My Inventory',
+    menuSignOut: 'Sign out',
     menuAbout: 'About',
     menuDownloadApp: 'Download App',
     menuLanguageZh: '中文',
@@ -272,6 +303,16 @@ const dictionaries: Record<Language, Dictionary> = {
     detailAmountGarnish: 'Garnish',
     detailAmountEmpty: '-',
     detailValueNA: 'N/A',
+    detailStatusNoRecommendation: 'No recommendation',
+    detailStatusCanMakeNow: 'Can make now',
+    detailStatusAlmostReady: 'Almost ready (missing {count})',
+    detailStatusMissingCount: 'Missing {count}',
+    detailInventoryStatus: 'Inventory Status',
+    detailInventoryManageAria: 'Manage inventory',
+    detailInventoryHave: 'Have',
+    detailInventoryNeed: 'Need',
+    detailInventoryNoMatchingItems: 'No matching items',
+    detailInventoryNoMissingItems: 'No missing items',
 
     inventorySearchPlaceholder: 'Search ingredient...',
     inventoryOwnedLabel: 'Owned',
@@ -286,6 +327,10 @@ const dictionaries: Record<Language, Dictionary> = {
     authSignedInAs: 'Signed in as {user}',
     authGuestMode:
       'Guest mode: you can browse recipes. Sign in to manage inventory.',
+    authGuestModeTitle: 'Guest mode',
+    authMenuSignInWithGoogle: 'Sign in with Google',
+    authCheckingSession: 'Checking session...',
+    authErrorPrefix: 'Auth error',
   },
 };
 

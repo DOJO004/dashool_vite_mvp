@@ -9,6 +9,8 @@ type CocktailDetailSheetProps = {
   recommendation: CocktailRecommendation | null;
   open: boolean;
   onClose: () => void;
+  onRequestLogin?: () => void;
+  onManageInventory?: () => void;
 };
 
 function formatIngredientAmount(
@@ -88,15 +90,8 @@ function formatPrepTimeValue(
   return `${trimmed} min`;
 }
 
-function renderStatusLabel(
-  recommendation: CocktailRecommendation | null,
-): string {
-  if (!recommendation) return 'No recommendation';
-  if (recommendation.status === 'can_make') return 'Can make now';
-  if (recommendation.status === 'almost') {
-    return `Almost ready (missing ${recommendation.missingIngredients.length})`;
-  }
-  return `Missing ${recommendation.missingIngredients.length}`;
+function normalizeIngredientKey(value: string): string {
+  return value.trim().toLowerCase().replace(/\s+/g, ' ');
 }
 
 export default function CocktailDetailSheet({
@@ -104,6 +99,8 @@ export default function CocktailDetailSheet({
   recommendation,
   open,
   onClose,
+  onRequestLogin,
+  onManageInventory,
 }: CocktailDetailSheetProps) {
   const { language, t } = useI18n();
   const topDragStartY = useRef<number | null>(null);
@@ -167,6 +164,36 @@ export default function CocktailDetailSheet({
         (item) => !recommendation.missingIngredients.includes(item),
       )
     : [];
+
+  const ingredientDisplayNameMap = new Map<string, string>();
+  cocktail?.ingredients.forEach((ingredient) => {
+    const key = normalizeIngredientKey(ingredient.name || '');
+    if (!key) return;
+    if (ingredientDisplayNameMap.has(key)) return;
+    ingredientDisplayNameMap.set(key, getIngredientDisplayName(ingredient));
+  });
+
+  function getDisplayNameByRawName(name: string): string {
+    const key = normalizeIngredientKey(name);
+    return ingredientDisplayNameMap.get(key) || name;
+  }
+
+  function renderStatusLabel(recommendationValue: CocktailRecommendation | null): string {
+    if (!recommendationValue) return t('detailStatusNoRecommendation');
+    if (recommendationValue.status === 'can_make') {
+      return t('detailStatusCanMakeNow');
+    }
+    if (recommendationValue.status === 'almost') {
+      return t('detailStatusAlmostReady').replace(
+        '{count}',
+        String(recommendationValue.missingIngredients.length),
+      );
+    }
+    return t('detailStatusMissingCount').replace(
+      '{count}',
+      String(recommendationValue.missingIngredients.length),
+    );
+  }
 
   return (
     <>
@@ -292,31 +319,73 @@ export default function CocktailDetailSheet({
                 </div>
               </div>
 
-              <div className='mb-5 rounded-2xl border border-white/10 bg-white/[0.03] p-4'>
-                <h3 className='mb-2 text-xs font-semibold uppercase tracking-[0.25em] text-white/45'>
-                  Inventory Match
-                </h3>
-                {recommendation ? (
-                  <>
-                    <p className='text-sm text-white/80'>
-                      Owned {ownedIngredients.length} / Required{' '}
-                      {recommendation.requiredIngredients.length}
-                    </p>
-                    {recommendation.missingIngredients.length > 0 ? (
-                      <p className='mt-2 text-sm text-[#f4af25]'>
-                        Missing: {recommendation.missingIngredients.join(', ')}
-                      </p>
-                    ) : (
-                      <p className='mt-2 text-sm text-green-300'>
-                        All required ingredients are available.
-                      </p>
-                    )}
-                  </>
-                ) : (
-                  <p className='text-sm text-white/70'>
-                    Sign in to view your inventory match for this cocktail.
-                  </p>
-                )}
+              <div className='mb-5'>
+                <div className='mb-3 flex items-center justify-between'>
+                  <h3 className='text-xs font-semibold uppercase tracking-[0.25em] text-white/45'>
+                    {t('detailInventoryStatus')}
+                  </h3>
+                  <button
+                    type='button'
+                    onClick={() => onManageInventory?.()}
+                    aria-label={t('detailInventoryManageAria')}
+                    className='flex h-6 w-6 items-center justify-center rounded-full border border-[#f4af25]/35 bg-[#f4af25]/10 text-sm font-semibold text-[#f4af25]'>
+                    +
+                  </button>
+                </div>
+                <div className='rounded-2xl border border-white/10 bg-[#151515] p-3'>
+                  {recommendation ? (
+                    <div className='grid grid-cols-2 gap-3'>
+                      <div className='rounded-xl border border-white/5 bg-[#111111] p-3'>
+                        <p className='mb-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-white/40'>
+                          {t('detailInventoryHave')}
+                        </p>
+                        {ownedIngredients.length === 0 ? (
+                          <p className='text-xs italic text-white/35'>
+                            {t('detailInventoryNoMatchingItems')}
+                          </p>
+                        ) : (
+                          <ul className='flex flex-wrap gap-2'>
+                            {ownedIngredients.map((item) => (
+                              <li
+                                key={`owned-${item}`}
+                                className='rounded-full border border-green-400/20 bg-green-400/10 px-2 py-1 text-[11px] font-semibold text-green-300'>
+                                {getDisplayNameByRawName(item)}
+                              </li>
+                            ))}
+                          </ul>
+                        )}
+                      </div>
+
+                      <div className='rounded-xl border border-white/5 bg-[#111111] p-3'>
+                        <p className='mb-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-white/40'>
+                          {t('detailInventoryNeed')}
+                        </p>
+                        {recommendation.missingIngredients.length === 0 ? (
+                          <p className='text-xs italic text-white/35'>
+                            {t('detailInventoryNoMissingItems')}
+                          </p>
+                        ) : (
+                          <ul className='flex flex-wrap gap-2'>
+                            {recommendation.missingIngredients.map((item) => (
+                              <li
+                                key={`missing-${item}`}
+                                className='rounded-full border border-[#f4af25]/40 bg-[#f4af25]/12 px-2 py-1 text-[11px] font-semibold text-[#f4af25]'>
+                                {getDisplayNameByRawName(item)}
+                              </li>
+                            ))}
+                          </ul>
+                        )}
+                      </div>
+                    </div>
+                  ) : (
+                    <button
+                      type='button'
+                      onClick={() => onRequestLogin?.()}
+                      className='rounded-xl border border-[#f4af25]/35 bg-[#f4af25]/10 px-3 py-2 text-sm font-semibold text-[#f4af25]'>
+                      {t('authSignInForInventory')}
+                    </button>
+                  )}
+                </div>
               </div>
 
               <div className='border-b border-white/10 pb-5'>
