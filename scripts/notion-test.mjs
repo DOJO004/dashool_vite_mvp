@@ -316,6 +316,13 @@ function normalizeStep(value) {
 function formatIngredient(ingredientRow) {
   return {
     name: getField(ingredientRow.properties, ['Name', 'name'], ''),
+    name_zhtw: toNullableString(
+      getField(
+        ingredientRow.properties,
+        ['Name_ZHTW', 'name_zhtw', 'Name ZHTW', 'name zhtw'],
+        null,
+      ),
+    ),
     quantity: getField(
       ingredientRow.properties,
       ['Quantity', 'quantity'],

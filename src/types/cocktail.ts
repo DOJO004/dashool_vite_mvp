@@ -1,5 +1,6 @@
 export type Ingredient = {
   name: string;
+  name_zhtw: string | null;
   quantity: number | string | null;
   unit: string | null;
   type: string | null;

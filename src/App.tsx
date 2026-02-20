@@ -62,6 +62,7 @@ function renderStatusClass(recommendation: CocktailRecommendation): string {
 }
 
 function App() {
+  const { language, setLanguage, t } = useI18n();
   const [rows, setRows] = useState<Cocktail[]>([]);
   const [loading, setLoading] = useState(true);
   const [isBooting, setIsBooting] = useState(true);
@@ -86,9 +87,9 @@ function App() {
 
   const [inventoryNames, setInventoryNames] = useState<string[]>([]);
   const [catalogNames, setCatalogNames] = useState<string[]>([]);
-  const [savingIngredientName, setSavingIngredientName] = useState<string | null>(
-    null,
-  );
+  const [savingIngredientName, setSavingIngredientName] = useState<
+    string | null
+  >(null);
 
   useEffect(() => {
     const fadeTimer = window.setTimeout(() => {
@@ -118,7 +119,8 @@ function App() {
         const restoredSession = await restoreSession();
         setSession(restoredSession);
       } catch (err) {
-        const message = err instanceof Error ? err.message : 'Auth initialization failed.';
+        const message =
+          err instanceof Error ? err.message : 'Auth initialization failed.';
         setAuthError(message);
       } finally {
         setAuthLoading(false);
@@ -182,14 +184,24 @@ function App() {
 
   useEffect(() => {
     const shouldLockBody = Boolean(
-      selectedCocktail || showAgeGate || showAbout || showDownloadApp || showInventory,
+      selectedCocktail ||
+      showAgeGate ||
+      showAbout ||
+      showDownloadApp ||
+      showInventory,
     );
     document.body.style.overflow = shouldLockBody ? 'hidden' : '';
 
     return () => {
       document.body.style.overflow = '';
     };
-  }, [selectedCocktail, showAgeGate, showAbout, showDownloadApp, showInventory]);
+  }, [
+    selectedCocktail,
+    showAgeGate,
+    showAbout,
+    showDownloadApp,
+    showInventory,
+  ]);
 
   useEffect(() => {
     function handleWindowClick() {
@@ -225,20 +237,29 @@ function App() {
           setInventoryNames(inventoryResult.value);
         }
 
-        if (catalogResult.status === 'fulfilled' && catalogResult.value.length > 0) {
+        if (
+          catalogResult.status === 'fulfilled' &&
+          catalogResult.value.length > 0
+        ) {
           setCatalogNames(catalogResult.value);
         }
 
         if (inventoryResult.status === 'rejected') {
-          setAuthError(inventoryResult.reason?.message || 'Failed to load inventory.');
+          setAuthError(
+            inventoryResult.reason?.message || 'Failed to load inventory.',
+          );
         }
 
         if (catalogResult.status === 'rejected') {
-          setAuthError(catalogResult.reason?.message || 'Failed to load ingredient catalog.');
+          setAuthError(
+            catalogResult.reason?.message ||
+              'Failed to load ingredient catalog.',
+          );
         }
       } catch (err) {
         if (!isActive) return;
-        const message = err instanceof Error ? err.message : 'Failed to load user data.';
+        const message =
+          err instanceof Error ? err.message : 'Failed to load user data.';
         setAuthError(message);
       }
     }
@@ -257,7 +278,8 @@ function App() {
       await sendMagicLink(email.trim());
       setMagicLinkSent(true);
     } catch (err) {
-      const message = err instanceof Error ? err.message : 'Failed to send magic link.';
+      const message =
+        err instanceof Error ? err.message : 'Failed to send magic link.';
       setAuthError(message);
     }
   }
@@ -267,7 +289,8 @@ function App() {
       setAuthError(null);
       await signInWithGoogle();
     } catch (err) {
-      const message = err instanceof Error ? err.message : 'Failed to sign in with Google.';
+      const message =
+        err instanceof Error ? err.message : 'Failed to sign in with Google.';
       setAuthError(message);
     }
   }
@@ -280,7 +303,10 @@ function App() {
     setShowMenu(false);
   }
 
-  async function handleToggleIngredient(ingredientName: string, nextChecked: boolean) {
+  async function handleToggleIngredient(
+    ingredientName: string,
+    nextChecked: boolean,
+  ) {
     if (!session) return;
 
     setSavingIngredientName(ingredientName);
@@ -291,7 +317,9 @@ function App() {
     const nextInventory = nextChecked
       ? exists
         ? previousInventory
-        : [...previousInventory, ingredientName].sort((a, b) => a.localeCompare(b))
+        : [...previousInventory, ingredientName].sort((a, b) =>
+            a.localeCompare(b),
+          )
       : previousInventory.filter((item) => item !== ingredientName);
 
     setInventoryNames(nextInventory);
@@ -304,7 +332,8 @@ function App() {
       }
     } catch (err) {
       setInventoryNames(previousInventory);
-      const message = err instanceof Error ? err.message : 'Failed to update inventory.';
+      const message =
+        err instanceof Error ? err.message : 'Failed to update inventory.';
       setAuthError(message);
     } finally {
       setSavingIngredientName(null);
@@ -348,7 +377,9 @@ function App() {
         return { row, recommendation };
       })
       .sort((a, b) => {
-        const rankDiff = statusRank(a.recommendation.status) - statusRank(b.recommendation.status);
+        const rankDiff =
+          statusRank(a.recommendation.status) -
+          statusRank(b.recommendation.status);
         if (rankDiff !== 0) return rankDiff;
 
         const missingDiff =
@@ -385,7 +416,7 @@ function App() {
             <span className='text-[#f4af25]'>D</span>
             <span className='text-white'>ashool</span>
           </h1>
-          <p className='mt-4 text-sm text-white/70'>Loading...</p>
+          <p className='mt-4 text-sm text-white/70'>{t('appBootLoading')}</p>
         </div>
       )}
 
@@ -398,7 +429,7 @@ function App() {
           <div className='relative'>
             <button
               type='button'
-              aria-label='Open menu'
+              aria-label={t('menuOpenAria')}
               onClick={(event) => {
                 event.stopPropagation();
                 setShowMenu((prev) => !prev);
@@ -440,7 +471,7 @@ function App() {
                     setShowAbout(true);
                   }}
                   className='block w-full px-4 py-2 text-left text-sm text-white/90 hover:bg-white/10'>
-                  About
+                  {t('menuAbout')}
                 </button>
                 <button
                   type='button'
@@ -449,7 +480,7 @@ function App() {
                     setShowDownloadApp(true);
                   }}
                   className='block w-full px-4 py-2 text-left text-sm text-white/90 hover:bg-white/10'>
-                  Download App
+                  {t('menuDownloadApp')}
                 </button>
                 {session ? (
                   <button
@@ -511,7 +542,9 @@ function App() {
                 Magic link sent. Please check your inbox.
               </p>
             )}
-            {setupError && <p className='mt-2 text-sm text-red-300'>{setupError}</p>}
+            {setupError && (
+              <p className='mt-2 text-sm text-red-300'>{setupError}</p>
+            )}
           </div>
         )}
 
@@ -521,17 +554,27 @@ function App() {
             type='search'
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder='Search cocktails...'
+            placeholder={t('searchPlaceholder')}
             disabled={loading}
-            className='w-full bg-transparent text-base text-white placeholder:text-white/40 focus:outline-none'
+            className='min-w-0 flex-1 bg-transparent text-base text-white placeholder:text-white/40 focus:outline-none'
           />
+          <button
+            type='button'
+            onClick={() => setQuery('')}
+            aria-label={t('searchClearAria')}
+            disabled={!query || loading}
+            className='shrink-0 rounded-full px-1 text-lg leading-none text-white/60 transition hover:text-white/95 disabled:cursor-default disabled:opacity-30'>
+            ×
+          </button>
         </div>
 
         <p className='mb-3 text-xs font-semibold uppercase tracking-[0.25em] text-white/45'>
-          Explore Classics
+          {t('sectionExploreClassics')}
         </p>
 
-        {authError && <p className='mb-4 text-sm text-red-300'>Auth error: {authError}</p>}
+        {authError && (
+          <p className='mb-4 text-sm text-red-300'>Auth error: {authError}</p>
+        )}
         {error && <p className='text-red-300'>Error: {error}</p>}
         {!loading && !error && cocktailCards.length === 0 && (
           <p className='text-white/70'>No data found.</p>
@@ -543,14 +586,18 @@ function App() {
               <article key={`skeleton-${item}`} className='animate-pulse'>
                 <div className='h-52 w-full rounded-3xl bg-white/10' />
                 <div className='mt-3 h-8 w-2/3 rounded-lg bg-white/10' />
-                <p className='mt-2 text-xs text-white/40'>Loading cocktail...</p>
+                <p className='mt-2 text-xs text-white/40'>
+                  {t('loadingCocktail')}
+                </p>
               </article>
             ))}
 
           {!loading &&
             !error &&
             cocktailCards.map(({ row, recommendation }, index) => (
-              <article key={`${row.name || 'cocktail'}-${index}`} className='group'>
+              <article
+                key={`${row.name || 'cocktail'}-${index}`}
+                className='group'>
                 <button
                   type='button'
                   onClick={() => setSelectedCocktail(row)}
@@ -570,7 +617,9 @@ function App() {
                 </button>
                 <div className='mt-3 flex items-start justify-between gap-2'>
                   <div>
-                    <h2 className='text-3xl font-medium leading-none'>{row.name}</h2>
+                    <h2 className='text-3xl font-medium leading-none'>
+                      {row.name}
+                    </h2>
                     {recommendation ? (
                       <p
                         className={`mt-2 inline-flex rounded-full border px-2.5 py-1 text-xs font-semibold ${renderStatusClass(
@@ -615,20 +664,20 @@ function App() {
       {showAgeGate && (
         <div className='fixed inset-0 z-[100] flex items-center justify-center bg-black/85 px-6'>
           <div className='w-full max-w-sm rounded-2xl border border-white/20 bg-[#121212] p-6 text-center'>
-            <h2 className='text-2xl font-semibold'>年齡確認</h2>
-            <p className='mt-3 text-white/80'>請問你是否已滿 18 歲？</p>
+            <h2 className='text-2xl font-semibold'>{t('ageGateTitle')}</h2>
+            <p className='mt-3 text-white/80'>{t('ageGateQuestion')}</p>
             <div className='mt-6 grid grid-cols-2 gap-3'>
               <button
                 type='button'
                 onClick={handleConfirmAdult}
                 className='rounded-xl bg-[#f4af25] px-4 py-3 font-semibold text-[#18120b]'>
-                是
+                {t('ageGateYes')}
               </button>
               <button
                 type='button'
                 onClick={handleRejectAdult}
                 className='rounded-xl border border-white/20 px-4 py-3 font-semibold text-white'>
-                否
+                {t('ageGateNo')}
               </button>
             </div>
           </div>

@@ -1,4 +1,5 @@
 import { useRef, type TouchEvent } from 'react';
+import { useI18n } from '../i18n';
 
 type DownloadAppSheetProps = {
   open: boolean;
@@ -9,6 +10,7 @@ export default function DownloadAppSheet({
   open,
   onClose,
 }: DownloadAppSheetProps) {
+  const { t } = useI18n();
   const topDragStartY = useRef<number | null>(null);
   const edgeSwipeStart = useRef<{ x: number; y: number } | null>(null);
 
@@ -102,119 +104,114 @@ export default function DownloadAppSheet({
           </header>
 
           <section className='space-y-5 text-white/85'>
-            <h3 className='text-xl font-semibold text-white'>Download App</h3>
+            <h3 className='text-xl font-semibold text-white'>
+              {t('downloadTitle')}
+            </h3>
             <article className='space-y-5 pb-2 text-[15px] leading-7 tracking-[0.01em] text-white/85'>
               <h4 className='text-2xl font-semibold leading-8 text-white'>
-                將網站安裝為 App
+                {t('downloadHeadline')}
               </h4>
 
               <p className='text-white/80'>
-                這個調酒資料庫支援
+                {t('downloadIntroLine1')}
                 <strong className='font-semibold text-white'>
-                  {' '}
-                  PWA（Progressive Web App）
+                  {' '}{t('downloadIntroLine2')}
                 </strong>
-                。
+                {t('downloadIntroLine3')}
               </p>
 
               <p className='whitespace-pre-line text-white/80'>
-                你可以將它安裝到手機或電腦，
+                {t('downloadInstallLine1')}
                 {'\n'}
-                像原生 App 一樣使用。
+                {t('downloadInstallLine2')}
               </p>
 
               <p className='text-white'>
-                <strong className='font-semibold'>無需 App Store。</strong>
+                <strong className='font-semibold'>{t('downloadNoStore')}</strong>
               </p>
 
               <hr className='border-white/15' />
 
               <h4 className='text-lg font-semibold leading-7 text-white'>
-                為什麼要安裝？
+                {t('downloadWhyTitle')}
               </h4>
               <ul className='list-disc space-y-1 pl-5 text-white/80'>
-                <li>更快的開啟速度</li>
-                <li>全螢幕體驗</li>
-                <li>可直接從桌面打開</li>
-                <li>未來將支援收藏與個人推薦功能</li>
+                <li>{t('downloadWhy1')}</li>
+                <li>{t('downloadWhy2')}</li>
+                <li>{t('downloadWhy3')}</li>
+                <li>{t('downloadWhy4')}</li>
               </ul>
 
               <p className='whitespace-pre-line text-white/80'>
-                這個網站本來就是設計成「工具」，
+                {t('downloadWhyClosing1')}
                 {'\n'}
-                安裝後體驗會更完整。
+                {t('downloadWhyClosing2')}
               </p>
 
               <hr className='border-white/15' />
 
               <h4 className='text-lg font-semibold leading-7 text-white'>
-                iPhone（iOS）
+                {t('downloadIOS')}
               </h4>
               <p className='text-white/80'>
-                請使用{' '}
-                <strong className='font-semibold text-white'>Safari</strong>{' '}
-                開啟網站。 (Chrome 也可以)
+                {t('downloadIOSHint')}
               </p>
               <ol className='list-decimal space-y-1 pl-5 text-white/80'>
-                <li>點擊下方「分享」按鈕</li>
-                <li>選擇「加入主畫面」</li>
-                <li>點擊新增</li>
+                <li>{t('downloadIOSStep1')}</li>
+                <li>{t('downloadIOSStep2')}</li>
+                <li>{t('downloadIOSStep3')}</li>
               </ol>
-              <p className='text-white/80'>完成後，圖示會出現在你的主畫面。</p>
+              <p className='text-white/80'>{t('downloadIOSDone')}</p>
 
               <hr className='border-white/15' />
 
               <h4 className='text-lg font-semibold leading-7 text-white'>
-                Android
+                {t('downloadAndroid')}
               </h4>
               <p className='text-white/80'>
-                請使用{' '}
-                <strong className='font-semibold text-white'>Chrome</strong>{' '}
-                開啟網站。
+                {t('downloadAndroidHint')}
               </p>
               <p className='text-white/80'>
-                若支援安裝，網址列會顯示「安裝 App」提示。
+                {t('downloadAndroidTip')}
               </p>
-              <p className='text-white/80'>或：</p>
+              <p className='text-white/80'>{t('downloadOr')}</p>
               <ol className='list-decimal space-y-1 pl-5 text-white/80'>
-                <li>點擊右上角 ⋮</li>
-                <li>選擇「安裝應用程式」</li>
-                <li>確認安裝</li>
+                <li>{t('downloadAndroidStep1')}</li>
+                <li>{t('downloadAndroidStep2')}</li>
+                <li>{t('downloadAndroidStep3')}</li>
               </ol>
-              <p className='text-white/80'>安裝後會出現在 App 清單中。</p>
+              <p className='text-white/80'>{t('downloadAndroidDone')}</p>
 
               <hr className='border-white/15' />
 
               <h4 className='text-lg font-semibold leading-7 text-white'>
-                電腦（Mac / Windows）
+                {t('downloadDesktop')}
               </h4>
               <p className='text-white/80'>
-                請使用{' '}
-                <strong className='font-semibold text-white'>Chrome</strong>{' '}
-                開啟網站。
+                {t('downloadDesktopHint')}
               </p>
-              <p className='text-white/80'>網址列右側會出現安裝圖示。</p>
+              <p className='text-white/80'>{t('downloadDesktopTip')}</p>
               <p className='whitespace-pre-line text-white/80'>
-                點擊 → 安裝
+                {t('downloadDesktopLine1')}
                 {'\n'}
-                即可將網站變成獨立桌面應用程式。
+                {t('downloadDesktopLine2')}
               </p>
               <p className='whitespace-pre-line text-white/80'>
-                沒有分頁、沒有網址列，
+                {t('downloadDesktopEnd1')}
                 {'\n'}
-                就像真正的桌面 App。
+                {t('downloadDesktopEnd2')}
               </p>
 
               <hr className='border-white/15' />
 
               <h4 className='text-lg font-semibold leading-7 text-white'>
-                小提醒
+                {t('downloadReminder')}
               </h4>
-              <p className='text-white/80'>若沒有看到安裝提示：</p>
+              <p className='text-white/80'>{t('downloadReminderHint')}</p>
               <ul className='list-disc space-y-1 pl-5 text-white/80'>
-                <li>請確認使用 Chrome 或 Safari</li>
-                <li>重新整理頁面</li>
-                <li>確認瀏覽器為最新版本</li>
+                <li>{t('downloadReminder1')}</li>
+                <li>{t('downloadReminder2')}</li>
+                <li>{t('downloadReminder3')}</li>
               </ul>
             </article>
           </section>
