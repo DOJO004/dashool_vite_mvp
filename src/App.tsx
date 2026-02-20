@@ -1,12 +1,43 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import CocktailDetailSheet from './components/CocktailDetailSheet';
 import AboutSheet from './components/AboutSheet';
 import DownloadAppSheet from './components/DownloadAppSheet';
-import type { Cocktail } from './types/cocktail';
+import InventorySheet from './components/InventorySheet';
+import LoginSheet from './components/LoginSheet';
+import AppHeader from './components/AppHeader';
+import SearchBar from './components/SearchBar';
 import { useI18n } from './i18n';
+import type { Cocktail } from './types/cocktail';
+import {
+  getSupabaseSetupError,
+  handleAuthRedirect,
+  logout,
+  restoreSession,
+  sendMagicLink,
+  signInWithGoogle,
+  type AuthSession,
+} from './services/auth';
+import {
+  deleteInventoryItem,
+  fetchIngredientCatalog,
+  fetchInventory,
+  type IngredientCatalogItem,
+  upsertInventoryItem,
+} from './services/inventory';
+import {
+  buildRecommendation,
+  normalizeIngredientName,
+  type CocktailRecommendation,
+} from './services/recommendation';
+
+function statusRank(status: CocktailRecommendation['status']): number {
+  if (status === 'can_make') return 0;
+  if (status === 'almost') return 1;
+  return 2;
+}
 
 function App() {
-  const { language, setLanguage, t } = useI18n();
+  const { t } = useI18n();
   const [rows, setRows] = useState<Cocktail[]>([]);
   const [loading, setLoading] = useState(true);
   const [isBooting, setIsBooting] = useState(true);
@@ -21,6 +52,21 @@ function App() {
   const [showMenu, setShowMenu] = useState(false);
   const [showAbout, setShowAbout] = useState(false);
   const [showDownloadApp, setShowDownloadApp] = useState(false);
+  const [showInventory, setShowInventory] = useState(false);
+
+  const [authLoading, setAuthLoading] = useState(true);
+  const [authError, setAuthError] = useState<string | null>(null);
+  const [session, setSession] = useState<AuthSession | null>(null);
+  const [email, setEmail] = useState('');
+  const [magicLinkSent, setMagicLinkSent] = useState(false);
+  const [showAuthForm, setShowAuthForm] = useState(false);
+  const [showCraftableOnly, setShowCraftableOnly] = useState(false);
+  const [craftableHint, setCraftableHint] = useState<string | null>(null);
+
+  const [inventoryNames, setInventoryNames] = useState<string[]>([]);
+  const [catalogIngredients, setCatalogIngredients] = useState<
+    IngredientCatalogItem[]
+  >([]);
 
   useEffect(() => {
     const fadeTimer = window.setTimeout(() => {
@@ -39,9 +85,32 @@ function App() {
   }, []);
 
   useEffect(() => {
+    async function initializeAuth() {
+      try {
+        const redirectedSession = await handleAuthRedirect();
+        if (redirectedSession) {
+          setSession(redirectedSession);
+          return;
+        }
+
+        const restoredSession = await restoreSession();
+        setSession(restoredSession);
+      } catch (err) {
+        const message =
+          err instanceof Error ? err.message : 'Auth initialization failed.';
+        setAuthError(message);
+      } finally {
+        setAuthLoading(false);
+      }
+    }
+
+    initializeAuth();
+  }, []);
+
+  useEffect(() => {
     async function loadNotionData() {
       try {
-        const dataUrl = `${import.meta.env.BASE_URL}notion-data.json`;
+        const dataUrl = `${import.meta.env.BASE_URL}notion-cocktails.json`;
         const response = await fetch(dataUrl);
         if (!response.ok) {
           throw new Error(`Failed to load ${dataUrl} (${response.status})`);
@@ -50,9 +119,10 @@ function App() {
         const contentType = response.headers.get('content-type') || '';
         if (!contentType.includes('application/json')) {
           throw new Error(
-            `notion-data.json is missing or served as HTML. Check deploy build step includes: npm run notion:export`,
+            'notion-cocktails.json is missing or served as HTML. Check deploy build step includes: npm run notion:cocktails:export',
           );
         }
+
         const data = (await response.json()) as Cocktail[];
         setRows(data);
       } catch (err) {
@@ -77,6 +147,12 @@ function App() {
   }, [query]);
 
   useEffect(() => {
+    if (inventoryNames.length > 0 && craftableHint) {
+      setCraftableHint(null);
+    }
+  }, [craftableHint, inventoryNames.length]);
+
+  useEffect(() => {
     const ageVerified = window.localStorage.getItem('dashool_age_verified');
     if (ageVerified !== 'true') {
       setShowAgeGate(true);
@@ -85,14 +161,26 @@ function App() {
 
   useEffect(() => {
     const shouldLockBody = Boolean(
-      selectedCocktail || showAgeGate || showAbout || showDownloadApp,
+      selectedCocktail ||
+      showAgeGate ||
+      showAbout ||
+      showDownloadApp ||
+      showInventory ||
+      showAuthForm,
     );
     document.body.style.overflow = shouldLockBody ? 'hidden' : '';
 
     return () => {
       document.body.style.overflow = '';
     };
-  }, [selectedCocktail, showAgeGate, showAbout, showDownloadApp]);
+  }, [
+    selectedCocktail,
+    showAgeGate,
+    showAbout,
+    showDownloadApp,
+    showInventory,
+    showAuthForm,
+  ]);
 
   useEffect(() => {
     function handleWindowClick() {
@@ -106,6 +194,139 @@ function App() {
     };
   }, [showMenu]);
 
+  useEffect(() => {
+    if (!session) {
+      setInventoryNames([]);
+      return;
+    }
+    const currentSession = session;
+
+    let isActive = true;
+
+    async function loadUserData() {
+      try {
+        const [inventoryResult, catalogResult] = await Promise.allSettled([
+          fetchInventory(currentSession),
+          fetchIngredientCatalog(currentSession),
+        ]);
+
+        if (!isActive) return;
+
+        if (inventoryResult.status === 'fulfilled') {
+          setInventoryNames(inventoryResult.value);
+        }
+
+        if (
+          catalogResult.status === 'fulfilled' &&
+          catalogResult.value.length > 0
+        ) {
+          setCatalogIngredients(catalogResult.value);
+        }
+
+        if (inventoryResult.status === 'rejected') {
+          setAuthError(
+            inventoryResult.reason?.message || 'Failed to load inventory.',
+          );
+        }
+
+        if (catalogResult.status === 'rejected') {
+          setAuthError(
+            catalogResult.reason?.message ||
+              'Failed to load ingredient catalog.',
+          );
+        }
+      } catch (err) {
+        if (!isActive) return;
+        const message =
+          err instanceof Error ? err.message : 'Failed to load user data.';
+        setAuthError(message);
+      }
+    }
+
+    loadUserData();
+
+    return () => {
+      isActive = false;
+    };
+  }, [session]);
+
+  async function handleSendMagicLink() {
+    try {
+      setAuthError(null);
+      setMagicLinkSent(false);
+      await sendMagicLink(email.trim());
+      setMagicLinkSent(true);
+    } catch (err) {
+      const message =
+        err instanceof Error ? err.message : 'Failed to send magic link.';
+      setAuthError(message);
+    }
+  }
+
+  async function handleGoogleLogin() {
+    try {
+      setAuthError(null);
+      await signInWithGoogle();
+    } catch (err) {
+      const message =
+        err instanceof Error ? err.message : 'Failed to sign in with Google.';
+      setAuthError(message);
+    }
+  }
+
+  async function handleLogout() {
+    if (!session) return;
+    await logout(session);
+    setSession(null);
+    setInventoryNames([]);
+    setShowCraftableOnly(false);
+    setShowMenu(false);
+  }
+
+  function handleFindCraftableClick() {
+    if (!session) {
+      setShowAuthForm(true);
+      return;
+    }
+    if (inventoryNames.length === 0) {
+      setShowInventory(true);
+      setShowCraftableOnly(false);
+      setCraftableHint(t('searchFillInventoryFirstHint'));
+      return;
+    }
+    setCraftableHint(null);
+    setShowCraftableOnly((prev) => !prev);
+  }
+
+  function handleToggleIngredient(ingredientName: string, nextChecked: boolean) {
+    if (!session) return;
+
+    setAuthError(null);
+
+    const previousInventory = inventoryNames;
+    const exists = previousInventory.includes(ingredientName);
+    const nextInventory = nextChecked
+      ? exists
+        ? previousInventory
+        : [...previousInventory, ingredientName].sort((a, b) =>
+            a.localeCompare(b),
+          )
+      : previousInventory.filter((item) => item !== ingredientName);
+
+    setInventoryNames(nextInventory);
+
+    const request = nextChecked
+      ? upsertInventoryItem(session, ingredientName)
+      : deleteInventoryItem(session, ingredientName);
+
+    void request.catch((err) => {
+      setInventoryNames(previousInventory);
+      const message =
+        err instanceof Error ? err.message : 'Failed to update inventory.';
+      setAuthError(message);
+    });
+  }
+
   function handleConfirmAdult() {
     window.localStorage.setItem('dashool_age_verified', 'true');
     setShowAgeGate(false);
@@ -115,11 +336,77 @@ function App() {
     window.location.replace('about:blank');
   }
 
-  const cocktails = rows.filter((row) => row.published);
+  const setupError = getSupabaseSetupError();
+
+  const cocktails = useMemo(() => rows.filter((row) => row.published), [rows]);
   const normalizedQuery = debouncedQuery.trim().toLowerCase();
-  const filteredCocktails = cocktails.filter((row) =>
-    row.name.toLowerCase().includes(normalizedQuery),
+
+  const inventorySet = useMemo(() => new Set(inventoryNames), [inventoryNames]);
+  const inventoryNormalized = useMemo(
+    () => new Set(inventoryNames.map((name) => normalizeIngredientName(name))),
+    [inventoryNames],
   );
+
+  const cocktailCards = useMemo(() => {
+    const filtered = cocktails.filter((row) =>
+      row.name.toLowerCase().includes(normalizedQuery),
+    );
+
+    if (!session) {
+      return filtered
+        .map((row) => ({ row, recommendation: null }))
+        .sort((a, b) => a.row.name.localeCompare(b.row.name));
+    }
+
+    const sorted = filtered
+      .map((row) => {
+        const recommendation = buildRecommendation(row, inventoryNormalized);
+        return { row, recommendation };
+      })
+      .sort((a, b) => {
+        const rankDiff =
+          statusRank(a.recommendation.status) -
+          statusRank(b.recommendation.status);
+        if (rankDiff !== 0) return rankDiff;
+
+        const missingDiff =
+          a.recommendation.missingIngredients.length -
+          b.recommendation.missingIngredients.length;
+        if (missingDiff !== 0) return missingDiff;
+
+        return a.row.name.localeCompare(b.row.name);
+      });
+
+    if (!showCraftableOnly) {
+      return sorted;
+    }
+
+    return sorted.filter(
+      ({ recommendation }) =>
+        recommendation.status === 'can_make' ||
+        recommendation.status === 'almost',
+    );
+  }, [
+    cocktails,
+    inventoryNormalized,
+    normalizedQuery,
+    session,
+    showCraftableOnly,
+  ]);
+
+  const selectedRecommendation = useMemo(() => {
+    if (!session) return null;
+    if (!selectedCocktail) return null;
+    return buildRecommendation(selectedCocktail, inventoryNormalized);
+  }, [selectedCocktail, inventoryNormalized, session]);
+
+  if (authLoading) {
+    return (
+      <main className='flex min-h-screen items-center justify-center bg-[#121212] text-white'>
+        <p className='text-sm text-white/70'>{t('authCheckingSession')}</p>
+      </main>
+    );
+  }
 
   return (
     <main className='min-h-screen bg-[#121212] text-white'>
@@ -137,115 +424,72 @@ function App() {
       )}
 
       <div className='mx-auto flex w-full max-w-md flex-col px-5 pb-28 pt-6'>
-        <header className='mb-6 flex items-center justify-between'>
-          <h1 className='text-3xl font-semibold tracking-tight'>
-            <span className='text-[#f4af25]'>D</span>
-            <span className='text-white'>ashool</span>
-          </h1>
-          <div className='relative'>
-            <button
-              type='button'
-              aria-label={t('menuOpenAria')}
-              onClick={(event) => {
-                event.stopPropagation();
-                setShowMenu((prev) => !prev);
-              }}
-              className='flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-white/5 text-white/80'>
-              <svg
-                viewBox='0 0 24 24'
-                fill='none'
-                xmlns='http://www.w3.org/2000/svg'
-                className='h-5 w-5'>
-                <path
-                  d='M4 7H20M4 12H20M4 17H20'
-                  stroke='currentColor'
-                  strokeWidth='1.8'
-                  strokeLinecap='round'
-                />
-              </svg>
-            </button>
+        <AppHeader
+          session={session}
+          showMenu={showMenu}
+          setShowMenu={setShowMenu}
+          onOpenInventory={() => {
+            setShowMenu(false);
+            setShowInventory(true);
+          }}
+          onOpenAbout={() => {
+            setShowMenu(false);
+            setShowAbout(true);
+          }}
+          onOpenDownloadApp={() => {
+            setShowMenu(false);
+            setShowDownloadApp(true);
+          }}
+          onSignOut={handleLogout}
+          onSignInWithGoogle={() => {
+            setShowMenu(false);
+            handleGoogleLogin();
+          }}
+        />
 
-            {showMenu && (
-              <div
-                className='absolute right-0 top-12 z-[120] min-w-32 rounded-xl border border-white/15 bg-[#1a1a1a] py-1 shadow-lg'
-                onClick={(event) => event.stopPropagation()}>
-                <button
-                  type='button'
-                  onClick={() => {
-                    setShowMenu(false);
-                    setShowAbout(true);
-                  }}
-                  className='block w-full px-4 py-2 text-left text-sm text-white/90 hover:bg-white/10'>
-                  {t('menuAbout')}
-                </button>
-                <button
-                  type='button'
-                  onClick={() => {
-                    setShowMenu(false);
-                    setShowDownloadApp(true);
-                  }}
-                  className='block w-full px-4 py-2 text-left text-sm text-white/90 hover:bg-white/10'>
-                  {t('menuDownloadApp')}
-                </button>
-                <div className='mt-1 border-t border-white/10 px-2 pb-2 pt-2'>
-                  <div className='grid grid-cols-2 gap-2'>
-                    <button
-                      type='button'
-                      onClick={() => setLanguage('zh-TW')}
-                      className={`rounded-md px-2 py-1 text-xs ${
-                        language === 'zh-TW'
-                          ? 'bg-white text-black'
-                          : 'bg-white/10 text-white/80 hover:bg-white/20'
-                      }`}>
-                      {t('menuLanguageZh')}
-                    </button>
-                    <button
-                      type='button'
-                      onClick={() => setLanguage('en')}
-                      className={`rounded-md px-2 py-1 text-xs ${
-                        language === 'en'
-                          ? 'bg-white text-black'
-                          : 'bg-white/10 text-white/80 hover:bg-white/20'
-                      }`}>
-                      {t('menuLanguageEn')}
-                    </button>
-                  </div>
-                </div>
-              </div>
-            )}
-          </div>
-        </header>
+        <SearchBar
+          query={query}
+          onQueryChange={setQuery}
+          loading={loading}
+          onClear={() => setQuery('')}
+        />
 
-        <div className='mb-5 flex items-center gap-3 rounded-2xl bg-white/10 px-4 py-3 text-white/60'>
-          <span>⌕</span>
-          <input
-            type='search'
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
-            placeholder={t('searchPlaceholder')}
-            disabled={loading}
-            className='min-w-0 flex-1 bg-transparent text-base text-white placeholder:text-white/40 focus:outline-none'
-          />
-          <button
-            type='button'
-            onClick={() => setQuery('')}
-            aria-label={t('searchClearAria')}
-            disabled={!query || loading}
-            className='shrink-0 rounded-full px-1 text-lg leading-none text-white/60 transition hover:text-white/95 disabled:cursor-default disabled:opacity-30'>
-            ×
-          </button>
-        </div>
+        <button
+          type='button'
+          onClick={handleFindCraftableClick}
+          className={`mb-5 w-full rounded-full px-5 py-3 text-center text-xs font-bold uppercase tracking-[0.08em] transition ${
+            showCraftableOnly
+              ? 'bg-gradient-to-r from-[#f6d66b] via-[#e5b52b] to-[#bf8f15] text-[#1a1406] shadow-[0_0_0_2px_rgba(234,183,45,0.28)]'
+              : 'bg-gradient-to-r from-[#f2c645] via-[#e6b52a] to-[#cc9518] text-[#1a1406] hover:brightness-95'
+          }`}>
+          {t('searchFindCraftable')}
+        </button>
+        {craftableHint && (
+          <p className='-mt-3 mb-5 text-center text-xs text-white/55'>
+            {craftableHint}
+          </p>
+        )}
+        {showCraftableOnly && (
+          <p className='-mt-3 mb-5 text-center text-xs text-white/45'>
+            {t('searchCraftableAlmostHint')}
+          </p>
+        )}
 
         <p className='mb-3 text-xs font-semibold uppercase tracking-[0.25em] text-white/45'>
           {t('sectionExploreClassics')}
         </p>
 
+        {authError && (
+          <p className='mb-4 text-sm text-red-300'>
+            {t('authErrorPrefix')}: {authError}
+          </p>
+        )}
         {error && (
           <p className='text-red-300'>
             {t('errorPrefix')}: {error}
           </p>
         )}
-        {!loading && !error && filteredCocktails.length === 0 && (
+        {!loading && !error && cocktailCards.length === 0 && (
           <p className='text-white/70'>{t('noDataFound')}</p>
         )}
 
@@ -263,7 +507,7 @@ function App() {
 
           {!loading &&
             !error &&
-            filteredCocktails.map((row, index) => (
+            cocktailCards.map(({ row }, index) => (
               <article
                 key={`${row.name || 'cocktail'}-${index}`}
                 className='group'>
@@ -282,15 +526,14 @@ function App() {
                     ) : (
                       <div className='h-52 w-full bg-gradient-to-b from-[#1b1f27] to-[#0d1017]' />
                     )}
+                    <div className='absolute inset-0 bg-gradient-to-t from-black/70 via-black/25 to-transparent' />
+                    <div className='absolute bottom-3 left-3 right-3'>
+                      <h2 className='text-3xl font-medium leading-none text-white'>
+                        {row.name}
+                      </h2>
+                    </div>
                   </div>
                 </button>
-                <div className='mt-3 flex items-start justify-between gap-2'>
-                  <div>
-                    <h2 className='text-3xl font-medium leading-none'>
-                      {row.name}
-                    </h2>
-                  </div>
-                </div>
               </article>
             ))}
         </section>
@@ -298,14 +541,43 @@ function App() {
 
       <CocktailDetailSheet
         cocktail={selectedCocktail}
+        recommendation={selectedRecommendation}
         open={Boolean(selectedCocktail)}
         onClose={() => setSelectedCocktail(null)}
+        onRequestLogin={() => setShowAuthForm(true)}
+        onManageInventory={() => {
+          if (session) {
+            setShowInventory(true);
+            return;
+          }
+          setShowAuthForm(true);
+        }}
+      />
+
+      <InventorySheet
+        open={showInventory}
+        onClose={() => setShowInventory(false)}
+        ingredients={catalogIngredients}
+        inventory={inventorySet}
+        onToggleIngredient={handleToggleIngredient}
       />
 
       <AboutSheet open={showAbout} onClose={() => setShowAbout(false)} />
       <DownloadAppSheet
         open={showDownloadApp}
         onClose={() => setShowDownloadApp(false)}
+      />
+
+      <LoginSheet
+        open={showAuthForm}
+        onClose={() => setShowAuthForm(false)}
+        email={email}
+        onEmailChange={setEmail}
+        onSendMagicLink={handleSendMagicLink}
+        onContinueWithGoogle={handleGoogleLogin}
+        canSendMagicLink={Boolean(email.trim()) && !setupError}
+        setupError={setupError}
+        magicLinkSent={magicLinkSent}
       />
 
       {showAgeGate && (

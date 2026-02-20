@@ -12,12 +12,18 @@ export type Language = 'zh-TW' | 'en';
 type Dictionary = {
   appBootLoading: string;
   menuOpenAria: string;
+  menuMyInventory: string;
+  menuSignOut: string;
   menuAbout: string;
   menuDownloadApp: string;
+  menuBetaBadge: string;
   menuLanguageZh: string;
   menuLanguageEn: string;
   searchClearAria: string;
   searchPlaceholder: string;
+  searchFindCraftable: string;
+  searchCraftableAlmostHint: string;
+  searchFillInventoryFirstHint: string;
   sectionExploreClassics: string;
   errorPrefix: string;
   noDataFound: string;
@@ -85,18 +91,66 @@ type Dictionary = {
   detailAmountGarnish: string;
   detailAmountEmpty: string;
   detailValueNA: string;
+  detailStatusNoRecommendation: string;
+  detailStatusCanMakeNow: string;
+  detailStatusAlmostReady: string;
+  detailStatusMissingCount: string;
+  detailInventoryStatus: string;
+  detailInventoryManageAria: string;
+  detailInventoryHave: string;
+  detailInventoryNeed: string;
+  detailInventoryNoMatchingItems: string;
+  detailInventoryNoMissingItems: string;
+
+  inventorySearchPlaceholder: string;
+  inventoryClearSearchAria: string;
+  inventoryOwnedLabel: string;
+  inventoryTypeBaseSpirit: string;
+  inventoryTypeLiqueur: string;
+  inventoryTypeFortifiedWine: string;
+  inventoryTypeJuice: string;
+  inventoryTypeSyrup: string;
+  inventoryTypeSweetener: string;
+  inventoryTypeBitters: string;
+  inventoryTypeDairy: string;
+  inventoryTypeSoda: string;
+  inventoryTypeFruit: string;
+  inventoryTypeGarnish: string;
+  inventoryTypeOther: string;
+  inventorySaving: string;
+  inventoryNoIngredientFound: string;
+  inventoryBetaNotice: string;
+
+  authSignInForInventory: string;
+  authEmailPlaceholder: string;
+  authSendMagicLink: string;
+  authContinueWithGoogle: string;
+  authMagicLinkSent: string;
+  authSignedInAs: string;
+  authGuestMode: string;
+  authGuestModeTitle: string;
+  authMenuSignInWithGoogle: string;
+  authCheckingSession: string;
+  authErrorPrefix: string;
 };
 
 const dictionaries: Record<Language, Dictionary> = {
   'zh-TW': {
     appBootLoading: '載入中...',
     menuOpenAria: '開啟選單',
+    menuMyInventory: '我的庫存',
+    menuSignOut: '登出',
     menuAbout: '關於',
     menuDownloadApp: '下載 App',
+    menuBetaBadge: 'BETA',
     menuLanguageZh: '中文',
     menuLanguageEn: 'English',
     searchClearAria: '清除搜尋',
     searchPlaceholder: '搜尋調酒...',
+    searchFindCraftable: '找出可製作的調酒',
+    searchCraftableAlmostHint: '可製作 / 差 1 種材料內的調酒',
+    searchFillInventoryFirstHint:
+      '請先新增你的庫存材料，才能查看可製作與接近可製作的調酒。',
     sectionExploreClassics: '經典調酒',
     errorPrefix: '錯誤',
     noDataFound: '找不到資料。',
@@ -164,16 +218,66 @@ const dictionaries: Record<Language, Dictionary> = {
     detailAmountGarnish: '裝飾',
     detailAmountEmpty: '-',
     detailValueNA: '無',
+    detailStatusNoRecommendation: '尚無推薦結果',
+    detailStatusCanMakeNow: '現在可調製',
+    detailStatusAlmostReady: '快完成了（缺少 {count} 項）',
+    detailStatusMissingCount: '缺少 {count} 項',
+    detailInventoryStatus: '庫存狀態',
+    detailInventoryManageAria: '管理庫存',
+    detailInventoryHave: '已擁有',
+    detailInventoryNeed: '尚需',
+    detailInventoryNoMatchingItems: '沒有符合的項目',
+    detailInventoryNoMissingItems: '不缺任何材料',
+
+    inventorySearchPlaceholder: '搜尋原料...',
+    inventoryClearSearchAria: '清除原料搜尋',
+    inventoryOwnedLabel: '已擁有',
+    inventoryTypeBaseSpirit: '基酒',
+    inventoryTypeLiqueur: '利口酒',
+    inventoryTypeFortifiedWine: '加烈葡萄酒',
+    inventoryTypeJuice: '果汁',
+    inventoryTypeSyrup: '糖漿',
+    inventoryTypeSweetener: '甜味劑',
+    inventoryTypeBitters: '苦精',
+    inventoryTypeDairy: '乳製品',
+    inventoryTypeSoda: '汽水',
+    inventoryTypeFruit: '水果',
+    inventoryTypeGarnish: '裝飾',
+    inventoryTypeOther: '其他',
+    inventorySaving: '儲存中...',
+    inventoryNoIngredientFound: '找不到原料。',
+    inventoryBetaNotice:
+      'Beta 測試中：庫存功能開放完整體驗，資料與權限可能調整。',
+
+    authSignInForInventory: '登入以管理庫存',
+    authEmailPlaceholder: 'you@example.com',
+    authSendMagicLink: '寄送登入連結到 Email',
+    authContinueWithGoogle: '使用 Google 繼續',
+    authMagicLinkSent: '登入連結已寄出，請到信箱收信。',
+    authSignedInAs: '已登入：{user}',
+    authGuestMode: '訪客模式：你可以瀏覽酒譜，登入後可管理個人庫存。',
+    authGuestModeTitle: '訪客模式',
+    authMenuSignInWithGoogle: '使用 Google 登入',
+    authCheckingSession: '檢查登入狀態中...',
+    authErrorPrefix: '登入錯誤',
   },
   en: {
     appBootLoading: 'Loading...',
     menuOpenAria: 'Open menu',
+    menuMyInventory: 'My Inventory',
+    menuSignOut: 'Sign out',
     menuAbout: 'About',
     menuDownloadApp: 'Download App',
+    menuBetaBadge: 'BETA',
     menuLanguageZh: '中文',
     menuLanguageEn: 'English',
     searchClearAria: 'Clear search',
     searchPlaceholder: 'Search cocktails...',
+    searchFindCraftable: 'Find craftable cocktails',
+    searchCraftableAlmostHint:
+      'Cocktails you can make after preparing 1 more ingredient',
+    searchFillInventoryFirstHint:
+      'Please add ingredients to your inventory first to see craftable and almost-craftable cocktails.',
     sectionExploreClassics: 'Explore Classics',
     errorPrefix: 'Error',
     noDataFound: 'No data found.',
@@ -243,6 +347,49 @@ const dictionaries: Record<Language, Dictionary> = {
     detailAmountGarnish: 'Garnish',
     detailAmountEmpty: '-',
     detailValueNA: 'N/A',
+    detailStatusNoRecommendation: 'No recommendation',
+    detailStatusCanMakeNow: 'Can make now',
+    detailStatusAlmostReady: 'Almost ready (missing {count})',
+    detailStatusMissingCount: 'Missing {count}',
+    detailInventoryStatus: 'Inventory Status',
+    detailInventoryManageAria: 'Manage inventory',
+    detailInventoryHave: 'Have',
+    detailInventoryNeed: 'Need',
+    detailInventoryNoMatchingItems: 'No matching items',
+    detailInventoryNoMissingItems: 'No missing items',
+
+    inventorySearchPlaceholder: 'Search ingredient...',
+    inventoryClearSearchAria: 'Clear ingredient search',
+    inventoryOwnedLabel: 'Owned',
+    inventoryTypeBaseSpirit: 'Base Spirit',
+    inventoryTypeLiqueur: 'Liqueur',
+    inventoryTypeFortifiedWine: 'Fortified Wine',
+    inventoryTypeJuice: 'Juice',
+    inventoryTypeSyrup: 'Syrup',
+    inventoryTypeSweetener: 'Sweetener',
+    inventoryTypeBitters: 'Bitters',
+    inventoryTypeDairy: 'Dairy',
+    inventoryTypeSoda: 'Soda',
+    inventoryTypeFruit: 'Fruit',
+    inventoryTypeGarnish: 'Garnish',
+    inventoryTypeOther: 'Other',
+    inventorySaving: 'Saving...',
+    inventoryNoIngredientFound: 'No ingredient found.',
+    inventoryBetaNotice:
+      'Beta testing: inventory features are fully open for testing, and data or permissions may change.',
+
+    authSignInForInventory: 'Sign In For Inventory',
+    authEmailPlaceholder: 'you@example.com',
+    authSendMagicLink: 'Send sign-in link to email',
+    authContinueWithGoogle: 'Continue with Google',
+    authMagicLinkSent: 'Sign-in link sent. Please check your inbox.',
+    authSignedInAs: 'Signed in as {user}',
+    authGuestMode:
+      'Guest mode: you can browse recipes. Sign in to manage inventory.',
+    authGuestModeTitle: 'Guest mode',
+    authMenuSignInWithGoogle: 'Sign in with Google',
+    authCheckingSession: 'Checking session...',
+    authErrorPrefix: 'Auth error',
   },
 };
 

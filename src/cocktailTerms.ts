@@ -36,6 +36,88 @@ const zhTwMaps: Record<TermKind, Record<string, string>> = {
   glass: zhTwGlassMap,
 };
 
+const zhTwIngredientMap: Record<string, string> = {
+  Absinthe: '艾畢斯',
+  Amaretto: '杏仁利口酒',
+  'Amaro Nonino': '阿瑪羅諾尼諾',
+  'Angostura Bitters': '安格式苦精',
+  Aperol: '阿佩羅',
+  'Bénédictine': '班尼迪克丁',
+  Blackberry: '黑莓',
+  'Blended Scotch Whisky': '調和式蘇格蘭威士忌',
+  Bourbon: '波本威士忌',
+  Brandy: '白蘭地',
+  Cachaça: '卡夏莎',
+  Campari: '金巴利',
+  'Candied Ginger': '蜜漬薑片',
+  Champagne: '香檳',
+  Cherry: '櫻桃',
+  'Cherry Heering': '希琳櫻桃利口酒',
+  'Coffee Beans': '咖啡豆',
+  'Coffee Liqueur': '咖啡利口酒',
+  'Cognac Brandy': '干邑白蘭地',
+  Cointreau: '君度橙酒',
+  Cola: '可樂',
+  'Cranberry Juice': '蔓越莓汁',
+  Cream: '鮮奶油',
+  'Crème de Cassis': '黑醋栗利口酒',
+  'Crème de Mûre': '黑莓利口酒',
+  'Crème de Violette': '紫羅蘭利口酒',
+  'Dark Crème de Cacao': '深色可可利口酒',
+  'Dark Rum': '黑蘭姆酒',
+  Drambuie: '蜂蜜利口酒',
+  'Dry Vermouth': '不甜苦艾酒',
+  'Egg White': '蛋白',
+  Espresso: '濃縮咖啡',
+  Gin: '琴酒',
+  'Ginger Beer': '薑汁汽水',
+  'Grapefruit Juice': '葡萄柚汁',
+  'Grapefruit Soda': '葡萄柚汽水',
+  'Green Chartreuse': '綠色夏翠絲',
+  Grenadine: '紅石榴糖漿',
+  Honey: '蜂蜜',
+  'Islay Scotch Whisky': '艾雷島蘇格蘭威士忌',
+  'Lemon Juice': '檸檬汁',
+  'Lemon Peel': '檸檬皮捲',
+  'Lemon Slice': '檸檬片',
+  'Lemon Twist': '檸檬皮捲',
+  'Lillet Blanc': '麗葉白香甜酒',
+  'Lime Juice': '萊姆汁',
+  'Lime Twist': '萊姆皮捲',
+  'Lime Wedge': '萊姆角',
+  Maraschino: '黑櫻桃利口酒',
+  'Mint Leaves': '薄荷葉',
+  'Mint Sprig': '薄荷枝',
+  Nutmeg: '肉豆蔻',
+  Olive: '橄欖',
+  'Orange Curaçao': '橙味庫拉索酒',
+  'Orange Flower Water': '橙花水',
+  'Orange Juice': '柳橙汁',
+  'Orange Peel': '橙皮',
+  'Orange Slice': '橙片',
+  'Orange Twist': '橙皮捲',
+  'Orgeat Syrup': '杏仁糖漿',
+  'Peychaud’s Bitters': '裴喬氏苦精',
+  'Pineapple Juice': '鳳梨汁',
+  Pisco: '皮斯可',
+  Prosecco: '普羅賽克氣泡酒',
+  'Raspberry Syrup': '覆盆莓糖漿',
+  'Rye Whisky': '裸麥威士忌',
+  Salt: '鹽',
+  'Scotch Whisky': '蘇格蘭威士忌',
+  'Simple Syrup': '簡易糖漿',
+  'Soda Water': '蘇打水',
+  Sugar: '砂糖',
+  'Sugar Cube': '方糖',
+  'Sugar Syrup': '糖漿',
+  'Sweet Vermouth': '甜苦艾酒',
+  Tequila: '龍舌蘭',
+  'Tonic Water': '通寧水',
+  'Triple Sec': '橙皮利口酒',
+  Vodka: '伏特加',
+  'White Rum': '白蘭姆酒',
+};
+
 export function localizeCocktailTerm(
   language: Language,
   kind: TermKind,
@@ -45,4 +127,21 @@ export function localizeCocktailTerm(
 
   const mapped = zhTwMaps[kind][normalizeTermKey(value)];
   return mapped || value;
+}
+
+export function localizeIngredientName(
+  language: Language,
+  value: string | null | undefined,
+): string {
+  if (!value) return '';
+  if (language !== 'zh-TW') return value;
+
+  const direct = zhTwIngredientMap[value];
+  if (direct) return direct;
+
+  const key = normalizeTermKey(value);
+  const found = Object.entries(zhTwIngredientMap).find(
+    ([name]) => normalizeTermKey(name) === key,
+  );
+  return found?.[1] || value;
 }
