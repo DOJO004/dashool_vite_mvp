@@ -1,0 +1,1910 @@
+[
+  {
+    "name": "Margarita",
+    "prep_time": "3",
+    "strength": "Medium",
+    "method": "Shake",
+    "step": "[\"先以檸檬角沾濕杯口並裹上鹽（可選）。\",\"雪克壺加入冰塊。\",\"倒入龍舌蘭、橙味利口酒（Triple Sec/Cointreau）、萊姆汁。\",\"用力搖盪約10–15秒。\",\"過濾倒入杯中，以萊姆片裝飾。\"]",
+    "image_url": "/notion-images/margarita-03e27c214e3c.png",
+    "glass_type": "Martini",
+    "published": true,
+    "ingredients": [
+      {
+        "name": "Tequila",
+        "quantity": 45,
+        "unit": "ml",
+        "type": "base wine"
+      },
+      {
+        "name": "Lime Juice",
+        "quantity": 20,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Triple Sec",
+        "quantity": 20,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Salt",
+        "quantity": null,
+        "unit": "optional",
+        "type": "garnish"
+      }
+    ]
+  },
+  {
+    "name": "Gin Tonic",
+    "prep_time": "2",
+    "strength": "Light",
+    "method": "Build",
+    "step": "[\"高球杯加入冰塊。\",\"倒入琴酒。\",\"補滿通寧水。\",\"輕輕攪拌約5秒。\",\"以萊姆片或萊姆角裝飾。\"]",
+    "image_url": "/notion-images/gin-tonic-d90d9d7b12b6.png",
+    "glass_type": "Highball",
+    "published": true,
+    "ingredients": [
+      {
+        "name": "Gin",
+        "quantity": 45,
+        "unit": "ml",
+        "type": "base wine"
+      },
+      {
+        "name": "Tonic Water",
+        "quantity": 120,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Lime Wedge",
+        "quantity": 1,
+        "unit": "piece",
+        "type": "garnish"
+      }
+    ]
+  },
+  {
+    "name": "Daiquiri",
+    "prep_time": "3",
+    "strength": "Medium",
+    "method": "Shake",
+    "step": "[\"雪克壺加入冰塊。\",\"倒入白蘭姆酒、萊姆汁、糖漿。\",\"搖盪約10–15秒。\",\"過濾倒入預冰的杯中。\"]",
+    "image_url": "/notion-images/daiquiri-20474f6752ee.png",
+    "glass_type": "Martini",
+    "published": true,
+    "ingredients": [
+      {
+        "name": "White Rum",
+        "quantity": 60,
+        "unit": "ml",
+        "type": "base wine"
+      },
+      {
+        "name": "Lime Juice",
+        "quantity": 25,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Sugar Syrup",
+        "quantity": 15,
+        "unit": "ml",
+        "type": "garnish"
+      }
+    ]
+  },
+  {
+    "name": "Negroni",
+    "prep_time": "3",
+    "strength": "Strong",
+    "method": "Stir",
+    "step": "[\"攪拌杯加入冰塊。\",\"依序倒入琴酒、Campari、甜苦艾酒。\",\"攪拌約20秒至充分冰鎮。\",\"過濾倒入加冰的古典杯。\",\"擠壓橙皮油脂後放入裝飾。\"]",
+    "image_url": "/notion-images/negroni-981bc75ac5bd.png",
+    "glass_type": "Rock",
+    "published": true,
+    "ingredients": [
+      {
+        "name": "Gin",
+        "quantity": 30,
+        "unit": "ml",
+        "type": "base wine"
+      },
+      {
+        "name": "Campari",
+        "quantity": 30,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Sweet Vermouth",
+        "quantity": 30,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Orange Peel",
+        "quantity": 1,
+        "unit": "piece",
+        "type": "garnish"
+      }
+    ]
+  },
+  {
+    "name": "Old Fashioned",
+    "prep_time": "4",
+    "strength": "Strong",
+    "method": "Muddle + Stir",
+    "step": "[\"杯中加入方糖（或糖漿）與苦精。\",\"若使用方糖，加入少量水後搗碎溶解。\",\"加入大冰塊，倒入波本或黑麥威士忌。\",\"攪拌約15–20秒至充分冰鎮。\",\"擠壓橙皮油脂後放入杯中，視喜好加櫻桃裝飾。\"]",
+    "image_url": "/notion-images/old-fashioned-c5fbc0359f5a.png",
+    "glass_type": "Rock",
+    "published": true,
+    "ingredients": [
+      {
+        "name": "Bourbon",
+        "quantity": 60,
+        "unit": "ml",
+        "type": "base wine"
+      },
+      {
+        "name": "Sugar Cube",
+        "quantity": 1,
+        "unit": "cube",
+        "type": "ingredients"
+      },
+      {
+        "name": "Orange Peel",
+        "quantity": 1,
+        "unit": "piece",
+        "type": "garnish"
+      }
+    ]
+  },
+  {
+    "name": "Mojito",
+    "prep_time": "4",
+    "strength": "Light",
+    "method": "Muddle",
+    "step": "[\"將薄荷葉與砂糖放入高球杯中。\",\"加入萊姆汁，輕壓薄荷葉釋放香氣（避免搗碎）。\",\"倒入白蘭姆酒。\",\"加入冰塊至八分滿。\",\"加入蘇打水至滿。\",\"輕輕攪拌均勻。\",\"以薄荷枝與萊姆片裝飾。\"]",
+    "image_url": "/notion-images/mojito-b517efb253de.png",
+    "glass_type": "Highball",
+    "published": true,
+    "ingredients": [
+      {
+        "name": "White Rum",
+        "quantity": 45,
+        "unit": "ml",
+        "type": "base wine"
+      },
+      {
+        "name": "Lime Juice",
+        "quantity": 20,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Mint Leaves",
+        "quantity": 8,
+        "unit": "leaves",
+        "type": "ingredients"
+      },
+      {
+        "name": "Soda Water",
+        "quantity": 60,
+        "unit": "top up",
+        "type": "ingredients"
+      },
+      {
+        "name": "Sugar Syrup",
+        "quantity": 15,
+        "unit": "ml",
+        "type": "ingredients"
+      }
+    ]
+  },
+  {
+    "name": "Whisky Sour",
+    "prep_time": "4",
+    "strength": "Medium",
+    "method": "Shake",
+    "step": "[\"雪克壺加入威士忌、檸檬汁、糖漿（可選加蛋白）。\",\"若有蛋白，先不加冰乾搖約10秒；再加入冰塊濕搖10–15秒。\",\"過濾倒入裝冰的古典杯。\",\"以檸檬皮或櫻桃裝飾（可選滴少量苦精在泡沫上）。\"]",
+    "image_url": "/notion-images/whisky-sour-58904b216311.png",
+    "glass_type": "Rock",
+    "published": true,
+    "ingredients": [
+      {
+        "name": "Bourbon",
+        "quantity": 60,
+        "unit": "ml",
+        "type": "base wine"
+      },
+      {
+        "name": "Egg White",
+        "quantity": 1,
+        "unit": "optional",
+        "type": "ingredients"
+      },
+      {
+        "name": "Lemon Juice",
+        "quantity": 25,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Sugar Syrup",
+        "quantity": 15,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Angostura Bitters",
+        "quantity": 3,
+        "unit": "drops",
+        "type": "garnish"
+      }
+    ]
+  },
+  {
+    "name": "Martini",
+    "prep_time": "3",
+    "strength": "Strong",
+    "method": "Stir",
+    "step": "1. 攪拌杯加入冰塊。 2. 倒入琴酒與不甜苦艾酒。 3. 攪拌約20秒至充分冰鎮。 4. 過濾倒入預冰的馬丁尼杯。 5. 以橄欖或檸檬皮裝飾。",
+    "image_url": "/notion-images/martini-f8c1e3554d1b.png",
+    "glass_type": "Martini",
+    "published": true,
+    "ingredients": [
+      {
+        "name": "Gin",
+        "quantity": 60,
+        "unit": "ml",
+        "type": "base wine"
+      },
+      {
+        "name": "Dry Vermouth",
+        "quantity": 10,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Olive",
+        "quantity": 1,
+        "unit": "piece",
+        "type": "garnish"
+      }
+    ]
+  },
+  {
+    "name": "Manhattan",
+    "prep_time": "3",
+    "strength": "Strong",
+    "method": "Stir",
+    "step": "[\"將黑麥威士忌與甜苦艾酒加入攪拌杯。\",\"加冰攪拌 20 秒。\",\"過濾倒入冰鎮杯。\",\"櫻桃裝飾。\"]",
+    "image_url": "/notion-images/manhattan-bd6c85c3e4c2.png",
+    "glass_type": "Coupe",
+    "published": true,
+    "ingredients": [
+      {
+        "name": "Rye Whisky",
+        "quantity": 50,
+        "unit": "ml",
+        "type": "base wine"
+      },
+      {
+        "name": "Angostura Bitters",
+        "quantity": 2,
+        "unit": "dash",
+        "type": "ingredients"
+      },
+      {
+        "name": "Sweet Vermouth",
+        "quantity": 20,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Cherry",
+        "quantity": 1,
+        "unit": "piece",
+        "type": "garnish"
+      }
+    ]
+  },
+  {
+    "name": "Rum Punch",
+    "prep_time": "3",
+    "strength": "Medium",
+    "method": "Build",
+    "step": "[\"高球杯中加入冰塊。\",\"倒入蘭姆酒與果汁。\",\"加入少量石榴糖漿增加色澤。\",\"輕輕攪拌均勻。\",\"以水果片裝飾。\"]",
+    "image_url": "/notion-images/rum-punch-afbfb81f6439.png",
+    "glass_type": "Highball",
+    "published": true,
+    "ingredients": [
+      {
+        "name": "Dark Rum",
+        "quantity": 45,
+        "unit": "ml",
+        "type": "base wine"
+      },
+      {
+        "name": "Grenadine",
+        "quantity": 10,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Lime Juice",
+        "quantity": 15,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Orange Juice",
+        "quantity": 45,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Pineapple Juice",
+        "quantity": 45,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Orange Slice",
+        "quantity": 1,
+        "unit": "piece",
+        "type": "garnish"
+      }
+    ]
+  },
+  {
+    "name": "Mai Tai",
+    "prep_time": "4",
+    "strength": "Medium",
+    "method": "Shake",
+    "step": "[\"將蘭姆酒、萊姆汁、橙酒與杏仁糖漿加入雪克杯。\",\"加入冰塊充分搖盪。\",\"倒入裝有碎冰的古典杯中。\",\"以薄荷與萊姆殼裝飾。\"]",
+    "image_url": "/notion-images/mai-tai-221a87df3de8.png",
+    "glass_type": "Rock",
+    "published": true,
+    "ingredients": [
+      {
+        "name": "White Rum",
+        "quantity": 30,
+        "unit": "ml",
+        "type": "base wine"
+      },
+      {
+        "name": "Dark Rum",
+        "quantity": 30,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Lime Juice",
+        "quantity": 30,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Orange Curaçao",
+        "quantity": 15,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Orgeat Syrup",
+        "quantity": 15,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Mint Sprig",
+        "quantity": 1,
+        "unit": "piece",
+        "type": "garnish"
+      }
+    ]
+  },
+  {
+    "name": "Brandy Alexander",
+    "prep_time": "3",
+    "strength": "Medium",
+    "method": "Shake",
+    "step": "[\"將白蘭地、可可利口酒與鮮奶油加入雪克杯。\",\"加入冰塊搖盪至冰鎮。\",\"過濾倒入冰鎮杯中。\",\"撒上少許肉豆蔻粉。\"]",
+    "image_url": "/notion-images/brandy-alexander-e0c914279758.png",
+    "glass_type": "Coupe",
+    "published": true,
+    "ingredients": [
+      {
+        "name": "Brandy",
+        "quantity": 30,
+        "unit": "ml",
+        "type": "base wine"
+      },
+      {
+        "name": "Cream",
+        "quantity": 30,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Dark Crème de Cacao",
+        "quantity": 30,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Nutmeg",
+        "quantity": 1,
+        "unit": "piece",
+        "type": "garnish"
+      }
+    ]
+  },
+  {
+    "name": "Cuba Libre",
+    "prep_time": "2",
+    "strength": "Light",
+    "method": "Build",
+    "step": "[\"杯中加入冰塊。\",\"倒入蘭姆酒。\",\"加入可樂至滿。\",\"擠入萊姆汁並輕輕攪拌。\"]",
+    "image_url": "/notion-images/cuba-libre-5e5e5e6eb6c4.png",
+    "glass_type": "Highball",
+    "published": true,
+    "ingredients": [
+      {
+        "name": "White Rum",
+        "quantity": 50,
+        "unit": "ml",
+        "type": "base wine"
+      },
+      {
+        "name": "Cola",
+        "quantity": 150,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Lime Wedge",
+        "quantity": 1,
+        "unit": "piece",
+        "type": "garnish"
+      }
+    ]
+  },
+  {
+    "name": "Tom Collins",
+    "prep_time": "3",
+    "strength": "Light",
+    "method": "Shake",
+    "step": "[\"將琴酒、檸檬汁與糖漿加入雪克杯中。\",\"加入冰塊充分搖盪。\",\"過濾倒入裝有冰塊的高球杯中。\",\"加入蘇打水至滿。\",\"以檸檬片裝飾。\"]",
+    "image_url": "/notion-images/tom-collins-65956bbf689e.png",
+    "glass_type": "Highball",
+    "published": true,
+    "ingredients": [
+      {
+        "name": "Gin",
+        "quantity": 45,
+        "unit": "ml",
+        "type": "base wine"
+      },
+      {
+        "name": "Lemon Juice",
+        "quantity": 30,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Lemon Slice",
+        "quantity": 1,
+        "unit": "piece",
+        "type": "ingredients"
+      },
+      {
+        "name": "Simple Syrup",
+        "quantity": 15,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Soda Water",
+        "quantity": 60,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Cherry",
+        "quantity": 1,
+        "unit": "piece",
+        "type": "garnish"
+      }
+    ]
+  },
+  {
+    "name": "Last Word",
+    "prep_time": "3",
+    "strength": "Strong",
+    "method": "Shake",
+    "step": "[\"將琴酒、綠色香甜酒、櫻桃利口酒與萊姆汁等量加入雪克杯。\",\"加入冰塊搖盪均勻。\",\"過濾倒入冰鎮杯中。\"]",
+    "image_url": "/notion-images/last-word-dfb3388353ee.png",
+    "glass_type": "Coupe",
+    "published": true,
+    "ingredients": [
+      {
+        "name": "Gin",
+        "quantity": 22.5,
+        "unit": "ml",
+        "type": "base wine"
+      },
+      {
+        "name": "Green Chartreuse",
+        "quantity": 22.5,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Lime Juice",
+        "quantity": 22.5,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Maraschino",
+        "quantity": 22.5,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Cherry",
+        "quantity": 1,
+        "unit": "piece",
+        "type": "garnish"
+      }
+    ]
+  },
+  {
+    "name": "Singapore Sling",
+    "prep_time": "4",
+    "strength": "Medium",
+    "method": "Shake",
+    "step": "[\"將琴酒、櫻桃白蘭地、檸檬汁與其他材料加入雪克杯。\",\"加入冰塊搖盪均勻。\",\"過濾倒入裝有冰塊的高球杯。\",\"以鳳梨片與櫻桃裝飾。\"]",
+    "image_url": "/notion-images/singapore-sling-21b774f63b87.png",
+    "glass_type": "Highball",
+    "published": true,
+    "ingredients": [
+      {
+        "name": "Gin",
+        "quantity": 30,
+        "unit": "ml",
+        "type": "base wine"
+      },
+      {
+        "name": "Angostura Bitters",
+        "quantity": 1,
+        "unit": "dash",
+        "type": "ingredients"
+      },
+      {
+        "name": "Bénédictine",
+        "quantity": 7.5,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Cherry Heering",
+        "quantity": 15,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Cointreau",
+        "quantity": 7.5,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Lime Juice",
+        "quantity": 15,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Pineapple Juice",
+        "quantity": 120,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Cherry",
+        "quantity": 1,
+        "unit": "piece",
+        "type": "garnish"
+      }
+    ]
+  },
+  {
+    "name": "Rusty Nail",
+    "prep_time": "2",
+    "strength": "Strong",
+    "method": "Build",
+    "step": "[\"古典杯中加入冰塊。\",\"倒入蘇格蘭威士忌。\",\"加入蜂蜜草本利口酒。\",\"輕輕攪拌均勻。\"]",
+    "image_url": "/notion-images/rusty-nail-9f418e44b00a.png",
+    "glass_type": "Rock",
+    "published": true,
+    "ingredients": [
+      {
+        "name": "Scotch Whisky",
+        "quantity": 45,
+        "unit": "ml",
+        "type": "base wine"
+      },
+      {
+        "name": "Drambuie",
+        "quantity": 25,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Lemon Twist",
+        "quantity": 1,
+        "unit": "piece",
+        "type": "garnish"
+      }
+    ]
+  },
+  {
+    "name": "Pisco Sour",
+    "prep_time": "4",
+    "strength": "Medium",
+    "method": "Shake",
+    "step": "[\"將皮斯可、萊姆汁、糖漿與蛋白加入雪克杯。\",\"先不加冰乾搖 10 秒。\",\"加入冰塊再搖盪至冰鎮。\",\"過濾倒入 Coupe 杯中。\",\"在泡沫上滴上苦精點綴。\"]",
+    "image_url": "/notion-images/pisco-sour-8882bab558d2.png",
+    "glass_type": "Coupe",
+    "published": true,
+    "ingredients": [
+      {
+        "name": "Pisco",
+        "quantity": 60,
+        "unit": "ml",
+        "type": "base wine"
+      },
+      {
+        "name": "Egg White",
+        "quantity": 1,
+        "unit": "piece",
+        "type": "ingredients"
+      },
+      {
+        "name": "Lime Juice",
+        "quantity": 30,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Simple Syrup",
+        "quantity": 20,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Angostura Bitters",
+        "quantity": 3,
+        "unit": "dash",
+        "type": "garnish"
+      }
+    ]
+  },
+  {
+    "name": "El Diablo",
+    "prep_time": "2",
+    "strength": "Medium",
+    "method": "Build",
+    "step": "[\"高球杯中加入冰塊。\",\"倒入龍舌蘭與黑醋栗利口酒。\",\"加入薑汁啤酒至滿。\",\"輕輕攪拌並以萊姆片裝飾。\"]",
+    "image_url": "/notion-images/el-diablo-268be2657672.png",
+    "glass_type": "Highball",
+    "published": true,
+    "ingredients": [
+      {
+        "name": "Tequila",
+        "quantity": 45,
+        "unit": "ml",
+        "type": "base wine"
+      },
+      {
+        "name": "Crème de Cassis",
+        "quantity": 15,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Ginger Beer",
+        "quantity": 90,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Lime Juice",
+        "quantity": 15,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Lime Wedge",
+        "quantity": 1,
+        "unit": "piece",
+        "type": "garnish"
+      }
+    ]
+  },
+  {
+    "name": "Gin Fizz",
+    "prep_time": "4",
+    "strength": "Light",
+    "method": "Shake",
+    "step": "[\"將琴酒、檸檬汁與糖漿加入雪克杯。\",\"加入冰塊充分搖盪。\",\"過濾倒入高球杯中。\",\"加入蘇打水。\",\"可選擇加入蛋白增加泡沫口感。\"]",
+    "image_url": "/notion-images/gin-fizz-861ec640dc52.png",
+    "glass_type": "Highball",
+    "published": true,
+    "ingredients": [
+      {
+        "name": "Gin",
+        "quantity": 45,
+        "unit": "ml",
+        "type": "base wine"
+      },
+      {
+        "name": "Lemon Juice",
+        "quantity": 30,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Simple Syrup",
+        "quantity": 15,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Soda Water",
+        "quantity": 60,
+        "unit": "ml",
+        "type": "ingredients"
+      }
+    ]
+  },
+  {
+    "name": "Paloma",
+    "prep_time": "2",
+    "strength": "Light",
+    "method": "Build",
+    "step": "[\"杯口抹上萊姆汁並沾鹽。\",\"高球杯中加入冰塊。\",\"倒入龍舌蘭與萊姆汁。\",\"加入葡萄柚汽水至滿。\",\"以葡萄柚片裝飾。\"]",
+    "image_url": "/notion-images/paloma-e2411aacf5d4.png",
+    "glass_type": "Highball",
+    "published": true,
+    "ingredients": [
+      {
+        "name": "Tequila",
+        "quantity": 50,
+        "unit": "ml",
+        "type": "base wine"
+      },
+      {
+        "name": "Grapefruit Soda",
+        "quantity": 100,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Lime Juice",
+        "quantity": 10,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Salt",
+        "quantity": 1,
+        "unit": "pinch",
+        "type": "ingredients"
+      },
+      {
+        "name": "Lime Wedge",
+        "quantity": 1,
+        "unit": "piece",
+        "type": "garnish"
+      }
+    ]
+  },
+  {
+    "name": "Penicillin",
+    "prep_time": "4",
+    "strength": "Medium",
+    "method": "Shake",
+    "step": "[\"將威士忌、檸檬汁與蜂蜜薑糖漿加入雪克杯。\",\"加入冰塊充分搖盪。\",\"過濾倒入裝有大冰塊的杯中。\",\"在表面緩緩漂浮少量泥煤威士忌。\"]",
+    "image_url": "/notion-images/penicillin-0bae6e62eac8.png",
+    "glass_type": "Rock",
+    "published": true,
+    "ingredients": [
+      {
+        "name": "Blended Scotch Whisky",
+        "quantity": 50,
+        "unit": "ml",
+        "type": "base wine"
+      },
+      {
+        "name": "Honey",
+        "quantity": 22.5,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Islay Scotch Whisky",
+        "quantity": 10,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Lemon Juice",
+        "quantity": 22.5,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Candied Ginger",
+        "quantity": 1,
+        "unit": "piece",
+        "type": "garnish"
+      }
+    ]
+  },
+  {
+    "name": "Sazerac",
+    "prep_time": "4",
+    "strength": "Strong",
+    "method": "Stir",
+    "step": "[\"杯中加入少量苦艾酒旋轉後倒掉多餘酒液。\",\"將黑麥威士忌、糖與苦精加入攪拌杯。\",\"加入冰塊攪拌至冰鎮。\",\"過濾倒入處理好的杯中。\",\"以檸檬皮擠油裝飾。\"]",
+    "image_url": "/notion-images/sazerac-d6274fae5afa.png",
+    "glass_type": "Rock",
+    "published": true,
+    "ingredients": [
+      {
+        "name": "Cognac Brandy",
+        "quantity": 50,
+        "unit": "ml",
+        "type": "base wine"
+      },
+      {
+        "name": "Absinthe",
+        "quantity": 10,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Peychaud’s Bitters",
+        "quantity": 2,
+        "unit": "dash",
+        "type": "ingredients"
+      },
+      {
+        "name": "Sugar Cube",
+        "quantity": 1,
+        "unit": "piece",
+        "type": "ingredients"
+      },
+      {
+        "name": "Lemon Peel",
+        "quantity": 1,
+        "unit": "piece",
+        "type": "garnish"
+      }
+    ]
+  },
+  {
+    "name": "Hemingway Daiquiri",
+    "prep_time": "3",
+    "strength": "Medium",
+    "method": "Shake",
+    "step": "[\"將白蘭姆酒、萊姆汁、葡萄柚汁與櫻桃利口酒加入雪克杯。\",\"加入冰塊充分搖盪。\",\"過濾倒入冰鎮的 Coupe 杯中。\"]",
+    "image_url": "/notion-images/hemingway-daiquiri-3d4149622822.png",
+    "glass_type": "Coupe",
+    "published": true,
+    "ingredients": [
+      {
+        "name": "White Rum",
+        "quantity": 60,
+        "unit": "ml",
+        "type": "base wine"
+      },
+      {
+        "name": "Grapefruit Juice",
+        "quantity": 15,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Lime Juice",
+        "quantity": 15,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Maraschino",
+        "quantity": 15,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Lime Twist",
+        "quantity": 1,
+        "unit": "piece",
+        "type": "garnish"
+      }
+    ]
+  },
+  {
+    "name": "Black Russian",
+    "prep_time": "2",
+    "strength": "Strong",
+    "method": "Build",
+    "step": "[\"古典杯中加入冰塊。\",\"倒入伏特加。\",\"加入咖啡利口酒。\",\"輕輕攪拌均勻即可。\"]",
+    "image_url": "/notion-images/black-russian-156b89fd17c8.png",
+    "glass_type": "Rock",
+    "published": true,
+    "ingredients": [
+      {
+        "name": "Vodka",
+        "quantity": 50,
+        "unit": "ml",
+        "type": "base wine"
+      },
+      {
+        "name": "Coffee Liqueur",
+        "quantity": 20,
+        "unit": "ml",
+        "type": "ingredients"
+      }
+    ]
+  },
+  {
+    "name": "Mint Julep",
+    "prep_time": "4",
+    "strength": "Medium",
+    "method": "Build",
+    "step": "[\"杯中加入薄荷葉與糖漿輕壓。\",\"加入碎冰至半滿。\",\"倒入波本威士忌。\",\"再補滿碎冰並輕輕攪拌。\",\"以薄荷枝裝飾。\"]",
+    "image_url": "/notion-images/mint-julep-16b5121adf87.png",
+    "glass_type": "Julep Cup",
+    "published": true,
+    "ingredients": [
+      {
+        "name": "Bourbon",
+        "quantity": 60,
+        "unit": "ml",
+        "type": "base wine"
+      },
+      {
+        "name": "Mint Leaves",
+        "quantity": 8,
+        "unit": "piece",
+        "type": "ingredients"
+      },
+      {
+        "name": "Simple Syrup",
+        "quantity": 10,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Mint Sprig",
+        "quantity": 1,
+        "unit": "piece",
+        "type": "garnish"
+      }
+    ]
+  },
+  {
+    "name": "Moscow Mule",
+    "prep_time": "2",
+    "strength": "Light",
+    "method": "Build",
+    "step": "[\"杯中加入冰塊。\",\"倒入伏特加與萊姆汁。\",\"加入薑汁啤酒至滿。\",\"輕輕攪拌並以萊姆片裝飾。\"]",
+    "image_url": "/notion-images/moscow-mule-d6344f5ea8e6.png",
+    "glass_type": "Coupe",
+    "published": true,
+    "ingredients": [
+      {
+        "name": "Vodka",
+        "quantity": 50,
+        "unit": "ml",
+        "type": "base wine"
+      },
+      {
+        "name": "Ginger Beer",
+        "quantity": 120,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Lime Juice",
+        "quantity": 15,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Lime Wedge",
+        "quantity": 1,
+        "unit": "piece",
+        "type": "garnish"
+      }
+    ]
+  },
+  {
+    "name": "Corpse Reviver No.2",
+    "prep_time": "3",
+    "strength": "Medium",
+    "method": "Shake",
+    "step": "[\"將琴酒、橙酒、白苦艾酒與檸檬汁加入雪克杯。\",\"杯中可先以少量苦艾酒潤杯。\",\"加入冰塊搖盪均勻。\",\"過濾倒入冰鎮杯中。\"]",
+    "image_url": "/notion-images/corpse-reviver-no-2-8391808695fa.png",
+    "glass_type": "Coupe",
+    "published": true,
+    "ingredients": [
+      {
+        "name": "Gin",
+        "quantity": 22.5,
+        "unit": "ml",
+        "type": "base wine"
+      },
+      {
+        "name": "Absinthe",
+        "quantity": 1,
+        "unit": "dash",
+        "type": "ingredients"
+      },
+      {
+        "name": "Cointreau",
+        "quantity": 22.5,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Lemon Juice",
+        "quantity": 22.5,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Lillet Blanc",
+        "quantity": 22.5,
+        "unit": "ml",
+        "type": "ingredients"
+      }
+    ]
+  },
+  {
+    "name": "Bramble",
+    "prep_time": "3",
+    "strength": "Medium",
+    "method": "Shake",
+    "step": "[\"將琴酒、檸檬汁與糖漿加入雪克杯。\",\"加入冰塊搖盪均勻。\",\"倒入裝有碎冰的古典杯。\",\"淋上黑莓利口酒並裝飾黑莓。\"]",
+    "image_url": "/notion-images/bramble-8bac8b055d9d.png",
+    "glass_type": "Rock",
+    "published": true,
+    "ingredients": [
+      {
+        "name": "Gin",
+        "quantity": 45,
+        "unit": "ml",
+        "type": "base wine"
+      },
+      {
+        "name": "Crème de Mûre",
+        "quantity": 15,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Lemon Juice",
+        "quantity": 25,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Simple Syrup",
+        "quantity": 12.5,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Blackberry",
+        "quantity": 1,
+        "unit": "piece",
+        "type": "garnish"
+      }
+    ]
+  },
+  {
+    "name": "Kir Royale",
+    "prep_time": "2",
+    "strength": "Light",
+    "method": "Build",
+    "step": "[\"香檳杯中倒入黑醋栗利口酒。\",\"緩緩加入香檳。\",\"輕輕攪拌即可。\"]",
+    "image_url": "/notion-images/kir-royale-fe46e9bcb10c.png",
+    "glass_type": "Champagne",
+    "published": true,
+    "ingredients": [
+      {
+        "name": "Champagne",
+        "quantity": 90,
+        "unit": "ml",
+        "type": "base wine"
+      },
+      {
+        "name": "Crème de Cassis",
+        "quantity": 15,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Blackberry",
+        "quantity": 1,
+        "unit": "piece",
+        "type": "garnish"
+      }
+    ]
+  },
+  {
+    "name": "Cosmopolitan",
+    "prep_time": "3",
+    "strength": "Medium",
+    "method": "Shake",
+    "step": "[\"將伏特加、橙酒、蔓越莓汁與萊姆汁加入雪克杯。\",\"加冰搖盪。\",\"過濾倒入冰鎮杯中。\",\"橙皮裝飾。\"]",
+    "image_url": "/notion-images/cosmopolitan-296b1ce5a0f3.png",
+    "glass_type": "Martini",
+    "published": true,
+    "ingredients": [
+      {
+        "name": "Vodka",
+        "quantity": 45,
+        "unit": "ml",
+        "type": "base wine"
+      },
+      {
+        "name": "Cointreau",
+        "quantity": 15,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Cranberry Juice",
+        "quantity": 30,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Lime Juice",
+        "quantity": 15,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Orange Twist",
+        "quantity": 1,
+        "unit": "piece",
+        "type": "garnish"
+      }
+    ]
+  },
+  {
+    "name": "Vesper",
+    "prep_time": "3",
+    "strength": "Strong",
+    "method": "Shake",
+    "step": "[\"將琴酒、伏特加與白苦艾酒加入雪克杯。\",\"加入冰塊充分搖盪。\",\"過濾倒入冰鎮的 Martini 杯中。\",\"以檸檬皮裝飾。\"]",
+    "image_url": "/notion-images/vesper-de93730ca05f.png",
+    "glass_type": "Martini",
+    "published": true,
+    "ingredients": [
+      {
+        "name": "Gin",
+        "quantity": 45,
+        "unit": "ml",
+        "type": "base wine"
+      },
+      {
+        "name": "Lillet Blanc",
+        "quantity": 7.5,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Vodka",
+        "quantity": 15,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Lemon Twist",
+        "quantity": 1,
+        "unit": "piece",
+        "type": "garnish"
+      }
+    ]
+  },
+  {
+    "name": "Boulevardier",
+    "prep_time": "3",
+    "strength": "Strong",
+    "method": "Stir",
+    "step": "[\"將波本威士忌、甜苦艾酒與金巴利加入攪拌杯中。\",\"加入冰塊並攪拌約 20 秒至充分冰鎮。\",\"過濾倒入裝有大冰塊的古典杯中。\",\"以橙皮捲裝飾。\"]",
+    "image_url": "/notion-images/boulevardier-64964e4c7260.png",
+    "glass_type": "Rock",
+    "published": true,
+    "ingredients": [
+      {
+        "name": "Bourbon",
+        "quantity": 45,
+        "unit": "ml",
+        "type": "base wine"
+      },
+      {
+        "name": "Campari",
+        "quantity": 30,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Sweet Vermouth",
+        "quantity": 30,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Orange Twist",
+        "quantity": 1,
+        "unit": "piece",
+        "type": "garnish"
+      }
+    ]
+  },
+  {
+    "name": "Tequila Sunrise",
+    "prep_time": "2",
+    "strength": "Light",
+    "method": "Build",
+    "step": "[\"高球杯中加入冰塊。\",\"倒入龍舌蘭與柳橙汁。\",\"緩緩倒入石榴糖漿形成漸層效果。\",\"不需攪拌。\"]",
+    "image_url": "/notion-images/tequila-sunrise-e33261d0e90c.png",
+    "glass_type": "Highball",
+    "published": true,
+    "ingredients": [
+      {
+        "name": "Tequila",
+        "quantity": 45,
+        "unit": "ml",
+        "type": "base wine"
+      },
+      {
+        "name": "Grenadine",
+        "quantity": 15,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Orange Juice",
+        "quantity": 90,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Orange Slice",
+        "quantity": 1,
+        "unit": "piece",
+        "type": "ingredients"
+      },
+      {
+        "name": "Cherry",
+        "quantity": 1,
+        "unit": "piece",
+        "type": "garnish"
+      }
+    ]
+  },
+  {
+    "name": "White Russian",
+    "prep_time": "2",
+    "strength": "Medium",
+    "method": "Build",
+    "step": "[\"杯中加入冰塊。\",\"倒入伏特加與咖啡利口酒。\",\"緩緩加入鮮奶油。\",\"輕輕攪拌即可。\"]",
+    "image_url": "/notion-images/white-russian-8ee41e132823.png",
+    "glass_type": "Rock",
+    "published": true,
+    "ingredients": [
+      {
+        "name": "Vodka",
+        "quantity": 50,
+        "unit": "ml",
+        "type": "base wine"
+      },
+      {
+        "name": "Coffee Liqueur",
+        "quantity": 20,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Cream",
+        "quantity": 30,
+        "unit": "ml",
+        "type": "ingredients"
+      }
+    ]
+  },
+  {
+    "name": "Caipirinha",
+    "prep_time": "3",
+    "strength": "Medium",
+    "method": "Build",
+    "step": "[\"將萊姆塊與砂糖放入杯中搗壓出汁。\",\"加入冰塊至八分滿。\",\"倒入卡夏莎酒。\",\"輕輕攪拌均勻即可。\"]",
+    "image_url": "/notion-images/caipirinha-05c74fb65e70.png",
+    "glass_type": "Rock",
+    "published": true,
+    "ingredients": [
+      {
+        "name": "Cachaça",
+        "quantity": 60,
+        "unit": "ml",
+        "type": "base wine"
+      },
+      {
+        "name": "Lime Wedge",
+        "quantity": 4,
+        "unit": "piece",
+        "type": "ingredients"
+      },
+      {
+        "name": "Sugar",
+        "quantity": 2,
+        "unit": "tsp",
+        "type": "ingredients"
+      }
+    ]
+  },
+  {
+    "name": "Espresso Martini",
+    "prep_time": "3",
+    "strength": "Strong",
+    "method": "Shake",
+    "step": "[\"將伏特加、咖啡利口酒與濃縮咖啡加入雪克杯。\",\"加入冰塊充分搖盪至起泡。\",\"過濾倒入冰鎮的 Martini 杯中。\",\"以三顆咖啡豆裝飾。\"]",
+    "image_url": "/notion-images/espresso-martini-6e6b5c1136ae.png",
+    "glass_type": "Martini",
+    "published": true,
+    "ingredients": [
+      {
+        "name": "Vodka",
+        "quantity": 50,
+        "unit": "ml",
+        "type": "base wine"
+      },
+      {
+        "name": "Coffee Liqueur",
+        "quantity": 25,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Espresso",
+        "quantity": 30,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Coffee Beans",
+        "quantity": 3,
+        "unit": "piece",
+        "type": "garnish"
+      }
+    ]
+  },
+  {
+    "name": "Sidecar",
+    "prep_time": "3",
+    "strength": "Strong",
+    "method": "Shake",
+    "step": "[\"將干邑白蘭地、橙酒與檸檬汁加入雪克杯中。\",\"加入冰塊充分搖盪。\",\"過濾倒入冰鎮的 Coupe 杯中。\",\"可選擇在杯口沾糖裝飾。\"]",
+    "image_url": "/notion-images/sidecar-de6ca1dcdb44.png",
+    "glass_type": "Coupe",
+    "published": true,
+    "ingredients": [
+      {
+        "name": "Cognac Brandy",
+        "quantity": 50,
+        "unit": "ml",
+        "type": "base wine"
+      },
+      {
+        "name": "Cointreau",
+        "quantity": 20,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Lemon Juice",
+        "quantity": 20,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Orange Twist",
+        "quantity": 1,
+        "unit": "piece",
+        "type": "garnish"
+      }
+    ]
+  },
+  {
+    "name": "Dark ‘n’ Stormy",
+    "prep_time": "2",
+    "strength": "Medium",
+    "method": "Build",
+    "step": "[\"高球杯中加入冰塊。\",\"倒入黑蘭姆酒。\",\"加入薑汁啤酒至滿。\",\"以萊姆角裝飾。\"]",
+    "image_url": "/notion-images/dark-n-stormy-9f9fc1c4f896.png",
+    "glass_type": "Highball",
+    "published": true,
+    "ingredients": [
+      {
+        "name": "Dark Rum",
+        "quantity": 60,
+        "unit": "ml",
+        "type": "base wine"
+      },
+      {
+        "name": "Ginger Beer",
+        "quantity": 120,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Lime Wedge",
+        "quantity": 1,
+        "unit": "piece",
+        "type": "garnish"
+      }
+    ]
+  },
+  {
+    "name": "Blood and Sand",
+    "prep_time": "3",
+    "strength": "Medium",
+    "method": "Shake",
+    "step": "[\"將蘇格蘭威士忌、橙汁、櫻桃利口酒與甜苦艾酒加入雪克杯。\",\"加入冰塊搖盪均勻。\",\"過濾倒入冰鎮杯中。\"]",
+    "image_url": "/notion-images/blood-and-sand-e54ab92c1b36.png",
+    "glass_type": "Coupe",
+    "published": true,
+    "ingredients": [
+      {
+        "name": "Scotch Whisky",
+        "quantity": 22.5,
+        "unit": "ml",
+        "type": "base wine"
+      },
+      {
+        "name": "Cherry Heering",
+        "quantity": 22.5,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Orange Juice",
+        "quantity": 22.5,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Sweet Vermouth",
+        "quantity": 22.5,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Orange Peel",
+        "quantity": 1,
+        "unit": "piece",
+        "type": "garnish"
+      }
+    ]
+  },
+  {
+    "name": "Paper Plane",
+    "prep_time": "3",
+    "strength": "Medium",
+    "method": "Shake",
+    "step": "[\"將波本威士忌、Aperol、Amaro 與檸檬汁加入雪克杯。\",\"加入冰塊搖盪均勻。\",\"過濾倒入冰鎮的 Coupe 杯中。\"]",
+    "image_url": "/notion-images/paper-plane-b38ca93bc0c6.png",
+    "glass_type": "Coupe",
+    "published": true,
+    "ingredients": [
+      {
+        "name": "Bourbon",
+        "quantity": 22.5,
+        "unit": "ml",
+        "type": "base wine"
+      },
+      {
+        "name": "Amaro Nonino",
+        "quantity": 22.5,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Aperol",
+        "quantity": 22.5,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Lemon Juice",
+        "quantity": 22.5,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Lemon Twist",
+        "quantity": 1,
+        "unit": "piece",
+        "type": "garnish"
+      }
+    ]
+  },
+  {
+    "name": "Southside",
+    "prep_time": "3",
+    "strength": "Medium",
+    "method": "Shake",
+    "step": "[\"將琴酒、檸檬汁、糖漿與薄荷葉加入雪克杯。\",\"加入冰塊搖盪。\",\"過濾倒入冰鎮杯中。\",\"以薄荷葉裝飾。\"]",
+    "image_url": "/notion-images/southside-2c76eded7196.png",
+    "glass_type": "Coupe",
+    "published": true,
+    "ingredients": [
+      {
+        "name": "Gin",
+        "quantity": 60,
+        "unit": "ml",
+        "type": "base wine"
+      },
+      {
+        "name": "Lime Juice",
+        "quantity": 22.5,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Mint Leaves",
+        "quantity": 8,
+        "unit": "piece",
+        "type": "ingredients"
+      },
+      {
+        "name": "Simple Syrup",
+        "quantity": 22.5,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Mint Sprig",
+        "quantity": 1,
+        "unit": "piece",
+        "type": "garnish"
+      }
+    ]
+  },
+  {
+    "name": "Godfather",
+    "prep_time": "2",
+    "strength": "Strong",
+    "method": "Build",
+    "step": "[\"古典杯中加入冰塊。\",\"倒入蘇格蘭威士忌。\",\"加入杏仁利口酒。\",\"輕輕攪拌均勻即可。\"]",
+    "image_url": "/notion-images/godfather-f9da3fa5e669.png",
+    "glass_type": "Rock",
+    "published": true,
+    "ingredients": [
+      {
+        "name": "Scotch Whisky",
+        "quantity": 45,
+        "unit": "ml",
+        "type": "base wine"
+      },
+      {
+        "name": "Amaretto",
+        "quantity": 25,
+        "unit": "ml",
+        "type": "ingredients"
+      }
+    ]
+  },
+  {
+    "name": "Bee's Knees",
+    "prep_time": "3",
+    "strength": "Medium",
+    "method": "Shake",
+    "step": "[\"將琴酒、檸檬汁與蜂蜜糖漿加入雪克杯。\",\"加入冰塊充分搖盪。\",\"過濾倒入冰鎮杯中。\"]",
+    "image_url": "/notion-images/bee-s-knees-d9268f3d6a45.png",
+    "glass_type": "Coupe",
+    "published": true,
+    "ingredients": [
+      {
+        "name": "Gin",
+        "quantity": 60,
+        "unit": "ml",
+        "type": "base wine"
+      },
+      {
+        "name": "Honey",
+        "quantity": 22.5,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Lemon Juice",
+        "quantity": 22.5,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Lemon Twist",
+        "quantity": 1,
+        "unit": "piece",
+        "type": "garnish"
+      }
+    ]
+  },
+  {
+    "name": "French 75",
+    "prep_time": "3",
+    "strength": "Medium",
+    "method": "Shake",
+    "step": "[\"將琴酒、檸檬汁與糖漿加入雪克杯。\",\"加入冰塊搖盪均勻。\",\"過濾倒入香檳杯中。\",\"加入香檳至滿。\",\"以檸檬皮捲裝飾。\"]",
+    "image_url": "/notion-images/french-75-207b5b7b15fa.png",
+    "glass_type": "Champagne",
+    "published": true,
+    "ingredients": [
+      {
+        "name": "Gin",
+        "quantity": 30,
+        "unit": "ml",
+        "type": "base wine"
+      },
+      {
+        "name": "Champagne",
+        "quantity": 60,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Lemon Juice",
+        "quantity": 15,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Simple Syrup",
+        "quantity": 15,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Lemon Twist",
+        "quantity": 1,
+        "unit": "piece",
+        "type": "garnish"
+      }
+    ]
+  },
+  {
+    "name": "Aviation",
+    "prep_time": "3",
+    "strength": "Medium",
+    "method": "Shake",
+    "step": "[\"將琴酒、櫻桃利口酒、紫羅蘭利口酒與檸檬汁加入雪克杯。\",\"加入冰塊搖盪至冰鎮。\",\"過濾倒入冰鎮杯中。\"]",
+    "image_url": "/notion-images/aviation-6fa6580ea9c8.png",
+    "glass_type": "Coupe",
+    "published": true,
+    "ingredients": [
+      {
+        "name": "Gin",
+        "quantity": 45,
+        "unit": "ml",
+        "type": "base wine"
+      },
+      {
+        "name": "Crème de Violette",
+        "quantity": 5,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Lemon Juice",
+        "quantity": 15,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Maraschino",
+        "quantity": 15,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Cherry",
+        "quantity": 1,
+        "unit": "piece",
+        "type": "garnish"
+      }
+    ]
+  },
+  {
+    "name": "Americano",
+    "prep_time": "2",
+    "strength": "Light",
+    "method": "Build",
+    "step": "[\"杯中加入冰塊。\",\"倒入金巴利與甜苦艾酒。\",\"加入蘇打水至滿。\",\"輕輕攪拌並以橙片裝飾。\"]",
+    "image_url": "/notion-images/americano-442151a6c5fc.png",
+    "glass_type": "Rock",
+    "published": true,
+    "ingredients": [
+      {
+        "name": "Campari",
+        "quantity": 30,
+        "unit": "ml",
+        "type": "base wine"
+      },
+      {
+        "name": "Soda Water",
+        "quantity": 60,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Sweet Vermouth",
+        "quantity": 30,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Orange Peel",
+        "quantity": 1,
+        "unit": "piece",
+        "type": "garnish"
+      }
+    ]
+  },
+  {
+    "name": "Clover Club",
+    "prep_time": "4",
+    "strength": "Medium",
+    "method": "Shake",
+    "step": "[\"將琴酒、檸檬汁、覆盆子糖漿與蛋白加入雪克杯。\",\"先乾搖 10 秒。\",\"加入冰塊再搖盪至冰鎮。\",\"過濾倒入 Coupe 杯中。\"]",
+    "image_url": "/notion-images/clover-club-76d4728044ad.png",
+    "glass_type": "Coupe",
+    "published": true,
+    "ingredients": [
+      {
+        "name": "Gin",
+        "quantity": 45,
+        "unit": "ml",
+        "type": "base wine"
+      },
+      {
+        "name": "Egg White",
+        "quantity": 1,
+        "unit": "one",
+        "type": "ingredients"
+      },
+      {
+        "name": "Lemon Juice",
+        "quantity": 15,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Raspberry Syrup",
+        "quantity": 15,
+        "unit": "ml",
+        "type": "ingredients"
+      }
+    ]
+  },
+  {
+    "name": "Aperol Spritz",
+    "prep_time": "2",
+    "strength": "Light",
+    "method": "Build",
+    "step": "[\"紅酒杯中加入大量冰塊。\",\"倒入氣泡酒（Prosecco）。\",\"加入 Aperol。\",\"補上少量蘇打水。\",\"以橙片裝飾。\"]",
+    "image_url": "/notion-images/aperol-spritz-36661e2b9985.png",
+    "glass_type": "Wine",
+    "published": true,
+    "ingredients": [
+      {
+        "name": "Aperol",
+        "quantity": 60,
+        "unit": "ml",
+        "type": "base wine"
+      },
+      {
+        "name": "Prosecco",
+        "quantity": 90,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Soda Water",
+        "quantity": 30,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Orange Peel",
+        "quantity": 1,
+        "unit": "piece",
+        "type": "garnish"
+      }
+    ]
+  },
+  {
+    "name": "Ramos Gin Fizz",
+    "prep_time": "5",
+    "strength": "Medium",
+    "method": "Shake",
+    "step": "[\"將琴酒、檸檬汁、萊姆汁、糖漿、鮮奶油與蛋白加入雪克杯。\",\"乾搖後再加冰長時間搖盪。\",\"過濾倒入高球杯中。\",\"緩緩加入蘇打水形成綿密泡沫。\"]",
+    "image_url": "/notion-images/ramos-gin-fizz-e2a02bb7397f.png",
+    "glass_type": "Highball",
+    "published": true,
+    "ingredients": [
+      {
+        "name": "Gin",
+        "quantity": 45,
+        "unit": "ml",
+        "type": "base wine"
+      },
+      {
+        "name": "Cream",
+        "quantity": 30,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Egg White",
+        "quantity": 1,
+        "unit": "piece",
+        "type": "ingredients"
+      },
+      {
+        "name": "Lemon Juice",
+        "quantity": 15,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Lime Juice",
+        "quantity": 15,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Orange Flower Water",
+        "quantity": 3,
+        "unit": "dash",
+        "type": "ingredients"
+      },
+      {
+        "name": "Simple Syrup",
+        "quantity": 30,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Soda Water",
+        "quantity": 60,
+        "unit": "ml",
+        "type": "ingredients"
+      }
+    ]
+  }
+]

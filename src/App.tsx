@@ -30,29 +30,6 @@ import {
   type CocktailRecommendation,
 } from './services/recommendation';
 
-function collectIngredientCatalog(rows: Cocktail[]): IngredientCatalogItem[] {
-  const map = new Map<string, IngredientCatalogItem>();
-  rows.forEach((cocktail) => {
-    cocktail.ingredients.forEach((ingredient) => {
-      const name = ingredient.name?.trim();
-      if (!name) return;
-
-      const nameZhtw = ingredient.name_zhtw?.trim() || null;
-      const existing = map.get(name);
-      if (!existing) {
-        map.set(name, { name, name_zhtw: nameZhtw });
-        return;
-      }
-
-      if (!existing.name_zhtw && nameZhtw) {
-        map.set(name, { ...existing, name_zhtw: nameZhtw });
-      }
-    });
-  });
-
-  return Array.from(map.values()).sort((a, b) => a.name.localeCompare(b.name));
-}
-
 function statusRank(status: CocktailRecommendation['status']): number {
   if (status === 'can_make') return 0;
   if (status === 'almost') return 1;
@@ -84,14 +61,12 @@ function App() {
   const [magicLinkSent, setMagicLinkSent] = useState(false);
   const [showAuthForm, setShowAuthForm] = useState(false);
   const [showCraftableOnly, setShowCraftableOnly] = useState(false);
+  const [craftableHint, setCraftableHint] = useState<string | null>(null);
 
   const [inventoryNames, setInventoryNames] = useState<string[]>([]);
   const [catalogIngredients, setCatalogIngredients] = useState<
     IngredientCatalogItem[]
   >([]);
-  const [savingIngredientName, setSavingIngredientName] = useState<
-    string | null
-  >(null);
 
   useEffect(() => {
     const fadeTimer = window.setTimeout(() => {
@@ -135,7 +110,7 @@ function App() {
   useEffect(() => {
     async function loadNotionData() {
       try {
-        const dataUrl = `${import.meta.env.BASE_URL}notion-data.json`;
+        const dataUrl = `${import.meta.env.BASE_URL}notion-cocktails.json`;
         const response = await fetch(dataUrl);
         if (!response.ok) {
           throw new Error(`Failed to load ${dataUrl} (${response.status})`);
@@ -144,7 +119,7 @@ function App() {
         const contentType = response.headers.get('content-type') || '';
         if (!contentType.includes('application/json')) {
           throw new Error(
-            'notion-data.json is missing or served as HTML. Check deploy build step includes: npm run notion:export',
+            'notion-cocktails.json is missing or served as HTML. Check deploy build step includes: npm run notion:cocktails:export',
           );
         }
 
@@ -162,12 +137,6 @@ function App() {
   }, []);
 
   useEffect(() => {
-    if (catalogIngredients.length > 0) return;
-    if (rows.length === 0) return;
-    setCatalogIngredients(collectIngredientCatalog(rows));
-  }, [catalogIngredients.length, rows]);
-
-  useEffect(() => {
     const timer = window.setTimeout(() => {
       setDebouncedQuery(query);
     }, 300);
@@ -176,6 +145,12 @@ function App() {
       window.clearTimeout(timer);
     };
   }, [query]);
+
+  useEffect(() => {
+    if (inventoryNames.length > 0 && craftableHint) {
+      setCraftableHint(null);
+    }
+  }, [craftableHint, inventoryNames.length]);
 
   useEffect(() => {
     const ageVerified = window.localStorage.getItem('dashool_age_verified');
@@ -313,16 +288,19 @@ function App() {
       setShowAuthForm(true);
       return;
     }
+    if (inventoryNames.length === 0) {
+      setShowInventory(true);
+      setShowCraftableOnly(false);
+      setCraftableHint(t('searchFillInventoryFirstHint'));
+      return;
+    }
+    setCraftableHint(null);
     setShowCraftableOnly((prev) => !prev);
   }
 
-  async function handleToggleIngredient(
-    ingredientName: string,
-    nextChecked: boolean,
-  ) {
+  function handleToggleIngredient(ingredientName: string, nextChecked: boolean) {
     if (!session) return;
 
-    setSavingIngredientName(ingredientName);
     setAuthError(null);
 
     const previousInventory = inventoryNames;
@@ -337,20 +315,16 @@ function App() {
 
     setInventoryNames(nextInventory);
 
-    try {
-      if (nextChecked) {
-        await upsertInventoryItem(session, ingredientName);
-      } else {
-        await deleteInventoryItem(session, ingredientName);
-      }
-    } catch (err) {
+    const request = nextChecked
+      ? upsertInventoryItem(session, ingredientName)
+      : deleteInventoryItem(session, ingredientName);
+
+    void request.catch((err) => {
       setInventoryNames(previousInventory);
       const message =
         err instanceof Error ? err.message : 'Failed to update inventory.';
       setAuthError(message);
-    } finally {
-      setSavingIngredientName(null);
-    }
+    });
   }
 
   function handleConfirmAdult() {
@@ -490,6 +464,11 @@ function App() {
           }`}>
           {t('searchFindCraftable')}
         </button>
+        {craftableHint && (
+          <p className='-mt-3 mb-5 text-center text-xs text-white/55'>
+            {craftableHint}
+          </p>
+        )}
         {showCraftableOnly && (
           <p className='-mt-3 mb-5 text-center text-xs text-white/45'>
             {t('searchCraftableAlmostHint')}
@@ -580,7 +559,6 @@ function App() {
         onClose={() => setShowInventory(false)}
         ingredients={catalogIngredients}
         inventory={inventorySet}
-        savingName={savingIngredientName}
         onToggleIngredient={handleToggleIngredient}
       />
 

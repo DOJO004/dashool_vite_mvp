@@ -7,12 +7,12 @@ type InventoryRow = {
 
 type IngredientRow = {
   name: string;
-  name_zhtw: string | null;
+  type: string | null;
 };
 
 export type IngredientCatalogItem = {
   name: string;
-  name_zhtw: string | null;
+  type: string | null;
 };
 
 export async function fetchInventory(_session: AuthSession): Promise<string[]> {
@@ -71,7 +71,7 @@ export async function fetchIngredientCatalog(
   const supabase = getSupabaseClient();
   const { data, error } = await supabase
     .from('ingredients')
-    .select('name,name_zhtw')
+    .select('name,type')
     .order('name', { ascending: true });
 
   if (error) {
@@ -80,6 +80,6 @@ export async function fetchIngredientCatalog(
 
   return (data as IngredientRow[]).map((row) => ({
     name: row.name,
-    name_zhtw: row.name_zhtw,
+    type: row.type,
   }));
 }

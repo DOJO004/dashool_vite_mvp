@@ -7,11 +7,15 @@ import { createHash } from 'node:crypto';
 const token = process.env.NOTION_TOKEN;
 const databaseId = process.env.NOTION_DATA_SOURCE_ID;
 const cocktailsTable = process.env.NOTION_COCKTAILS_TABLE;
-const ingredientsTable = process.env.NOTION_INGREDIENTS_TABLE;
+const ingredientsTable = process.env.NOTION_COCKTAIL_INGREDIENTS_TABLE;
 const ingredientsRelationField = process.env.NOTION_INGREDIENTS_RELATION_FIELD;
 const pageSize = Number(process.env.NOTION_PAGE_SIZE || 10);
 const localizeImages = process.env.NOTION_LOCALIZE_IMAGES !== 'false';
 const imageOutputDir = path.resolve(process.cwd(), 'public/notion-images');
+const cocktailsOutputPath = path.resolve(
+  process.cwd(),
+  process.env.NOTION_COCKTAILS_JSON_PATH || 'public/notion-cocktails.json',
+);
 
 if (!token) {
   console.error('Missing NOTION_TOKEN in .env');
@@ -29,7 +33,9 @@ if (!cocktailsTable) {
 }
 
 if (!ingredientsTable) {
-  console.error('Missing NOTION_INGREDIENTS_TABLE in .env');
+  console.error(
+    'Missing NOTION_INGREDIENTS_TABLE in .env (or NOTION_COCKTAIL_INGREDIENTS_TABLE).',
+  );
   process.exit(1);
 }
 
@@ -200,6 +206,13 @@ function looksLikeId(value) {
   return /^[0-9a-f]{32}$/i.test(value) || /^[0-9a-f-]{36}$/i.test(value);
 }
 
+function normalizeNotionId(value) {
+  return String(value || '')
+    .trim()
+    .toLowerCase()
+    .replace(/-/g, '');
+}
+
 async function resolveDataSourceId(tableOrId, availableDataSources) {
   if (looksLikeId(tableOrId)) return tableOrId;
 
@@ -219,21 +232,28 @@ async function resolveDataSourceId(tableOrId, availableDataSources) {
 }
 
 function findIngredientRelationIds(cocktailRow, ingredientIdsSet) {
+  const normalizeIds = (ids) =>
+    ids.map((id) => normalizeNotionId(id)).filter((id) => Boolean(id));
+
   if (ingredientsRelationField) {
     const relationValue = cocktailRow.properties[ingredientsRelationField];
     if (
       Array.isArray(relationValue) &&
       relationValue.every((item) => typeof item === 'string')
     ) {
-      return relationValue;
+      const normalized = normalizeIds(relationValue);
+      if (normalized.every((id) => ingredientIdsSet.has(id))) {
+        return normalized;
+      }
     }
   }
 
   for (const value of Object.values(cocktailRow.properties)) {
     if (!Array.isArray(value) || value.length === 0) continue;
     if (!value.every((item) => typeof item === 'string')) continue;
-    if (value.every((id) => ingredientIdsSet.has(id))) {
-      return value;
+    const normalized = normalizeIds(value);
+    if (normalized.every((id) => ingredientIdsSet.has(id))) {
+      return normalized;
     }
   }
 
@@ -247,14 +267,20 @@ function buildIngredientIdsByCocktailFromIngredientRows(
   const idsByCocktail = new Map();
 
   for (const ingredientRow of ingredientRows) {
+    const ingredientId = normalizeNotionId(ingredientRow.id);
+    if (!ingredientId) continue;
+
     for (const value of Object.values(ingredientRow.properties)) {
       if (!Array.isArray(value) || value.length === 0) continue;
       if (!value.every((item) => typeof item === 'string')) continue;
-      if (!value.every((id) => cocktailIdsSet.has(id))) continue;
+      const normalized = value
+        .map((id) => normalizeNotionId(id))
+        .filter((id) => Boolean(id));
+      if (!normalized.every((id) => cocktailIdsSet.has(id))) continue;
 
-      for (const cocktailId of value) {
+      for (const cocktailId of normalized) {
         const current = idsByCocktail.get(cocktailId) || [];
-        current.push(ingredientRow.id);
+        current.push(ingredientId);
         idsByCocktail.set(cocktailId, current);
       }
     }
@@ -316,13 +342,6 @@ function normalizeStep(value) {
 function formatIngredient(ingredientRow) {
   return {
     name: getField(ingredientRow.properties, ['Name', 'name'], ''),
-    name_zhtw: toNullableString(
-      getField(
-        ingredientRow.properties,
-        ['Name_ZHTW', 'name_zhtw', 'Name ZHTW', 'name zhtw'],
-        null,
-      ),
-    ),
     quantity: getField(
       ingredientRow.properties,
       ['Quantity', 'quantity'],
@@ -493,16 +512,24 @@ async function main() {
   const ingredientPages = await queryAllPages(ingredientsDataSourceId);
   const ingredientRows = ingredientPages.map((page) => mapNotionPage(page));
 
-  const ingredientsById = new Map(ingredientRows.map((row) => [row.id, row]));
-  const ingredientIdsSet = new Set(ingredientRows.map((row) => row.id));
-  const cocktailIdsSet = new Set(rows.map((row) => row.id));
+  const ingredientsById = new Map(
+    ingredientRows.map((row) => [normalizeNotionId(row.id), row]),
+  );
+  const ingredientIdsSet = new Set(
+    ingredientRows.map((row) => normalizeNotionId(row.id)),
+  );
+  const cocktailIdsSet = new Set(rows.map((row) => normalizeNotionId(row.id)));
   const reverseIngredientIdsByCocktail =
     buildIngredientIdsByCocktailFromIngredientRows(
       ingredientRows,
       cocktailIdsSet,
     );
 
+  let matchedByDirect = 0;
+  let matchedByReverse = 0;
+
   rows = rows.map((cocktailRow) => {
+    const cocktailId = normalizeNotionId(cocktailRow.id);
     const directIngredientIds = findIngredientRelationIds(
       cocktailRow,
       ingredientIdsSet,
@@ -510,7 +537,12 @@ async function main() {
     const ingredientIds =
       directIngredientIds.length > 0
         ? directIngredientIds
-        : reverseIngredientIdsByCocktail.get(cocktailRow.id) || [];
+        : reverseIngredientIdsByCocktail.get(cocktailId) || [];
+    if (directIngredientIds.length > 0) {
+      matchedByDirect += 1;
+    } else if (ingredientIds.length > 0) {
+      matchedByReverse += 1;
+    }
     const ingredients = ingredientIds
       .map((id) => ingredientsById.get(id))
       .filter((item) => Boolean(item));
@@ -527,9 +559,17 @@ async function main() {
   );
   const localizedRows = await localizeCocktailImageUrls(outputRows);
 
-  console.log(JSON.stringify(localizedRows, null, 2));
+  await mkdir(path.dirname(cocktailsOutputPath), { recursive: true });
+  await writeFile(
+    cocktailsOutputPath,
+    JSON.stringify(localizedRows, null, 2),
+    'utf8',
+  );
   console.error(
-    `Fetched ${localizedRows.length} cocktails from table "${cocktailsTable}" in database ${databaseId}.`,
+    `Exported ${localizedRows.length} cocktails from table "${cocktailsTable}" to ${cocktailsOutputPath}.`,
+  );
+  console.error(
+    `Ingredient match summary: direct=${matchedByDirect}, reverse=${matchedByReverse}, total=${localizedRows.length}.`,
   );
 }
 

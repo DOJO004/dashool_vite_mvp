@@ -48,7 +48,7 @@ export function buildRecommendation(
   let status: RecommendationStatus = 'missing';
   if (missingIngredients.length === 0) {
     status = 'can_make';
-  } else if (missingIngredients.length <= 2) {
+  } else if (missingIngredients.length <= 1) {
     status = 'almost';
   }
 

@@ -16,12 +16,14 @@ type Dictionary = {
   menuSignOut: string;
   menuAbout: string;
   menuDownloadApp: string;
+  menuBetaBadge: string;
   menuLanguageZh: string;
   menuLanguageEn: string;
   searchClearAria: string;
   searchPlaceholder: string;
   searchFindCraftable: string;
   searchCraftableAlmostHint: string;
+  searchFillInventoryFirstHint: string;
   sectionExploreClassics: string;
   errorPrefix: string;
   noDataFound: string;
@@ -103,8 +105,21 @@ type Dictionary = {
   inventorySearchPlaceholder: string;
   inventoryClearSearchAria: string;
   inventoryOwnedLabel: string;
+  inventoryTypeBaseSpirit: string;
+  inventoryTypeLiqueur: string;
+  inventoryTypeFortifiedWine: string;
+  inventoryTypeJuice: string;
+  inventoryTypeSyrup: string;
+  inventoryTypeSweetener: string;
+  inventoryTypeBitters: string;
+  inventoryTypeDairy: string;
+  inventoryTypeSoda: string;
+  inventoryTypeFruit: string;
+  inventoryTypeGarnish: string;
+  inventoryTypeOther: string;
   inventorySaving: string;
   inventoryNoIngredientFound: string;
+  inventoryBetaNotice: string;
 
   authSignInForInventory: string;
   authEmailPlaceholder: string;
@@ -127,12 +142,15 @@ const dictionaries: Record<Language, Dictionary> = {
     menuSignOut: '登出',
     menuAbout: '關於',
     menuDownloadApp: '下載 App',
+    menuBetaBadge: 'BETA',
     menuLanguageZh: '中文',
     menuLanguageEn: 'English',
     searchClearAria: '清除搜尋',
     searchPlaceholder: '搜尋調酒...',
     searchFindCraftable: '找出可製作的調酒',
-    searchCraftableAlmostHint: '可製作 / 差 2 種材料內的調酒',
+    searchCraftableAlmostHint: '可製作 / 差 1 種材料內的調酒',
+    searchFillInventoryFirstHint:
+      '請先新增你的庫存材料，才能查看可製作與接近可製作的調酒。',
     sectionExploreClassics: '經典調酒',
     errorPrefix: '錯誤',
     noDataFound: '找不到資料。',
@@ -214,8 +232,22 @@ const dictionaries: Record<Language, Dictionary> = {
     inventorySearchPlaceholder: '搜尋原料...',
     inventoryClearSearchAria: '清除原料搜尋',
     inventoryOwnedLabel: '已擁有',
+    inventoryTypeBaseSpirit: '基酒',
+    inventoryTypeLiqueur: '利口酒',
+    inventoryTypeFortifiedWine: '加烈葡萄酒',
+    inventoryTypeJuice: '果汁',
+    inventoryTypeSyrup: '糖漿',
+    inventoryTypeSweetener: '甜味劑',
+    inventoryTypeBitters: '苦精',
+    inventoryTypeDairy: '乳製品',
+    inventoryTypeSoda: '汽水',
+    inventoryTypeFruit: '水果',
+    inventoryTypeGarnish: '裝飾',
+    inventoryTypeOther: '其他',
     inventorySaving: '儲存中...',
     inventoryNoIngredientFound: '找不到原料。',
+    inventoryBetaNotice:
+      'Beta 測試中：庫存功能開放完整體驗，資料與權限可能調整。',
 
     authSignInForInventory: '登入以管理庫存',
     authEmailPlaceholder: 'you@example.com',
@@ -236,13 +268,16 @@ const dictionaries: Record<Language, Dictionary> = {
     menuSignOut: 'Sign out',
     menuAbout: 'About',
     menuDownloadApp: 'Download App',
+    menuBetaBadge: 'BETA',
     menuLanguageZh: '中文',
     menuLanguageEn: 'English',
     searchClearAria: 'Clear search',
     searchPlaceholder: 'Search cocktails...',
     searchFindCraftable: 'Find craftable cocktails',
     searchCraftableAlmostHint:
-      'Cocktails you can make after preparing 2 more ingredients',
+      'Cocktails you can make after preparing 1 more ingredient',
+    searchFillInventoryFirstHint:
+      'Please add ingredients to your inventory first to see craftable and almost-craftable cocktails.',
     sectionExploreClassics: 'Explore Classics',
     errorPrefix: 'Error',
     noDataFound: 'No data found.',
@@ -326,8 +361,22 @@ const dictionaries: Record<Language, Dictionary> = {
     inventorySearchPlaceholder: 'Search ingredient...',
     inventoryClearSearchAria: 'Clear ingredient search',
     inventoryOwnedLabel: 'Owned',
+    inventoryTypeBaseSpirit: 'Base Spirit',
+    inventoryTypeLiqueur: 'Liqueur',
+    inventoryTypeFortifiedWine: 'Fortified Wine',
+    inventoryTypeJuice: 'Juice',
+    inventoryTypeSyrup: 'Syrup',
+    inventoryTypeSweetener: 'Sweetener',
+    inventoryTypeBitters: 'Bitters',
+    inventoryTypeDairy: 'Dairy',
+    inventoryTypeSoda: 'Soda',
+    inventoryTypeFruit: 'Fruit',
+    inventoryTypeGarnish: 'Garnish',
+    inventoryTypeOther: 'Other',
     inventorySaving: 'Saving...',
     inventoryNoIngredientFound: 'No ingredient found.',
+    inventoryBetaNotice:
+      'Beta testing: inventory features are fully open for testing, and data or permissions may change.',
 
     authSignInForInventory: 'Sign In For Inventory',
     authEmailPlaceholder: 'you@example.com',

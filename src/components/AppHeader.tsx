@@ -63,7 +63,12 @@ export default function AppHeader({
                 type='button'
                 onClick={onOpenInventory}
                 className='block w-full px-4 py-2 text-left text-sm text-white/90 hover:bg-white/10'>
-                {t('menuMyInventory')}
+                <span className='flex items-center justify-between gap-3'>
+                  <span>{t('menuMyInventory')}</span>
+                  <span className='rounded-full border border-[#f4af25]/45 bg-[#f4af25]/15 px-2 py-0.5 text-[10px] font-semibold tracking-[0.06em] text-[#f4af25]'>
+                    {t('menuBetaBadge')}
+                  </span>
+                </span>
               </button>
             )}
             <button

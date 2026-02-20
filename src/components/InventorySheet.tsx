@@ -1,22 +1,80 @@
 import { useMemo, useRef, useState, type TouchEvent } from 'react';
 import { useI18n } from '../i18n';
 import type { IngredientCatalogItem } from '../services/inventory';
+import { localizeIngredientName } from '../cocktailTerms';
 
 type InventorySheetProps = {
   open: boolean;
   onClose: () => void;
   ingredients: IngredientCatalogItem[];
   inventory: Set<string>;
-  savingName: string | null;
   onToggleIngredient: (ingredientName: string, nextChecked: boolean) => void;
 };
+
+const TYPE_ORDER = [
+  'base_spirit',
+  'liqueur',
+  'fortified_wine',
+  'juice',
+  'syrup',
+  'sweetener',
+  'bitters',
+  'dairy',
+  'soda',
+  'fruit',
+  'garnish',
+  'other',
+] as const;
+
+const TYPE_ALIAS: Record<string, (typeof TYPE_ORDER)[number]> = {
+  'base wine': 'base_spirit',
+  'base spirit': 'base_spirit',
+  'fortified wine': 'fortified_wine',
+};
+
+function normalizeType(
+  value: string | null | undefined,
+): (typeof TYPE_ORDER)[number] {
+  if (!value) return 'other';
+  const normalized = value
+    .trim()
+    .toLowerCase()
+    .replace(/[\s-]+/g, '_');
+  const aliasMapped = TYPE_ALIAS[value.trim().toLowerCase()];
+  const finalType = aliasMapped || normalized;
+  if ((TYPE_ORDER as readonly string[]).includes(finalType)) {
+    return finalType as (typeof TYPE_ORDER)[number];
+  }
+  return 'other';
+}
+
+function getTypeLabel(
+  type: (typeof TYPE_ORDER)[number],
+  t: ReturnType<typeof useI18n>['t'],
+): string {
+  const labelKeyByType = {
+    base_spirit: 'inventoryTypeBaseSpirit',
+    liqueur: 'inventoryTypeLiqueur',
+    fortified_wine: 'inventoryTypeFortifiedWine',
+    juice: 'inventoryTypeJuice',
+    syrup: 'inventoryTypeSyrup',
+    sweetener: 'inventoryTypeSweetener',
+    bitters: 'inventoryTypeBitters',
+    dairy: 'inventoryTypeDairy',
+    soda: 'inventoryTypeSoda',
+    fruit: 'inventoryTypeFruit',
+    garnish: 'inventoryTypeGarnish',
+    other: 'inventoryTypeOther',
+  } as const;
+
+  return t(labelKeyByType[type]);
+}
 
 export default function InventorySheet({
   open,
   onClose,
   ingredients,
   inventory,
-  savingName,
   onToggleIngredient,
 }: InventorySheetProps) {
   const { language, t } = useI18n();
@@ -29,10 +87,27 @@ export default function InventorySheet({
     if (!normalized) return ingredients;
     return ingredients.filter((item) => {
       const english = item.name.toLowerCase();
-      const chinese = (item.name_zhtw || '').toLowerCase();
+      const chinese = localizeIngredientName('zh-TW', item.name).toLowerCase();
       return english.includes(normalized) || chinese.includes(normalized);
     });
   }, [ingredients, query]);
+
+  const groupedIngredients = useMemo(() => {
+    const groups = Object.fromEntries(
+      TYPE_ORDER.map((type) => [type, [] as IngredientCatalogItem[]]),
+    ) as Record<(typeof TYPE_ORDER)[number], IngredientCatalogItem[]>;
+
+    filteredIngredients.forEach((item) => {
+      const normalizedType = normalizeType(item.type);
+      groups[normalizedType].push(item);
+    });
+
+    return TYPE_ORDER.map((type) => ({
+      key: type,
+      label: getTypeLabel(type, t),
+      items: groups[type],
+    }));
+  }, [filteredIngredients, t]);
 
   function handleTopDragStart(event: TouchEvent<HTMLDivElement>) {
     topDragStartY.current = event.touches[0]?.clientY ?? null;
@@ -122,6 +197,10 @@ export default function InventorySheet({
             </button>
           </header>
 
+          <p className='mb-4 rounded-xl border border-[#f4af25]/30 bg-[#f4af25]/10 px-3 py-2 text-xs text-[#f7c65b]'>
+            {t('inventoryBetaNotice')}
+          </p>
+
           <div className='mb-4 flex items-center gap-2 rounded-2xl bg-white/10 px-4 py-3 text-white/60'>
             <input
               type='search'
@@ -145,43 +224,44 @@ export default function InventorySheet({
             {t('inventoryOwnedLabel')} {inventory.size} / {ingredients.length}
           </p>
 
-          <ul className='space-y-2'>
-            {filteredIngredients.map((ingredient) => {
-              const checked = inventory.has(ingredient.name);
-              const saving = savingName === ingredient.name;
-              const displayName =
-                language === 'zh-TW' && ingredient.name_zhtw?.trim()
-                  ? ingredient.name_zhtw.trim()
-                  : ingredient.name;
-
+          <div className='space-y-4'>
+            {groupedIngredients.map((group) => {
+              if (group.items.length === 0) return null;
               return (
-                <li key={ingredient.name}>
-                  <label className='flex items-center justify-between rounded-xl border border-white/10 px-4 py-3'>
-                    <span className='text-sm text-white/85'>{displayName}</span>
-                    <span className='flex items-center gap-2'>
-                      {saving && (
-                        <span className='text-xs text-white/50'>
-                          {t('inventorySaving')}
-                        </span>
-                      )}
-                      <input
-                        type='checkbox'
-                        checked={checked}
-                        disabled={saving}
-                        onChange={(event) =>
-                          onToggleIngredient(
-                            ingredient.name,
-                            event.target.checked,
-                          )
-                        }
-                        className='h-4 w-4 accent-[#f4af25]'
-                      />
-                    </span>
-                  </label>
-                </li>
+                <section key={group.key}>
+                  <p className='mb-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-white/45'>
+                    {group.label}
+                  </p>
+                  <ul className='flex flex-wrap gap-2'>
+                    {group.items.map((ingredient) => {
+                      const checked = inventory.has(ingredient.name);
+                      const displayName = localizeIngredientName(
+                        language,
+                        ingredient.name,
+                      );
+
+                      return (
+                        <li key={ingredient.name}>
+                          <button
+                            type='button'
+                            onClick={() =>
+                              onToggleIngredient(ingredient.name, !checked)
+                            }
+                            className={`rounded-full border px-3 py-1.5 text-sm transition ${
+                              checked
+                                ? 'border-[#f4af25]/80 bg-[#f4af25]/20 text-[#ffd884]'
+                                : 'border-white/15 bg-white/5 text-white/80 hover:border-white/30'
+                            }`}>
+                            {displayName}
+                          </button>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </section>
               );
             })}
-          </ul>
+          </div>
 
           {filteredIngredients.length === 0 && (
             <p className='pt-5 text-sm text-white/60'>

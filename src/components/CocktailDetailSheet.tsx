@@ -2,7 +2,7 @@ import { useRef, type TouchEvent } from 'react';
 import type { Cocktail, Ingredient } from '../types/cocktail';
 import type { CocktailRecommendation } from '../services/recommendation';
 import { useI18n } from '../i18n';
-import { localizeCocktailTerm } from '../cocktailTerms';
+import { localizeCocktailTerm, localizeIngredientName } from '../cocktailTerms';
 
 type CocktailDetailSheetProps = {
   cocktail: Cocktail | null;
@@ -107,10 +107,7 @@ export default function CocktailDetailSheet({
   const edgeSwipeStart = useRef<{ x: number; y: number } | null>(null);
 
   function getIngredientDisplayName(ingredient: Ingredient): string {
-    if (language === 'zh-TW' && ingredient.name_zhtw?.trim()) {
-      return ingredient.name_zhtw.trim();
-    }
-    return ingredient.name;
+    return localizeIngredientName(language, ingredient.name);
   }
 
   function handleTopDragStart(event: TouchEvent<HTMLDivElement>) {
