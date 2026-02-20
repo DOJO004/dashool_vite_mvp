@@ -6,7 +6,6 @@ import InventorySheet from './components/InventorySheet';
 import LoginSheet from './components/LoginSheet';
 import AppHeader from './components/AppHeader';
 import SearchBar from './components/SearchBar';
-import GuestLoginCTA from './components/GuestLoginCTA';
 import { useI18n } from './i18n';
 import type { Cocktail } from './types/cocktail';
 import {
@@ -84,6 +83,7 @@ function App() {
   const [email, setEmail] = useState('');
   const [magicLinkSent, setMagicLinkSent] = useState(false);
   const [showAuthForm, setShowAuthForm] = useState(false);
+  const [showCraftableOnly, setShowCraftableOnly] = useState(false);
 
   const [inventoryNames, setInventoryNames] = useState<string[]>([]);
   const [catalogIngredients, setCatalogIngredients] = useState<
@@ -304,7 +304,16 @@ function App() {
     await logout(session);
     setSession(null);
     setInventoryNames([]);
+    setShowCraftableOnly(false);
     setShowMenu(false);
+  }
+
+  function handleFindCraftableClick() {
+    if (!session) {
+      setShowAuthForm(true);
+      return;
+    }
+    setShowCraftableOnly((prev) => !prev);
   }
 
   async function handleToggleIngredient(
@@ -375,7 +384,7 @@ function App() {
         .sort((a, b) => a.row.name.localeCompare(b.row.name));
     }
 
-    return filtered
+    const sorted = filtered
       .map((row) => {
         const recommendation = buildRecommendation(row, inventoryNormalized);
         return { row, recommendation };
@@ -393,7 +402,23 @@ function App() {
 
         return a.row.name.localeCompare(b.row.name);
       });
-  }, [cocktails, inventoryNormalized, normalizedQuery, session]);
+
+    if (!showCraftableOnly) {
+      return sorted;
+    }
+
+    return sorted.filter(
+      ({ recommendation }) =>
+        recommendation.status === 'can_make' ||
+        recommendation.status === 'almost',
+    );
+  }, [
+    cocktails,
+    inventoryNormalized,
+    normalizedQuery,
+    session,
+    showCraftableOnly,
+  ]);
 
   const selectedRecommendation = useMemo(() => {
     if (!session) return null;
@@ -448,25 +473,28 @@ function App() {
           }}
         />
 
-        {session && (
-          <p className='mb-3 text-xs text-white/50'>
-            {t('authSignedInAs').replace(
-              '{user}',
-              session.user.email || session.user.id,
-            )}
-          </p>
-        )}
-
-        {!session && (
-          <GuestLoginCTA onOpenLogin={() => setShowAuthForm((prev) => !prev)} />
-        )}
-
         <SearchBar
           query={query}
           onQueryChange={setQuery}
           loading={loading}
           onClear={() => setQuery('')}
         />
+
+        <button
+          type='button'
+          onClick={handleFindCraftableClick}
+          className={`mb-5 w-full rounded-full px-5 py-3 text-center text-xs font-bold uppercase tracking-[0.08em] transition ${
+            showCraftableOnly
+              ? 'bg-gradient-to-r from-[#f6d66b] via-[#e5b52b] to-[#bf8f15] text-[#1a1406] shadow-[0_0_0_2px_rgba(234,183,45,0.28)]'
+              : 'bg-gradient-to-r from-[#f2c645] via-[#e6b52a] to-[#cc9518] text-[#1a1406] hover:brightness-95'
+          }`}>
+          {t('searchFindCraftable')}
+        </button>
+        {showCraftableOnly && (
+          <p className='-mt-3 mb-5 text-center text-xs text-white/45'>
+            {t('searchCraftableAlmostHint')}
+          </p>
+        )}
 
         <p className='mb-3 text-xs font-semibold uppercase tracking-[0.25em] text-white/45'>
           {t('sectionExploreClassics')}

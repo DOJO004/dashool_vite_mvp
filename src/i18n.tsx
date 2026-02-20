@@ -20,6 +20,8 @@ type Dictionary = {
   menuLanguageEn: string;
   searchClearAria: string;
   searchPlaceholder: string;
+  searchFindCraftable: string;
+  searchCraftableAlmostHint: string;
   sectionExploreClassics: string;
   errorPrefix: string;
   noDataFound: string;
@@ -99,6 +101,7 @@ type Dictionary = {
   detailInventoryNoMissingItems: string;
 
   inventorySearchPlaceholder: string;
+  inventoryClearSearchAria: string;
   inventoryOwnedLabel: string;
   inventorySaving: string;
   inventoryNoIngredientFound: string;
@@ -128,6 +131,8 @@ const dictionaries: Record<Language, Dictionary> = {
     menuLanguageEn: 'English',
     searchClearAria: '清除搜尋',
     searchPlaceholder: '搜尋調酒...',
+    searchFindCraftable: '找出可製作的調酒',
+    searchCraftableAlmostHint: '可製作 / 差 2 種材料內的調酒',
     sectionExploreClassics: '經典調酒',
     errorPrefix: '錯誤',
     noDataFound: '找不到資料。',
@@ -207,6 +212,7 @@ const dictionaries: Record<Language, Dictionary> = {
     detailInventoryNoMissingItems: '不缺任何材料',
 
     inventorySearchPlaceholder: '搜尋原料...',
+    inventoryClearSearchAria: '清除原料搜尋',
     inventoryOwnedLabel: '已擁有',
     inventorySaving: '儲存中...',
     inventoryNoIngredientFound: '找不到原料。',
@@ -234,6 +240,9 @@ const dictionaries: Record<Language, Dictionary> = {
     menuLanguageEn: 'English',
     searchClearAria: 'Clear search',
     searchPlaceholder: 'Search cocktails...',
+    searchFindCraftable: 'Find craftable cocktails',
+    searchCraftableAlmostHint:
+      'Cocktails you can make after preparing 2 more ingredients',
     sectionExploreClassics: 'Explore Classics',
     errorPrefix: 'Error',
     noDataFound: 'No data found.',
@@ -315,6 +324,7 @@ const dictionaries: Record<Language, Dictionary> = {
     detailInventoryNoMissingItems: 'No missing items',
 
     inventorySearchPlaceholder: 'Search ingredient...',
+    inventoryClearSearchAria: 'Clear ingredient search',
     inventoryOwnedLabel: 'Owned',
     inventorySaving: 'Saving...',
     inventoryNoIngredientFound: 'No ingredient found.',

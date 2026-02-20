@@ -122,7 +122,7 @@ export default function InventorySheet({
             </button>
           </header>
 
-          <div className='mb-4 rounded-2xl bg-white/10 px-4 py-3 text-white/60'>
+          <div className='mb-4 flex items-center gap-2 rounded-2xl bg-white/10 px-4 py-3 text-white/60'>
             <input
               type='search'
               value={query}
@@ -130,6 +130,15 @@ export default function InventorySheet({
               placeholder={t('inventorySearchPlaceholder')}
               className='w-full bg-transparent text-base text-white placeholder:text-white/40 focus:outline-none'
             />
+            {query.trim() && (
+              <button
+                type='button'
+                onClick={() => setQuery('')}
+                aria-label={t('inventoryClearSearchAria')}
+                className='flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white/10 text-lg leading-none text-white/70 transition hover:bg-white/20 hover:text-white'>
+                ×
+              </button>
+            )}
           </div>
 
           <p className='mb-3 text-xs uppercase tracking-[0.2em] text-white/45'>
