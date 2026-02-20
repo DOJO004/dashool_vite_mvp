@@ -27,4 +27,5 @@ dist-ssr
 public/notion-images
 public/example-images
 public/notion-data.json
+public/notion-cocktails.json
 public/notion-ingredients.json
