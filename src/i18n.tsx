@@ -12,6 +12,7 @@ export type Language = 'zh-TW' | 'en';
 type Dictionary = {
   appBootLoading: string;
   menuOpenAria: string;
+  menuMyInventory: string;
   menuAbout: string;
   menuDownloadApp: string;
   menuLanguageZh: string;
@@ -85,12 +86,26 @@ type Dictionary = {
   detailAmountGarnish: string;
   detailAmountEmpty: string;
   detailValueNA: string;
+
+  inventorySearchPlaceholder: string;
+  inventoryOwnedLabel: string;
+  inventorySaving: string;
+  inventoryNoIngredientFound: string;
+
+  authSignInForInventory: string;
+  authEmailPlaceholder: string;
+  authSendMagicLink: string;
+  authContinueWithGoogle: string;
+  authMagicLinkSent: string;
+  authSignedInAs: string;
+  authGuestMode: string;
 };
 
 const dictionaries: Record<Language, Dictionary> = {
   'zh-TW': {
     appBootLoading: '載入中...',
     menuOpenAria: '開啟選單',
+    menuMyInventory: '我的庫存',
     menuAbout: '關於',
     menuDownloadApp: '下載 App',
     menuLanguageZh: '中文',
@@ -164,10 +179,24 @@ const dictionaries: Record<Language, Dictionary> = {
     detailAmountGarnish: '裝飾',
     detailAmountEmpty: '-',
     detailValueNA: '無',
+
+    inventorySearchPlaceholder: '搜尋原料...',
+    inventoryOwnedLabel: '已擁有',
+    inventorySaving: '儲存中...',
+    inventoryNoIngredientFound: '找不到原料。',
+
+    authSignInForInventory: '登入以管理庫存',
+    authEmailPlaceholder: 'you@example.com',
+    authSendMagicLink: '寄送登入連結到 Email',
+    authContinueWithGoogle: '使用 Google 繼續',
+    authMagicLinkSent: '登入連結已寄出，請到信箱收信。',
+    authSignedInAs: '已登入：{user}',
+    authGuestMode: '訪客模式：你可以瀏覽酒譜，登入後可管理個人庫存。',
   },
   en: {
     appBootLoading: 'Loading...',
     menuOpenAria: 'Open menu',
+    menuMyInventory: 'My Inventory',
     menuAbout: 'About',
     menuDownloadApp: 'Download App',
     menuLanguageZh: '中文',
@@ -243,6 +272,20 @@ const dictionaries: Record<Language, Dictionary> = {
     detailAmountGarnish: 'Garnish',
     detailAmountEmpty: '-',
     detailValueNA: 'N/A',
+
+    inventorySearchPlaceholder: 'Search ingredient...',
+    inventoryOwnedLabel: 'Owned',
+    inventorySaving: 'Saving...',
+    inventoryNoIngredientFound: 'No ingredient found.',
+
+    authSignInForInventory: 'Sign In For Inventory',
+    authEmailPlaceholder: 'you@example.com',
+    authSendMagicLink: 'Send sign-in link to email',
+    authContinueWithGoogle: 'Continue with Google',
+    authMagicLinkSent: 'Sign-in link sent. Please check your inbox.',
+    authSignedInAs: 'Signed in as {user}',
+    authGuestMode:
+      'Guest mode: you can browse recipes. Sign in to manage inventory.',
   },
 };
 

@@ -6,8 +6,12 @@ create extension if not exists pgcrypto;
 create table if not exists public.ingredients (
   id uuid primary key default gen_random_uuid(),
   name text not null unique,
+  name_zhtw text,
   created_at timestamptz not null default now()
 );
+
+alter table public.ingredients
+add column if not exists name_zhtw text;
 
 create table if not exists public.user_inventory (
   id uuid primary key default gen_random_uuid(),

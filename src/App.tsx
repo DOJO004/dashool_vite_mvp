@@ -3,6 +3,7 @@ import CocktailDetailSheet from './components/CocktailDetailSheet';
 import AboutSheet from './components/AboutSheet';
 import DownloadAppSheet from './components/DownloadAppSheet';
 import InventorySheet from './components/InventorySheet';
+import { useI18n } from './i18n';
 import type { Cocktail } from './types/cocktail';
 import {
   getSupabaseSetupError,
@@ -17,6 +18,7 @@ import {
   deleteInventoryItem,
   fetchIngredientCatalog,
   fetchInventory,
+  type IngredientCatalogItem,
   upsertInventoryItem,
 } from './services/inventory';
 import {
@@ -25,16 +27,27 @@ import {
   type CocktailRecommendation,
 } from './services/recommendation';
 
-function collectIngredientCatalog(rows: Cocktail[]): string[] {
-  const set = new Set<string>();
+function collectIngredientCatalog(rows: Cocktail[]): IngredientCatalogItem[] {
+  const map = new Map<string, IngredientCatalogItem>();
   rows.forEach((cocktail) => {
     cocktail.ingredients.forEach((ingredient) => {
       const name = ingredient.name?.trim();
-      if (name) set.add(name);
+      if (!name) return;
+
+      const nameZhtw = ingredient.name_zhtw?.trim() || null;
+      const existing = map.get(name);
+      if (!existing) {
+        map.set(name, { name, name_zhtw: nameZhtw });
+        return;
+      }
+
+      if (!existing.name_zhtw && nameZhtw) {
+        map.set(name, { ...existing, name_zhtw: nameZhtw });
+      }
     });
   });
 
-  return Array.from(set).sort((a, b) => a.localeCompare(b));
+  return Array.from(map.values()).sort((a, b) => a.name.localeCompare(b.name));
 }
 
 function statusRank(status: CocktailRecommendation['status']): number {
@@ -43,26 +56,8 @@ function statusRank(status: CocktailRecommendation['status']): number {
   return 2;
 }
 
-function renderBadgeText(recommendation: CocktailRecommendation): string {
-  if (recommendation.status === 'can_make') return 'Can make';
-  if (recommendation.status === 'almost') {
-    return `Almost (${recommendation.missingIngredients.length} missing)`;
-  }
-  return `Missing ${recommendation.missingIngredients.length}`;
-}
-
-function renderStatusClass(recommendation: CocktailRecommendation): string {
-  if (recommendation.status === 'can_make') {
-    return 'bg-green-500/20 text-green-300 border-green-400/35';
-  }
-  if (recommendation.status === 'almost') {
-    return 'bg-[#f4af25]/20 text-[#f7c96a] border-[#f4af25]/35';
-  }
-  return 'bg-white/10 text-white/65 border-white/20';
-}
-
 function App() {
-  const { language, setLanguage, t } = useI18n();
+  const { t } = useI18n();
   const [rows, setRows] = useState<Cocktail[]>([]);
   const [loading, setLoading] = useState(true);
   const [isBooting, setIsBooting] = useState(true);
@@ -86,7 +81,9 @@ function App() {
   const [magicLinkSent, setMagicLinkSent] = useState(false);
 
   const [inventoryNames, setInventoryNames] = useState<string[]>([]);
-  const [catalogNames, setCatalogNames] = useState<string[]>([]);
+  const [catalogIngredients, setCatalogIngredients] = useState<
+    IngredientCatalogItem[]
+  >([]);
   const [savingIngredientName, setSavingIngredientName] = useState<
     string | null
   >(null);
@@ -160,10 +157,10 @@ function App() {
   }, []);
 
   useEffect(() => {
-    if (catalogNames.length > 0) return;
+    if (catalogIngredients.length > 0) return;
     if (rows.length === 0) return;
-    setCatalogNames(collectIngredientCatalog(rows));
-  }, [catalogNames.length, rows]);
+    setCatalogIngredients(collectIngredientCatalog(rows));
+  }, [catalogIngredients.length, rows]);
 
   useEffect(() => {
     const timer = window.setTimeout(() => {
@@ -241,7 +238,7 @@ function App() {
           catalogResult.status === 'fulfilled' &&
           catalogResult.value.length > 0
         ) {
-          setCatalogNames(catalogResult.value);
+          setCatalogIngredients(catalogResult.value);
         }
 
         if (inventoryResult.status === 'rejected') {
@@ -451,7 +448,7 @@ function App() {
 
             {showMenu && (
               <div
-                className='absolute right-0 top-12 min-w-40 rounded-xl border border-white/15 bg-[#1a1a1a] py-1 shadow-lg'
+                className='absolute right-0 top-12 z-[120] min-w-40 rounded-xl border border-white/15 bg-[#1a1a1a] py-1 shadow-lg'
                 onClick={(event) => event.stopPropagation()}>
                 {session && (
                   <button
@@ -461,7 +458,7 @@ function App() {
                       setShowInventory(true);
                     }}
                     className='block w-full px-4 py-2 text-left text-sm text-white/90 hover:bg-white/10'>
-                    My Inventory
+                    {t('menuMyInventory')}
                   </button>
                 )}
                 <button
@@ -507,20 +504,23 @@ function App() {
 
         <p className='mb-3 text-xs text-white/50'>
           {session
-            ? `Signed in as ${session.user.email || session.user.id}`
-            : 'Guest mode: you can browse recipes. Sign in to manage inventory.'}
+            ? t('authSignedInAs').replace(
+                '{user}',
+                session.user.email || session.user.id,
+              )
+            : t('authGuestMode')}
         </p>
 
         {!session && (
           <div className='mb-5 rounded-2xl border border-white/15 bg-white/5 p-4'>
             <p className='mb-2 text-xs uppercase tracking-[0.2em] text-white/45'>
-              Sign In For Inventory
+              {t('authSignInForInventory')}
             </p>
             <input
               type='email'
               value={email}
               onChange={(event) => setEmail(event.target.value)}
-              placeholder='you@example.com'
+              placeholder={t('authEmailPlaceholder')}
               className='mb-3 w-full rounded-xl border border-white/15 bg-[#0f0f0f] px-3 py-2 text-sm text-white placeholder:text-white/40 focus:outline-none'
             />
             <button
@@ -528,18 +528,18 @@ function App() {
               onClick={handleSendMagicLink}
               disabled={!email.trim() || Boolean(setupError)}
               className='w-full rounded-xl bg-[#f4af25] px-4 py-2 font-semibold text-[#18120b] disabled:cursor-not-allowed disabled:opacity-50'>
-              Send magic link
+              {t('authSendMagicLink')}
             </button>
             <button
               type='button'
               onClick={handleGoogleLogin}
               disabled={Boolean(setupError)}
               className='mt-2 w-full rounded-xl border border-white/20 px-4 py-2 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50'>
-              Continue with Google
+              {t('authContinueWithGoogle')}
             </button>
             {magicLinkSent && (
               <p className='mt-3 text-xs text-green-300'>
-                Magic link sent. Please check your inbox.
+                {t('authMagicLinkSent')}
               </p>
             )}
             {setupError && (
@@ -594,7 +594,7 @@ function App() {
 
           {!loading &&
             !error &&
-            cocktailCards.map(({ row, recommendation }, index) => (
+            cocktailCards.map(({ row }, index) => (
               <article
                 key={`${row.name || 'cocktail'}-${index}`}
                 className='group'>
@@ -620,18 +620,6 @@ function App() {
                     <h2 className='text-3xl font-medium leading-none'>
                       {row.name}
                     </h2>
-                    {recommendation ? (
-                      <p
-                        className={`mt-2 inline-flex rounded-full border px-2.5 py-1 text-xs font-semibold ${renderStatusClass(
-                          recommendation,
-                        )}`}>
-                        {renderBadgeText(recommendation)}
-                      </p>
-                    ) : (
-                      <p className='mt-2 text-xs text-white/50'>
-                        Sign in to see inventory match
-                      </p>
-                    )}
                   </div>
                 </div>
               </article>
@@ -649,7 +637,7 @@ function App() {
       <InventorySheet
         open={showInventory}
         onClose={() => setShowInventory(false)}
-        ingredients={catalogNames}
+        ingredients={catalogIngredients}
         inventory={inventorySet}
         savingName={savingIngredientName}
         onToggleIngredient={handleToggleIngredient}

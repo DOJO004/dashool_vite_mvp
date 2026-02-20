@@ -1,9 +1,11 @@
 import { useMemo, useRef, useState, type TouchEvent } from 'react';
+import { useI18n } from '../i18n';
+import type { IngredientCatalogItem } from '../services/inventory';
 
 type InventorySheetProps = {
   open: boolean;
   onClose: () => void;
-  ingredients: string[];
+  ingredients: IngredientCatalogItem[];
   inventory: Set<string>;
   savingName: string | null;
   onToggleIngredient: (ingredientName: string, nextChecked: boolean) => void;
@@ -17,6 +19,7 @@ export default function InventorySheet({
   savingName,
   onToggleIngredient,
 }: InventorySheetProps) {
+  const { language, t } = useI18n();
   const [query, setQuery] = useState('');
   const topDragStartY = useRef<number | null>(null);
   const edgeSwipeStart = useRef<{ x: number; y: number } | null>(null);
@@ -24,7 +27,11 @@ export default function InventorySheet({
   const filteredIngredients = useMemo(() => {
     const normalized = query.trim().toLowerCase();
     if (!normalized) return ingredients;
-    return ingredients.filter((item) => item.toLowerCase().includes(normalized));
+    return ingredients.filter((item) => {
+      const english = item.name.toLowerCase();
+      const chinese = (item.name_zhtw || '').toLowerCase();
+      return english.includes(normalized) || chinese.includes(normalized);
+    });
   }, [ingredients, query]);
 
   function handleTopDragStart(event: TouchEvent<HTMLDivElement>) {
@@ -92,7 +99,9 @@ export default function InventorySheet({
 
         <div className='px-5 pb-10 pt-2'>
           <header className='mb-5 flex items-center justify-between'>
-            <h2 className='text-xl font-semibold text-white'>My Inventory</h2>
+            <h2 className='text-xl font-semibold text-white'>
+              {t('menuMyInventory')}
+            </h2>
             <button
               type='button'
               onClick={onClose}
@@ -118,31 +127,44 @@ export default function InventorySheet({
               type='search'
               value={query}
               onChange={(event) => setQuery(event.target.value)}
-              placeholder='Search ingredient...'
+              placeholder={t('inventorySearchPlaceholder')}
               className='w-full bg-transparent text-base text-white placeholder:text-white/40 focus:outline-none'
             />
           </div>
 
           <p className='mb-3 text-xs uppercase tracking-[0.2em] text-white/45'>
-            Owned {inventory.size} / {ingredients.length}
+            {t('inventoryOwnedLabel')} {inventory.size} / {ingredients.length}
           </p>
 
           <ul className='space-y-2'>
-            {filteredIngredients.map((name) => {
-              const checked = inventory.has(name);
-              const saving = savingName === name;
+            {filteredIngredients.map((ingredient) => {
+              const checked = inventory.has(ingredient.name);
+              const saving = savingName === ingredient.name;
+              const displayName =
+                language === 'zh-TW' && ingredient.name_zhtw?.trim()
+                  ? ingredient.name_zhtw.trim()
+                  : ingredient.name;
 
               return (
-                <li key={name}>
+                <li key={ingredient.name}>
                   <label className='flex items-center justify-between rounded-xl border border-white/10 px-4 py-3'>
-                    <span className='text-sm text-white/85'>{name}</span>
+                    <span className='text-sm text-white/85'>{displayName}</span>
                     <span className='flex items-center gap-2'>
-                      {saving && <span className='text-xs text-white/50'>Saving...</span>}
+                      {saving && (
+                        <span className='text-xs text-white/50'>
+                          {t('inventorySaving')}
+                        </span>
+                      )}
                       <input
                         type='checkbox'
                         checked={checked}
                         disabled={saving}
-                        onChange={(event) => onToggleIngredient(name, event.target.checked)}
+                        onChange={(event) =>
+                          onToggleIngredient(
+                            ingredient.name,
+                            event.target.checked,
+                          )
+                        }
                         className='h-4 w-4 accent-[#f4af25]'
                       />
                     </span>
@@ -153,7 +175,9 @@ export default function InventorySheet({
           </ul>
 
           {filteredIngredients.length === 0 && (
-            <p className='pt-5 text-sm text-white/60'>No ingredient found.</p>
+            <p className='pt-5 text-sm text-white/60'>
+              {t('inventoryNoIngredientFound')}
+            </p>
           )}
         </div>
       </section>
