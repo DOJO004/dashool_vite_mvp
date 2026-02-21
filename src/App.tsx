@@ -461,6 +461,10 @@ function App() {
             session={session}
             showMenu={showMenu}
             setShowMenu={setShowMenu}
+            onGoHome={() => {
+              setShowMenu(false);
+              navigateTo('/');
+            }}
             onOpenArticles={() => {
               setShowMenu(false);
               navigateTo('/articles');
@@ -542,6 +546,10 @@ function App() {
           session={session}
           showMenu={showMenu}
           setShowMenu={setShowMenu}
+          onGoHome={() => {
+            setShowMenu(false);
+            navigateTo('/');
+          }}
           onOpenArticles={() => {
             setShowMenu(false);
             navigateTo('/articles');

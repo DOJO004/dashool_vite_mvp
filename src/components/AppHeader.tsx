@@ -6,6 +6,7 @@ type AppHeaderProps = {
   session: AuthSession | null;
   showMenu: boolean;
   setShowMenu: Dispatch<SetStateAction<boolean>>;
+  onGoHome: () => void;
   onOpenArticles: () => void;
   onOpenInventory: () => void;
   onOpenAbout: () => void;
@@ -18,6 +19,7 @@ export default function AppHeader({
   session,
   showMenu,
   setShowMenu,
+  onGoHome,
   onOpenArticles,
   onOpenInventory,
   onOpenAbout,
@@ -29,10 +31,13 @@ export default function AppHeader({
 
   return (
     <header className='mb-6 flex items-center justify-between'>
-      <h1 className='text-3xl font-semibold tracking-tight'>
+      <button
+        type='button'
+        onClick={onGoHome}
+        className='text-3xl font-semibold tracking-tight'>
         <span className='text-[#f4af25]'>D</span>
         <span className='text-white'>ashool</span>
-      </h1>
+      </button>
       <div className='relative'>
         <button
           type='button'
