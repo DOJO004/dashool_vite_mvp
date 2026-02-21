@@ -415,6 +415,20 @@ export default function CocktailDetailSheet({
                 )}
               </div>
 
+              {cocktail.note?.trim() && (
+                <div className='border-b border-white/10 py-5'>
+                  <div className='rounded-xl border border-white/10 bg-[#171717] px-3 py-3'>
+                    <p className='mb-2 inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#f4af25]'>
+                      <span aria-hidden='true'>✨</span>
+                      {t('detailProTip')}
+                    </p>
+                    <p className='whitespace-pre-line text-xs leading-relaxed text-white/75'>
+                      {cocktail.note}
+                    </p>
+                  </div>
+                </div>
+              )}
+
               <div className='pt-5'>
                 <h3 className='mb-2 text-xs font-semibold uppercase tracking-[0.25em] text-white/45'>
                   {t('detailInstructions')}

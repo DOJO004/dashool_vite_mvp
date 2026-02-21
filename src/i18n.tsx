@@ -87,6 +87,7 @@ type Dictionary = {
   detailGlass: string;
   detailIngredients: string;
   detailNoIngredients: string;
+  detailProTip: string;
   detailInstructions: string;
   detailAmountGarnish: string;
   detailAmountEmpty: string;
@@ -214,6 +215,7 @@ const dictionaries: Record<Language, Dictionary> = {
     detailGlass: '杯型',
     detailIngredients: '材料',
     detailNoIngredients: '沒有材料資料。',
+    detailProTip: '專業提示',
     detailInstructions: '步驟',
     detailAmountGarnish: '裝飾',
     detailAmountEmpty: '-',
@@ -343,6 +345,7 @@ const dictionaries: Record<Language, Dictionary> = {
     detailGlass: 'Glass',
     detailIngredients: 'Ingredients',
     detailNoIngredients: 'No ingredients data.',
+    detailProTip: 'Pro Tip',
     detailInstructions: 'Instructions',
     detailAmountGarnish: 'Garnish',
     detailAmountEmpty: '-',

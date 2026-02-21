@@ -389,6 +389,9 @@ function formatCocktail(cocktailRow, ingredientRows) {
     strength: toNullableString(
       getField(cocktailRow.properties, ['Strength', 'strength'], null),
     ),
+    note: toNullableString(
+      getField(cocktailRow.properties, ['Note', 'note'], null),
+    ),
     method: getField(cocktailRow.properties, ['Method', 'method'], null),
     step: normalizeStep(
       getField(cocktailRow.properties, ['Step', 'step'], null),
