@@ -23,6 +23,7 @@ export type Article = {
   id: string;
   title: string;
   title_image_url?: string | null;
+  slug?: string | null;
   type?: string | null;
   reading_time?: string | null;
   content: ArticleBlock[] | string;

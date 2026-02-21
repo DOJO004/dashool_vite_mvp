@@ -1,4 +1,4 @@
-import { useRef, type TouchEvent } from 'react';
+import { useRef, useState, type TouchEvent } from 'react';
 import { useI18n } from '../i18n';
 import type { Article, ArticleBlock, ArticleRichText } from '../types/article';
 
@@ -16,6 +16,7 @@ export default function ArticleSheet({
   const { t } = useI18n();
   const topDragStartY = useRef<number | null>(null);
   const edgeSwipeStart = useRef<{ x: number; y: number } | null>(null);
+  const [shareMessage, setShareMessage] = useState<string | null>(null);
 
   function handleTopDragStart(event: TouchEvent<HTMLDivElement>) {
     topDragStartY.current = event.touches[0]?.clientY ?? null;
@@ -172,6 +173,42 @@ export default function ArticleSheet({
     return <div className='space-y-2'>{renderBlocks(content)}</div>;
   }
 
+  function getSharePath(value: Article) {
+    const slug =
+      (value.slug || '').trim() || value.id.replace(/-/g, '') || value.id;
+    return `/articles/${encodeURIComponent(slug)}`;
+  }
+
+  async function handleShare() {
+    if (!article) return;
+    const shareUrl = `${window.location.origin}${getSharePath(article)}`;
+    const shareData = {
+      title: article.title,
+      text: article.title,
+      url: shareUrl,
+    };
+
+    try {
+      if (navigator.share) {
+        await navigator.share(shareData);
+        return;
+      }
+    } catch (error) {
+      if (error instanceof Error && error.name === 'AbortError') {
+        return;
+      }
+    }
+
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      setShareMessage(t('articlesShareCopied'));
+      window.setTimeout(() => setShareMessage(null), 1800);
+    } catch {
+      setShareMessage(t('articlesShareFailed'));
+      window.setTimeout(() => setShareMessage(null), 1800);
+    }
+  }
+
   return (
     <>
       <div
@@ -199,25 +236,56 @@ export default function ArticleSheet({
             <h2 className='text-xl font-semibold text-white'>
               {article?.title || t('articlesTitle')}
             </h2>
-            <button
-              type='button'
-              onClick={onClose}
-              className='flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-white/5 text-white/80'>
-              <svg
-                viewBox='0 0 24 24'
-                fill='none'
-                xmlns='http://www.w3.org/2000/svg'
-                className='h-5 w-5'>
-                <path
-                  d='M6 9L12 15L18 9'
-                  stroke='currentColor'
-                  strokeWidth='2.2'
-                  strokeLinecap='round'
-                  strokeLinejoin='round'
-                />
-              </svg>
-            </button>
+            <div className='flex items-center gap-2'>
+              <button
+                type='button'
+                onClick={handleShare}
+                aria-label={t('articlesShare')}
+                className='flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-white/5 text-white/90'>
+                <svg
+                  viewBox='0 0 24 24'
+                  fill='none'
+                  xmlns='http://www.w3.org/2000/svg'
+                  className='h-5 w-5'>
+                  <path
+                    d='M7 12V18C7 18.5523 7.44772 19 8 19H16C16.5523 19 17 18.5523 17 18V12'
+                    stroke='currentColor'
+                    strokeWidth='1.8'
+                    strokeLinecap='round'
+                    strokeLinejoin='round'
+                  />
+                  <path
+                    d='M12 15V5M12 5L8.5 8.5M12 5L15.5 8.5'
+                    stroke='currentColor'
+                    strokeWidth='1.8'
+                    strokeLinecap='round'
+                    strokeLinejoin='round'
+                  />
+                </svg>
+              </button>
+              <button
+                type='button'
+                onClick={onClose}
+                className='flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-white/5 text-white/80'>
+                <svg
+                  viewBox='0 0 24 24'
+                  fill='none'
+                  xmlns='http://www.w3.org/2000/svg'
+                  className='h-5 w-5'>
+                  <path
+                    d='M6 9L12 15L18 9'
+                    stroke='currentColor'
+                    strokeWidth='2.2'
+                    strokeLinecap='round'
+                    strokeLinejoin='round'
+                  />
+                </svg>
+              </button>
+            </div>
           </header>
+          {shareMessage && (
+            <p className='mb-3 text-xs text-white/65'>{shareMessage}</p>
+          )}
 
           {!article ? (
             <p className='text-sm text-white/60'>{t('articlesEmpty')}</p>

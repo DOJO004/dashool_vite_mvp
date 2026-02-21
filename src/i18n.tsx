@@ -47,6 +47,9 @@ type Dictionary = {
   articlesTitle: string;
   articlesEmpty: string;
   articlesBackHome: string;
+  articlesShare: string;
+  articlesShareCopied: string;
+  articlesShareFailed: string;
 
   downloadTitle: string;
   downloadHeadline: string;
@@ -183,6 +186,9 @@ const dictionaries: Record<Language, Dictionary> = {
     articlesTitle: '文章',
     articlesEmpty: '目前沒有文章。',
     articlesBackHome: '回首頁',
+    articlesShare: '分享',
+    articlesShareCopied: '連結已複製',
+    articlesShareFailed: '分享失敗，請稍後再試',
 
     downloadTitle: '下載 App',
     downloadHeadline: '將網站安裝為 App',
@@ -321,6 +327,9 @@ const dictionaries: Record<Language, Dictionary> = {
     articlesTitle: 'Articles',
     articlesEmpty: 'No articles yet.',
     articlesBackHome: 'Back Home',
+    articlesShare: 'Share',
+    articlesShareCopied: 'Link copied',
+    articlesShareFailed: 'Share failed. Please try again.',
 
     downloadTitle: 'Download App',
     downloadHeadline: 'Install this website as an app',

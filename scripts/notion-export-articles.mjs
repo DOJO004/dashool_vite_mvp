@@ -162,6 +162,15 @@ function getReadingTimeFromProperties(properties = {}) {
   return '';
 }
 
+function getSlugFromProperties(properties = {}) {
+  const preferredKeys = ['slug', 'Slug'];
+  for (const key of preferredKeys) {
+    const value = getStringFromProperty(properties[key]);
+    if (value) return value;
+  }
+  return '';
+}
+
 async function queryAllPages(dataSourceId) {
   const pages = [];
   let hasMore = true;
@@ -402,6 +411,7 @@ async function main() {
     const propContent = getContentFromProperties(properties);
     const articleType = getTypeFromProperties(properties);
     const readingTime = getReadingTimeFromProperties(properties);
+    const slug = getSlugFromProperties(properties);
     const blockTree = await fetchBlockTree(page.id);
     const blockText = await fetchPageContent(page.id);
     const titleImageUrl =
@@ -447,6 +457,7 @@ async function main() {
       id: page.id,
       title: title || 'Untitled',
       title_image_url: localTitleImageUrl,
+      slug: slug || null,
       type: articleType || null,
       reading_time: readingTime || null,
       content,

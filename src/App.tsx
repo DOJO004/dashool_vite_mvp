@@ -39,6 +39,25 @@ function statusRank(status: CocktailRecommendation['status']): number {
   return 2;
 }
 
+function slugifyArticleFallback(value: string): string {
+  return String(value || '')
+    .trim()
+    .toLowerCase()
+    .replace(/\s+/g, '-')
+    .replace(/[^a-z0-9-_]/g, '');
+}
+
+function getArticleSlugFromPath(path: string): string | null {
+  if (!path.startsWith('/articles/')) return null;
+  const slug = path.slice('/articles/'.length).split('/')[0] || '';
+  if (!slug) return null;
+  try {
+    return decodeURIComponent(slug);
+  } catch {
+    return slug;
+  }
+}
+
 function App() {
   const { t } = useI18n();
   const [rows, setRows] = useState<Cocktail[]>([]);
@@ -163,6 +182,30 @@ function App() {
 
     loadArticleData();
   }, []);
+
+  useEffect(() => {
+    const articleSlug = getArticleSlugFromPath(currentPath);
+    if (!articleSlug) {
+      if (currentPath === '/articles') {
+        setSelectedArticle(null);
+      }
+      return;
+    }
+    if (articles.length === 0) return;
+
+    const matched = articles.find((article) => {
+      const slug = (article.slug || '').trim();
+      const rawId = article.id || '';
+      const compactId = rawId.replace(/-/g, '');
+      return (
+        slug === articleSlug ||
+        rawId === articleSlug ||
+        compactId === articleSlug
+      );
+    });
+
+    setSelectedArticle(matched || null);
+  }, [articles, currentPath]);
 
   useEffect(() => {
     const timer = window.setTimeout(() => {
@@ -381,6 +424,14 @@ function App() {
     setCurrentPath(path);
   }
 
+  function getArticlePath(article: Article): string {
+    const slug =
+      (article.slug || '').trim() ||
+      article.id.replace(/-/g, '') ||
+      slugifyArticleFallback(article.title);
+    return `/articles/${encodeURIComponent(slug)}`;
+  }
+
   const setupError = getSupabaseSetupError();
 
   const cocktails = useMemo(() => rows.filter((row) => row.published), [rows]);
@@ -453,7 +504,10 @@ function App() {
     );
   }
 
-  if (currentPath === '/articles') {
+  const isArticlesRoute =
+    currentPath === '/articles' || currentPath.startsWith('/articles/');
+
+  if (isArticlesRoute) {
     return (
       <main className='min-h-screen bg-[#121212] text-white'>
         <div className='mx-auto flex w-full max-w-md flex-col px-5 pb-28 pt-6'>
@@ -468,6 +522,7 @@ function App() {
             onOpenArticles={() => {
               setShowMenu(false);
               navigateTo('/articles');
+              setSelectedArticle(null);
             }}
             onOpenInventory={() => {
               setShowMenu(false);
@@ -490,13 +545,19 @@ function App() {
 
           <ArticlesPage
             articles={articles}
-            onOpenArticle={(article) => setSelectedArticle(article)}
+            onOpenArticle={(article) => {
+              setSelectedArticle(article);
+              navigateTo(getArticlePath(article));
+            }}
           />
         </div>
 
         <ArticleSheet
           open={Boolean(selectedArticle)}
-          onClose={() => setSelectedArticle(null)}
+          onClose={() => {
+            setSelectedArticle(null);
+            navigateTo('/articles');
+          }}
           article={selectedArticle}
         />
         <InventorySheet
@@ -553,6 +614,7 @@ function App() {
           onOpenArticles={() => {
             setShowMenu(false);
             navigateTo('/articles');
+            setSelectedArticle(null);
           }}
           onOpenInventory={() => {
             setShowMenu(false);
