@@ -95,6 +95,16 @@ export default function ArticleSheet({
           </blockquote>
         );
       }
+      if (block.type === 'paragraph') {
+        if (!text.trim()) {
+          return <div key={key} className='h-4' aria-hidden='true' />;
+        }
+        return (
+          <p key={key} className='text-sm leading-relaxed text-white/78'>
+            {text}
+          </p>
+        );
+      }
       if (block.type === 'bulleted_list_item') {
         return (
           <p key={key} className='text-sm leading-relaxed text-white/78'>
