@@ -1,6 +1,7 @@
 import { useRef, type TouchEvent } from 'react';
 import type { Cocktail, Ingredient } from '../types/cocktail';
 import type { CocktailRecommendation } from '../services/recommendation';
+import type { VolumeUnit } from '../i18n';
 import { useI18n } from '../i18n';
 import { localizeCocktailTerm, localizeIngredientName } from '../cocktailTerms';
 
@@ -17,6 +18,7 @@ function formatIngredientAmount(
   ingredient: Ingredient,
   garnishLabel: string,
   emptyLabel: string,
+  volumeUnit: VolumeUnit,
 ) {
   if (
     ingredient.quantity === null ||
@@ -26,6 +28,24 @@ function formatIngredientAmount(
     return ingredient.unit?.toLowerCase().includes('garnish')
       ? garnishLabel
       : emptyLabel;
+  }
+
+  const rawUnit = String(ingredient.unit || '');
+  const normalizedUnit = rawUnit.trim().toLowerCase();
+  const quantityNumber =
+    typeof ingredient.quantity === 'number'
+      ? ingredient.quantity
+      : Number(String(ingredient.quantity).trim());
+
+  if (
+    volumeUnit === 'oz' &&
+    normalizedUnit === 'ml' &&
+    Number.isFinite(quantityNumber)
+  ) {
+    const ozValue = quantityNumber / 30;
+    const rounded = Math.round(ozValue * 10) / 10;
+    const ozText = Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(1);
+    return `${ozText} oz`;
   }
 
   return `${ingredient.quantity}${ingredient.unit ? ` ${ingredient.unit}` : ''}`;
@@ -102,7 +122,7 @@ export default function CocktailDetailSheet({
   onRequestLogin,
   onManageInventory,
 }: CocktailDetailSheetProps) {
-  const { language, t } = useI18n();
+  const { language, volumeUnit, setVolumeUnit, t } = useI18n();
   const topDragStartY = useRef<number | null>(null);
   const edgeSwipeStart = useRef<{ x: number; y: number } | null>(null);
 
@@ -386,9 +406,33 @@ export default function CocktailDetailSheet({
               </div>
 
               <div className='border-b border-white/10 pb-5'>
-                <h3 className='mb-2 text-xs font-semibold uppercase tracking-[0.25em] text-white/45'>
-                  {t('detailIngredients')}
-                </h3>
+                <div className='mb-2 flex items-center justify-between gap-3'>
+                  <h3 className='text-xs font-semibold uppercase tracking-[0.25em] text-white/45'>
+                    {t('detailIngredients')}
+                  </h3>
+                  <div className='inline-flex rounded-full border border-white/15 bg-white/5 p-0.5'>
+                    <button
+                      type='button'
+                      onClick={() => setVolumeUnit('ml')}
+                      className={`rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.08em] ${
+                        volumeUnit === 'ml'
+                          ? 'bg-[#f4af25] text-[#1a1406]'
+                          : 'text-white/65'
+                      }`}>
+                      {t('menuVolumeMl')}
+                    </button>
+                    <button
+                      type='button'
+                      onClick={() => setVolumeUnit('oz')}
+                      className={`rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.08em] ${
+                        volumeUnit === 'oz'
+                          ? 'bg-[#f4af25] text-[#1a1406]'
+                          : 'text-white/65'
+                      }`}>
+                      {t('menuVolumeOz')}
+                    </button>
+                  </div>
+                </div>
                 {cocktail.ingredients.length === 0 ? (
                   <p className='text-sm text-white/60'>
                     {t('detailNoIngredients')}
@@ -407,6 +451,7 @@ export default function CocktailDetailSheet({
                             ingredient,
                             t('detailAmountGarnish'),
                             t('detailAmountEmpty'),
+                            volumeUnit,
                           )}
                         </span>
                       </li>

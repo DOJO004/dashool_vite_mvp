@@ -8,6 +8,7 @@ import {
 } from 'react';
 
 export type Language = 'zh-TW' | 'en';
+export type VolumeUnit = 'ml' | 'oz';
 
 type Dictionary = {
   appBootLoading: string;
@@ -17,8 +18,12 @@ type Dictionary = {
   menuAbout: string;
   menuDownloadApp: string;
   menuBetaBadge: string;
+  menuLanguageTitle: string;
   menuLanguageZh: string;
   menuLanguageEn: string;
+  menuVolumeTitle: string;
+  menuVolumeMl: string;
+  menuVolumeOz: string;
   searchClearAria: string;
   searchPlaceholder: string;
   searchFindCraftable: string;
@@ -144,8 +149,12 @@ const dictionaries: Record<Language, Dictionary> = {
     menuAbout: '關於',
     menuDownloadApp: '下載 App',
     menuBetaBadge: 'BETA',
+    menuLanguageTitle: '語言',
     menuLanguageZh: '中文',
     menuLanguageEn: 'English',
+    menuVolumeTitle: '容量單位',
+    menuVolumeMl: 'ml',
+    menuVolumeOz: 'oz',
     searchClearAria: '清除搜尋',
     searchPlaceholder: '搜尋調酒...',
     searchFindCraftable: '找出可製作的調酒',
@@ -271,8 +280,12 @@ const dictionaries: Record<Language, Dictionary> = {
     menuAbout: 'About',
     menuDownloadApp: 'Download App',
     menuBetaBadge: 'BETA',
+    menuLanguageTitle: 'Language',
     menuLanguageZh: '中文',
     menuLanguageEn: 'English',
+    menuVolumeTitle: 'Volume Unit',
+    menuVolumeMl: 'ml',
+    menuVolumeOz: 'oz',
     searchClearAria: 'Clear search',
     searchPlaceholder: 'Search cocktails...',
     searchFindCraftable: 'Find craftable cocktails',
@@ -399,12 +412,15 @@ const dictionaries: Record<Language, Dictionary> = {
 type I18nContextValue = {
   language: Language;
   setLanguage: (next: Language) => void;
+  volumeUnit: VolumeUnit;
+  setVolumeUnit: (next: VolumeUnit) => void;
   t: (key: keyof Dictionary) => string;
 };
 
 const I18nContext = createContext<I18nContextValue | null>(null);
 
 const LANGUAGE_STORAGE_KEY = 'dashool_lang';
+const VOLUME_UNIT_STORAGE_KEY = 'dashool_volume_unit';
 
 function detectInitialLanguage(): Language {
   const saved = window.localStorage.getItem(LANGUAGE_STORAGE_KEY);
@@ -414,21 +430,36 @@ function detectInitialLanguage(): Language {
   return browserLang.startsWith('zh') ? 'zh-TW' : 'en';
 }
 
+function detectInitialVolumeUnit(): VolumeUnit {
+  const saved = window.localStorage.getItem(VOLUME_UNIT_STORAGE_KEY);
+  if (saved === 'ml' || saved === 'oz') return saved;
+  return 'ml';
+}
+
 export function I18nProvider({ children }: { children: ReactNode }) {
   const [language, setLanguage] = useState<Language>(() => detectInitialLanguage());
+  const [volumeUnit, setVolumeUnit] = useState<VolumeUnit>(() =>
+    detectInitialVolumeUnit(),
+  );
 
   useEffect(() => {
     window.localStorage.setItem(LANGUAGE_STORAGE_KEY, language);
     document.documentElement.lang = language === 'zh-TW' ? 'zh-Hant' : 'en';
   }, [language]);
 
+  useEffect(() => {
+    window.localStorage.setItem(VOLUME_UNIT_STORAGE_KEY, volumeUnit);
+  }, [volumeUnit]);
+
   const value = useMemo<I18nContextValue>(
     () => ({
       language,
       setLanguage,
+      volumeUnit,
+      setVolumeUnit,
       t: (key) => dictionaries[language][key],
     }),
-    [language],
+    [language, volumeUnit],
   );
 
   return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>;

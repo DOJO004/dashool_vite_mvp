@@ -84,6 +84,9 @@ export default function AppHeader({
               {t('menuDownloadApp')}
             </button>
             <div className='my-1 h-px bg-white/10' />
+            <p className='px-3 pb-1 pt-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-white/45'>
+              {t('menuLanguageTitle')}
+            </p>
             <div className='grid grid-cols-2 gap-2 px-2 py-1'>
               <button
                 type='button'
