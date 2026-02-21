@@ -2,7 +2,6 @@ import 'dotenv/config';
 import { Client, APIErrorCode, isNotionClientError } from '@notionhq/client';
 import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
-import { createHash } from 'node:crypto';
 
 const token = process.env.NOTION_TOKEN;
 const databaseId = process.env.NOTION_DATA_SOURCE_ID;
@@ -244,15 +243,6 @@ function findFirstImageUrl(blocks) {
   return null;
 }
 
-function slugify(value) {
-  return String(value || '')
-    .toLowerCase()
-    .trim()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '')
-    .slice(0, 50);
-}
-
 function inferImageExtension(url, contentType) {
   const normalizedType = String(contentType || '').toLowerCase();
   if (normalizedType.includes('image/png')) return '.png';
@@ -278,15 +268,12 @@ function inferImageExtension(url, contentType) {
   return '.jpg';
 }
 
-function hashUrl(url) {
-  return createHash('sha1').update(url).digest('hex').slice(0, 12);
+function sanitizeFileName(fileName) {
+  return fileName.replace(/[\\/:*?"<>|]/g, '_');
 }
 
-async function downloadImageToLocal(url, fileBaseName, downloadedMap) {
+async function downloadImageToLocal(url, fileNameBase) {
   if (!url) return null;
-  if (downloadedMap.has(url)) {
-    return downloadedMap.get(url);
-  }
 
   try {
     const response = await fetch(url);
@@ -296,14 +283,14 @@ async function downloadImageToLocal(url, fileBaseName, downloadedMap) {
     }
 
     const contentType = response.headers.get('content-type') || '';
-    const ext = inferImageExtension(url, contentType);
-    const fileName = `${fileBaseName}-${hashUrl(url)}${ext}`;
+    const fileName = sanitizeFileName(
+      `${fileNameBase}${inferImageExtension(url, contentType)}`,
+    );
     const filePath = path.join(articleImagesDir, fileName);
     const arrayBuffer = await response.arrayBuffer();
 
     await writeFile(filePath, Buffer.from(arrayBuffer));
-    const localUrl = `${articleImagesWebBase}/${fileName}`;
-    downloadedMap.set(url, localUrl);
+    const localUrl = `${articleImagesWebBase}/${encodeURIComponent(fileName)}`;
     return localUrl;
   } catch (error) {
     console.error(`Failed to download image: ${url}`, error);
@@ -311,7 +298,7 @@ async function downloadImageToLocal(url, fileBaseName, downloadedMap) {
   }
 }
 
-async function localizeBlockImages(blocks, fileBaseName, downloadedMap) {
+async function localizeBlockImages(blocks, articleId, state) {
   if (!Array.isArray(blocks)) return;
 
   for (const block of blocks) {
@@ -319,10 +306,10 @@ async function localizeBlockImages(blocks, fileBaseName, downloadedMap) {
       const image = block?.data?.image;
       const currentUrl = image?.url;
       if (typeof currentUrl === 'string' && currentUrl) {
+        state.imageIndex += 1;
         const localUrl = await downloadImageToLocal(
           currentUrl,
-          fileBaseName,
-          downloadedMap,
+          `${articleId}_image${state.imageIndex}`,
         );
         if (localUrl) {
           block.data.image.url = localUrl;
@@ -330,7 +317,7 @@ async function localizeBlockImages(blocks, fileBaseName, downloadedMap) {
       }
     }
     if (Array.isArray(block?.children) && block.children.length > 0) {
-      await localizeBlockImages(block.children, fileBaseName, downloadedMap);
+      await localizeBlockImages(block.children, articleId, state);
     }
   }
 }
@@ -409,7 +396,6 @@ async function main() {
   const pages = await queryAllPages(dataSourceId);
 
   const articles = [];
-  const downloadedMap = new Map();
   for (const page of pages) {
     const properties = page.properties || {};
     const title = getTitleFromProperties(properties);
@@ -420,10 +406,6 @@ async function main() {
     const blockText = await fetchPageContent(page.id);
     const titleImageUrl =
       getCoverImageUrl(page) || findFirstImageUrl(blockTree) || null;
-    const fileBaseName = `${slugify(title) || 'article'}-${page.id.replace(
-      /-/g,
-      '',
-    ).slice(0, 8)}`;
 
     let content = blockTree;
     if ((!Array.isArray(content) || content.length === 0) && propContent) {
@@ -454,9 +436,11 @@ async function main() {
     }
 
     if (!title && !propContent && !blockText) continue;
-    await localizeBlockImages(content, fileBaseName, downloadedMap);
+    const articleId = page.id.replace(/-/g, '');
+    const imageState = { imageIndex: 0 };
+    await localizeBlockImages(content, articleId, imageState);
     const localTitleImageUrl = titleImageUrl
-      ? await downloadImageToLocal(titleImageUrl, fileBaseName, downloadedMap)
+      ? await downloadImageToLocal(titleImageUrl, `${articleId}_cover`)
       : null;
 
     articles.push({

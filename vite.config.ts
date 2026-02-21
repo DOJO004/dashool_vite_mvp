@@ -36,6 +36,7 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,json}'],
+        globIgnores: ['notion-images/articles/**', 'notion-images/cocktails/**'],
       },
       devOptions: {
         enabled: true,

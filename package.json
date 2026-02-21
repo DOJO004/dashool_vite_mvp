@@ -6,12 +6,13 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "build:prod": "npm run notion:cocktails:export && npm run notion:ingredients:export && npm run notion:articles:export && tsc -b && vite build",
+    "build:prod": "npm run build",
     "lint": "eslint .",
     "preview": "vite preview",
     "notion:cocktails:export": "node scripts/notion-export-cocktails.mjs",
     "notion:ingredients:export": "node scripts/notion-export-ingredients.mjs",
     "notion:articles:export": "node scripts/notion-export-articles.mjs",
+    "notion:export:all": "npm run notion:cocktails:export && npm run notion:ingredients:export && npm run notion:articles:export",
     "ingredients:sql": "node scripts/generate-ingredients-sql.mjs"
   },
   "dependencies": {

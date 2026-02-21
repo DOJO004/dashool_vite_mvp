@@ -1,0 +1,318 @@
+[
+  {
+    "name": "Absinthe",
+    "type": "base_spirit"
+  },
+  {
+    "name": "Amaretto",
+    "type": "liqueur"
+  },
+  {
+    "name": "Amaro Nonino",
+    "type": "liqueur"
+  },
+  {
+    "name": "Angostura Bitters",
+    "type": "bitters"
+  },
+  {
+    "name": "Aperol",
+    "type": "liqueur"
+  },
+  {
+    "name": "Bénédictine",
+    "type": "liqueur"
+  },
+  {
+    "name": "Blackberry",
+    "type": "fruit"
+  },
+  {
+    "name": "Blended Scotch Whisky",
+    "type": "base_spirit"
+  },
+  {
+    "name": "Bourbon",
+    "type": "base_spirit"
+  },
+  {
+    "name": "Brandy",
+    "type": "base_spirit"
+  },
+  {
+    "name": "Cachaça",
+    "type": "base_spirit"
+  },
+  {
+    "name": "Campari",
+    "type": "liqueur"
+  },
+  {
+    "name": "Candied Ginger",
+    "type": "garnish"
+  },
+  {
+    "name": "Champagne",
+    "type": "fortified_wine"
+  },
+  {
+    "name": "Cherry",
+    "type": "fruit"
+  },
+  {
+    "name": "Cherry Heering",
+    "type": "liqueur"
+  },
+  {
+    "name": "Coffee Beans",
+    "type": "garnish"
+  },
+  {
+    "name": "Coffee Liqueur",
+    "type": "liqueur"
+  },
+  {
+    "name": "Cognac Brandy",
+    "type": "base_spirit"
+  },
+  {
+    "name": "Cointreau",
+    "type": "liqueur"
+  },
+  {
+    "name": "Cola",
+    "type": "soda"
+  },
+  {
+    "name": "Cranberry Juice",
+    "type": "juice"
+  },
+  {
+    "name": "Cream",
+    "type": "dairy"
+  },
+  {
+    "name": "Crème de Cassis",
+    "type": "liqueur"
+  },
+  {
+    "name": "Crème de Mûre",
+    "type": "liqueur"
+  },
+  {
+    "name": "Crème de Violette",
+    "type": "liqueur"
+  },
+  {
+    "name": "Dark Crème de Cacao",
+    "type": "liqueur"
+  },
+  {
+    "name": "Dark Rum",
+    "type": "base_spirit"
+  },
+  {
+    "name": "Drambuie",
+    "type": "liqueur"
+  },
+  {
+    "name": "Dry Vermouth",
+    "type": "fortified_wine"
+  },
+  {
+    "name": "Egg White",
+    "type": "other"
+  },
+  {
+    "name": "Espresso",
+    "type": "other"
+  },
+  {
+    "name": "Gin",
+    "type": "base_spirit"
+  },
+  {
+    "name": "Ginger Beer",
+    "type": "soda"
+  },
+  {
+    "name": "Grapefruit Juice",
+    "type": "juice"
+  },
+  {
+    "name": "Grapefruit Soda",
+    "type": "soda"
+  },
+  {
+    "name": "Green Chartreuse",
+    "type": "liqueur"
+  },
+  {
+    "name": "Grenadine",
+    "type": "syrup"
+  },
+  {
+    "name": "Honey",
+    "type": "sweetener"
+  },
+  {
+    "name": "Islay Scotch Whisky",
+    "type": "base_spirit"
+  },
+  {
+    "name": "Lemon Juice",
+    "type": "juice"
+  },
+  {
+    "name": "Lemon Peel",
+    "type": "garnish"
+  },
+  {
+    "name": "Lemon Slice",
+    "type": "garnish"
+  },
+  {
+    "name": "Lemon Twist",
+    "type": "garnish"
+  },
+  {
+    "name": "Lillet Blanc",
+    "type": "fortified_wine"
+  },
+  {
+    "name": "Lime Juice",
+    "type": "juice"
+  },
+  {
+    "name": "Lime Twist",
+    "type": "garnish"
+  },
+  {
+    "name": "Lime Wedge",
+    "type": "garnish"
+  },
+  {
+    "name": "Maraschino",
+    "type": "liqueur"
+  },
+  {
+    "name": "Mint Leaves",
+    "type": "garnish"
+  },
+  {
+    "name": "Mint Sprig",
+    "type": "garnish"
+  },
+  {
+    "name": "Nutmeg",
+    "type": "garnish"
+  },
+  {
+    "name": "Olive",
+    "type": "garnish"
+  },
+  {
+    "name": "Orange Curaçao",
+    "type": "liqueur"
+  },
+  {
+    "name": "Orange Flower Water",
+    "type": "other"
+  },
+  {
+    "name": "Orange Juice",
+    "type": "juice"
+  },
+  {
+    "name": "Orange Peel",
+    "type": "garnish"
+  },
+  {
+    "name": "Orange Slice",
+    "type": "garnish"
+  },
+  {
+    "name": "Orange Twist",
+    "type": "garnish"
+  },
+  {
+    "name": "Orgeat Syrup",
+    "type": "syrup"
+  },
+  {
+    "name": "Peychaud’s Bitters",
+    "type": "bitters"
+  },
+  {
+    "name": "Pineapple Juice",
+    "type": "juice"
+  },
+  {
+    "name": "Pisco",
+    "type": "base_spirit"
+  },
+  {
+    "name": "Prosecco",
+    "type": "fortified_wine"
+  },
+  {
+    "name": "Raspberry Syrup",
+    "type": "syrup"
+  },
+  {
+    "name": "Rye Whisky",
+    "type": "base_spirit"
+  },
+  {
+    "name": "Salt",
+    "type": "other"
+  },
+  {
+    "name": "Scotch Whisky",
+    "type": "base_spirit"
+  },
+  {
+    "name": "Simple Syrup",
+    "type": "syrup"
+  },
+  {
+    "name": "Soda Water",
+    "type": "soda"
+  },
+  {
+    "name": "Sugar",
+    "type": "sweetener"
+  },
+  {
+    "name": "Sugar Cube",
+    "type": "sweetener"
+  },
+  {
+    "name": "Sugar Syrup",
+    "type": "syrup"
+  },
+  {
+    "name": "Sweet Vermouth",
+    "type": "fortified_wine"
+  },
+  {
+    "name": "Tequila",
+    "type": "base_spirit"
+  },
+  {
+    "name": "Tonic Water",
+    "type": "soda"
+  },
+  {
+    "name": "Triple Sec",
+    "type": "liqueur"
+  },
+  {
+    "name": "Vodka",
+    "type": "base_spirit"
+  },
+  {
+    "name": "White Rum",
+    "type": "base_spirit"
+  }
+]

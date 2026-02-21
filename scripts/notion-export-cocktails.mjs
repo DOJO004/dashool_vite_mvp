@@ -2,7 +2,6 @@ import 'dotenv/config';
 import { Client, APIErrorCode, isNotionClientError } from '@notionhq/client';
 import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
-import { createHash } from 'node:crypto';
 
 const token = process.env.NOTION_TOKEN;
 const databaseId = process.env.NOTION_DATA_SOURCE_ID;
@@ -11,7 +10,10 @@ const ingredientsTable = process.env.NOTION_COCKTAIL_INGREDIENTS_TABLE;
 const ingredientsRelationField = process.env.NOTION_INGREDIENTS_RELATION_FIELD;
 const pageSize = Number(process.env.NOTION_PAGE_SIZE || 10);
 const localizeImages = process.env.NOTION_LOCALIZE_IMAGES !== 'false';
-const imageOutputDir = path.resolve(process.cwd(), 'public/notion-images');
+const imageOutputDir = path.resolve(
+  process.cwd(),
+  'public/notion-images/cocktails',
+);
 const cocktailsOutputPath = path.resolve(
   process.cwd(),
   process.env.NOTION_COCKTAILS_JSON_PATH || 'public/notion-cocktails.json',
@@ -413,14 +415,6 @@ function formatCocktail(cocktailRow, ingredientRows) {
   };
 }
 
-function slugify(value) {
-  return String(value || '')
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/(^-|-$)/g, '')
-    .slice(0, 50);
-}
-
 function inferFileExtension(contentType, urlString) {
   if (contentType?.includes('image/png')) return '.png';
   if (contentType?.includes('image/webp')) return '.webp';
@@ -438,6 +432,25 @@ function inferFileExtension(contentType, urlString) {
   }
 }
 
+function extractFileNameFromUrl(urlString, contentType) {
+  try {
+    const parsed = new URL(urlString);
+    const baseName = decodeURIComponent(path.basename(parsed.pathname || ''));
+    if (baseName) {
+      if (path.extname(baseName)) return baseName;
+      return `${baseName}${inferFileExtension(contentType, urlString)}`;
+    }
+  } catch {
+    // Ignore URL parse failure and fallback.
+  }
+
+  return `cocktail-image${inferFileExtension(contentType, urlString)}`;
+}
+
+function sanitizeFileName(fileName) {
+  return fileName.replace(/[\\/:*?"<>|]/g, '_');
+}
+
 async function downloadImageToPublic(imageUrl, cocktailName, cache) {
   if (!imageUrl) return null;
   if (cache.has(imageUrl)) return cache.get(imageUrl);
@@ -448,19 +461,16 @@ async function downloadImageToPublic(imageUrl, cocktailName, cache) {
       throw new Error(`HTTP ${response.status}`);
     }
 
-    const extension = inferFileExtension(
-      response.headers.get('content-type'),
-      imageUrl,
+    const fileName = sanitizeFileName(
+      extractFileNameFromUrl(imageUrl, response.headers.get('content-type')),
     );
-    const hash = createHash('sha1').update(imageUrl).digest('hex').slice(0, 12);
-    const fileName = `${slugify(cocktailName) || 'cocktail'}-${hash}${extension}`;
 
     await mkdir(imageOutputDir, { recursive: true });
     const targetFile = path.join(imageOutputDir, fileName);
     const buffer = Buffer.from(await response.arrayBuffer());
     await writeFile(targetFile, buffer);
 
-    const localPath = `/notion-images/${fileName}`;
+    const localPath = `/notion-images/cocktails/${encodeURIComponent(fileName)}`;
     cache.set(imageUrl, localPath);
     return localPath;
   } catch (error) {
