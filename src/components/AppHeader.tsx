@@ -6,6 +6,7 @@ type AppHeaderProps = {
   session: AuthSession | null;
   showMenu: boolean;
   setShowMenu: Dispatch<SetStateAction<boolean>>;
+  onOpenArticles: () => void;
   onOpenInventory: () => void;
   onOpenAbout: () => void;
   onOpenDownloadApp: () => void;
@@ -17,6 +18,7 @@ export default function AppHeader({
   session,
   showMenu,
   setShowMenu,
+  onOpenArticles,
   onOpenInventory,
   onOpenAbout,
   onOpenDownloadApp,
@@ -71,6 +73,12 @@ export default function AppHeader({
                 </span>
               </button>
             )}
+            <button
+              type='button'
+              onClick={onOpenArticles}
+              className='block w-full px-4 py-2 text-left text-sm text-white/90 hover:bg-white/10'>
+              {t('menuArticles')}
+            </button>
             <button
               type='button'
               onClick={onOpenAbout}
