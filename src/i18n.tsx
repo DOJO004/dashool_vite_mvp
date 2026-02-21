@@ -14,6 +14,7 @@ type Dictionary = {
   appBootLoading: string;
   menuOpenAria: string;
   menuMyInventory: string;
+  menuArticles: string;
   menuSignOut: string;
   menuAbout: string;
   menuDownloadApp: string;
@@ -43,6 +44,9 @@ type Dictionary = {
   aboutDisclaimer: string;
   aboutContactLabel: string;
   aboutContactHint: string;
+  articlesTitle: string;
+  articlesEmpty: string;
+  articlesBackHome: string;
 
   downloadTitle: string;
   downloadHeadline: string;
@@ -145,6 +149,7 @@ const dictionaries: Record<Language, Dictionary> = {
     appBootLoading: '載入中...',
     menuOpenAria: '開啟選單',
     menuMyInventory: '我的庫存',
+    menuArticles: '文章',
     menuSignOut: '登出',
     menuAbout: '關於',
     menuDownloadApp: '下載 App',
@@ -175,6 +180,9 @@ const dictionaries: Record<Language, Dictionary> = {
     aboutDisclaimer: '資料整理自公開網路來源，內容僅供參考，請依實際情況調整。',
     aboutContactLabel: '聯絡方式',
     aboutContactHint: '若有問題、建議或想合作，歡迎來信。',
+    articlesTitle: '文章',
+    articlesEmpty: '目前沒有文章。',
+    articlesBackHome: '回首頁',
 
     downloadTitle: '下載 App',
     downloadHeadline: '將網站安裝為 App',
@@ -276,6 +284,7 @@ const dictionaries: Record<Language, Dictionary> = {
     appBootLoading: 'Loading...',
     menuOpenAria: 'Open menu',
     menuMyInventory: 'My Inventory',
+    menuArticles: 'Articles',
     menuSignOut: 'Sign out',
     menuAbout: 'About',
     menuDownloadApp: 'Download App',
@@ -309,6 +318,9 @@ const dictionaries: Record<Language, Dictionary> = {
       'Data is compiled from public online sources and is for reference only. Please adjust based on your situation.',
     aboutContactLabel: 'Contact',
     aboutContactHint: 'For questions, suggestions, or collaborations, feel free to email us.',
+    articlesTitle: 'Articles',
+    articlesEmpty: 'No articles yet.',
+    articlesBackHome: 'Back Home',
 
     downloadTitle: 'Download App',
     downloadHeadline: 'Install this website as an app',

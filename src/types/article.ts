@@ -1,0 +1,29 @@
+export type ArticleRichText = {
+  plain_text: string;
+  href: string | null;
+  annotations: {
+    bold: boolean;
+    italic: boolean;
+    strikethrough: boolean;
+    underline: boolean;
+    code: boolean;
+    color: string;
+  };
+};
+
+export type ArticleBlock = {
+  id: string;
+  type: string;
+  has_children: boolean;
+  data: Record<string, unknown>;
+  children: ArticleBlock[];
+};
+
+export type Article = {
+  id: string;
+  title: string;
+  title_image_url?: string | null;
+  type?: string | null;
+  reading_time?: string | null;
+  content: ArticleBlock[] | string;
+};

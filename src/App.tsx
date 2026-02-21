@@ -2,12 +2,15 @@ import { useEffect, useMemo, useState } from 'react';
 import CocktailDetailSheet from './components/CocktailDetailSheet';
 import AboutSheet from './components/AboutSheet';
 import DownloadAppSheet from './components/DownloadAppSheet';
+import ArticleSheet from './components/ArticleSheet';
+import ArticlesPage from './components/ArticlesPage';
 import InventorySheet from './components/InventorySheet';
 import LoginSheet from './components/LoginSheet';
 import AppHeader from './components/AppHeader';
 import SearchBar from './components/SearchBar';
 import { useI18n } from './i18n';
 import type { Cocktail } from './types/cocktail';
+import type { Article } from './types/article';
 import {
   getSupabaseSetupError,
   handleAuthRedirect,
@@ -48,11 +51,13 @@ function App() {
   const [selectedCocktail, setSelectedCocktail] = useState<Cocktail | null>(
     null,
   );
+  const [selectedArticle, setSelectedArticle] = useState<Article | null>(null);
   const [showAgeGate, setShowAgeGate] = useState(false);
   const [showMenu, setShowMenu] = useState(false);
   const [showAbout, setShowAbout] = useState(false);
   const [showDownloadApp, setShowDownloadApp] = useState(false);
   const [showInventory, setShowInventory] = useState(false);
+  const [currentPath, setCurrentPath] = useState(window.location.pathname);
 
   const [authLoading, setAuthLoading] = useState(true);
   const [authError, setAuthError] = useState<string | null>(null);
@@ -67,6 +72,7 @@ function App() {
   const [catalogIngredients, setCatalogIngredients] = useState<
     IngredientCatalogItem[]
   >([]);
+  const [articles, setArticles] = useState<Article[]>([]);
 
   useEffect(() => {
     const fadeTimer = window.setTimeout(() => {
@@ -137,6 +143,28 @@ function App() {
   }, []);
 
   useEffect(() => {
+    async function loadArticleData() {
+      try {
+        const dataUrl = `${import.meta.env.BASE_URL}notion-articles.json`;
+        const response = await fetch(dataUrl);
+        if (!response.ok) return;
+
+        const contentType = response.headers.get('content-type') || '';
+        if (!contentType.includes('application/json')) return;
+
+        const data = (await response.json()) as Article[];
+        if (Array.isArray(data)) {
+          setArticles(data);
+        }
+      } catch {
+        // Keep silent for optional article feed.
+      }
+    }
+
+    loadArticleData();
+  }, []);
+
+  useEffect(() => {
     const timer = window.setTimeout(() => {
       setDebouncedQuery(query);
     }, 300);
@@ -160,8 +188,17 @@ function App() {
   }, []);
 
   useEffect(() => {
+    function handlePopState() {
+      setCurrentPath(window.location.pathname);
+    }
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
+
+  useEffect(() => {
     const shouldLockBody = Boolean(
       selectedCocktail ||
+      selectedArticle ||
       showAgeGate ||
       showAbout ||
       showDownloadApp ||
@@ -175,6 +212,7 @@ function App() {
     };
   }, [
     selectedCocktail,
+    selectedArticle,
     showAgeGate,
     showAbout,
     showDownloadApp,
@@ -336,6 +374,13 @@ function App() {
     window.location.replace('about:blank');
   }
 
+  function navigateTo(path: string) {
+    if (window.location.pathname !== path) {
+      window.history.pushState({}, '', path);
+    }
+    setCurrentPath(path);
+  }
+
   const setupError = getSupabaseSetupError();
 
   const cocktails = useMemo(() => rows.filter((row) => row.published), [rows]);
@@ -408,6 +453,75 @@ function App() {
     );
   }
 
+  if (currentPath === '/articles') {
+    return (
+      <main className='min-h-screen bg-[#121212] text-white'>
+        <div className='mx-auto flex w-full max-w-md flex-col px-5 pb-28 pt-6'>
+          <AppHeader
+            session={session}
+            showMenu={showMenu}
+            setShowMenu={setShowMenu}
+            onOpenArticles={() => {
+              setShowMenu(false);
+              navigateTo('/articles');
+            }}
+            onOpenInventory={() => {
+              setShowMenu(false);
+              setShowInventory(true);
+            }}
+            onOpenAbout={() => {
+              setShowMenu(false);
+              setShowAbout(true);
+            }}
+            onOpenDownloadApp={() => {
+              setShowMenu(false);
+              setShowDownloadApp(true);
+            }}
+            onSignOut={handleLogout}
+            onSignInWithGoogle={() => {
+              setShowMenu(false);
+              handleGoogleLogin();
+            }}
+          />
+
+          <ArticlesPage
+            articles={articles}
+            onOpenArticle={(article) => setSelectedArticle(article)}
+          />
+        </div>
+
+        <ArticleSheet
+          open={Boolean(selectedArticle)}
+          onClose={() => setSelectedArticle(null)}
+          article={selectedArticle}
+        />
+        <InventorySheet
+          open={showInventory}
+          onClose={() => setShowInventory(false)}
+          ingredients={catalogIngredients}
+          inventory={inventorySet}
+          onToggleIngredient={handleToggleIngredient}
+        />
+        <AboutSheet open={showAbout} onClose={() => setShowAbout(false)} />
+        <DownloadAppSheet
+          open={showDownloadApp}
+          onClose={() => setShowDownloadApp(false)}
+        />
+        <LoginSheet
+          open={showAuthForm}
+          onClose={() => setShowAuthForm(false)}
+          email={email}
+          onEmailChange={setEmail}
+          onSendMagicLink={handleSendMagicLink}
+          onContinueWithGoogle={handleGoogleLogin}
+          canSendMagicLink={Boolean(email.trim()) && !setupError}
+          setupError={setupError}
+          magicLinkSent={magicLinkSent}
+        />
+      </main>
+    );
+  }
+
   return (
     <main className='min-h-screen bg-[#121212] text-white'>
       {isBooting && (
@@ -428,6 +542,10 @@ function App() {
           session={session}
           showMenu={showMenu}
           setShowMenu={setShowMenu}
+          onOpenArticles={() => {
+            setShowMenu(false);
+            navigateTo('/articles');
+          }}
           onOpenInventory={() => {
             setShowMenu(false);
             setShowInventory(true);
