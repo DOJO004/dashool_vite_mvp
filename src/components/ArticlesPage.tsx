@@ -15,7 +15,7 @@ export default function ArticlesPage({
   return (
     <>
       <header className='mb-6'>
-        <h1 className='text-5xl italic leading-none tracking-tight text-[#d4a426]'>
+        <h1 className='logo-title text-[#d4a426]'>
           {t('articlesTitle')}
         </h1>
         <div className='mt-3 h-px w-16 bg-[#d4a426]/60' />
@@ -44,10 +44,10 @@ export default function ArticlesPage({
                 <div className='pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-black/10' />
 
                 <div className='absolute inset-x-0 bottom-0 p-4'>
-                  <h2 className='line-clamp-3 text-[34px] font-semibold leading-[1.02] text-white [font-family:Georgia,serif]'>
+                  <h2 className='card-title line-clamp-3 text-white'>
                     {article.title}
                   </h2>
-                  <p className='mt-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#d4a426]'>
+                  <p className='text-label mt-2 text-[#d4a426]'>
                     {(article.type || 'Article').toUpperCase()} ·{' '}
                     {(article.reading_time || '6 min read').toUpperCase()}
                   </p>

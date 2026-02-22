@@ -34,7 +34,7 @@ export default function AppHeader({
       <button
         type='button'
         onClick={onGoHome}
-        className='text-3xl font-semibold tracking-tight'>
+        className='logo-brand'>
         <span className='text-[#f4af25]'>D</span>
         <span className='text-white'>ashool</span>
       </button>

@@ -1,5 +1,48 @@
 @import 'tailwindcss';
 
+:root {
+  --font-ui:
+    'Inter', 'Taipei Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+}
+
+body {
+  font-family: var(--font-ui);
+  font-weight: 400;
+}
+
+.logo-title {
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: clamp(24px, 6vw, 32px);
+  line-height: 1;
+  letter-spacing: 0;
+}
+
+.logo-brand {
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: clamp(24px, 6vw, 32px);
+  line-height: 1;
+  letter-spacing: 0;
+}
+
+.card-title {
+  font-family: var(--font-ui);
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 1.25;
+  letter-spacing: 0.01em;
+}
+
+.text-label {
+  font-family: var(--font-ui);
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 1.1;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
 /* Use a custom clear button in UI to keep behavior consistent across platforms. */
 input[type='search']::-webkit-search-cancel-button {
   -webkit-appearance: none;

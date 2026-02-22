@@ -594,7 +594,7 @@ function App() {
           className={`fixed inset-0 z-[110] flex flex-col items-center justify-center bg-[#121212] transition-opacity duration-300 ${
             isBootFading ? 'opacity-0' : 'opacity-100'
           }`}>
-          <h1 className='text-5xl font-semibold tracking-tight'>
+          <h1 className='logo-brand'>
             <span className='text-[#f4af25]'>D</span>
             <span className='text-white'>ashool</span>
           </h1>
@@ -663,7 +663,7 @@ function App() {
           </p>
         )}
 
-        <p className='mb-3 text-xs font-semibold uppercase tracking-[0.25em] text-white/45'>
+        <p className='mb-3 text-label text-white/45'>
           {t('sectionExploreClassics')}
         </p>
 
@@ -681,12 +681,12 @@ function App() {
           <p className='text-white/70'>{t('noDataFound')}</p>
         )}
 
-        <section className='space-y-6'>
+        <section className='grid grid-cols-2 gap-2.5'>
           {loading &&
-            [0, 1, 2].map((item) => (
+            [0, 1, 2, 3].map((item) => (
               <article key={`skeleton-${item}`} className='animate-pulse'>
-                <div className='h-52 w-full rounded-3xl bg-white/10' />
-                <div className='mt-3 h-8 w-2/3 rounded-lg bg-white/10' />
+                <div className='aspect-[3/4] w-full rounded-[22px] bg-white/10' />
+                <div className='mt-2 h-5 w-2/3 rounded-lg bg-white/10' />
                 <p className='mt-2 text-xs text-white/40'>
                   {t('loadingCocktail')}
                 </p>
@@ -703,20 +703,23 @@ function App() {
                   type='button'
                   onClick={() => setSelectedCocktail(row)}
                   className='block w-full text-left'>
-                  <div className='relative overflow-hidden rounded-3xl border border-white/10 bg-[#121212]'>
+                  <div className='relative aspect-[3/4] overflow-hidden rounded-[22px] bg-[#121212]'>
                     {row.image_url ? (
                       <img
                         src={row.image_url}
                         alt={row.name}
-                        className='h-52 w-full object-cover object-[50%_32%]'
+                        className='h-full w-full object-cover object-[50%_32%]'
                         loading='lazy'
                       />
                     ) : (
-                      <div className='h-52 w-full bg-gradient-to-b from-[#1b1f27] to-[#0d1017]' />
+                      <div className='h-full w-full bg-gradient-to-b from-[#1b1f27] to-[#0d1017]' />
                     )}
-                    <div className='absolute inset-0 bg-gradient-to-t from-black/70 via-black/25 to-transparent' />
-                    <div className='absolute bottom-3 left-3 right-3'>
-                      <h2 className='text-3xl font-medium leading-none text-white'>
+                    <div
+                      className='absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[rgba(0,0,0,0.8)] to-transparent'
+                    />
+
+                    <div className='absolute bottom-2.5 left-2.5 right-2.5'>
+                      <h2 className='card-title line-clamp-2 text-white'>
                         {row.name}
                       </h2>
                     </div>
