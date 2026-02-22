@@ -4,6 +4,10 @@
     "type": "base_spirit"
   },
   {
+    "name": "Agave Syrup",
+    "type": "sweetener"
+  },
+  {
     "name": "Amaretto",
     "type": "liqueur"
   },
@@ -17,6 +21,10 @@
   },
   {
     "name": "Aperol",
+    "type": "liqueur"
+  },
+  {
+    "name": "Apricot Liqueur",
     "type": "liqueur"
   },
   {
@@ -128,6 +136,10 @@
     "type": "other"
   },
   {
+    "name": "Falernum",
+    "type": "liqueur"
+  },
+  {
     "name": "Gin",
     "type": "base_spirit"
   },
@@ -146,6 +158,10 @@
   {
     "name": "Green Chartreuse",
     "type": "liqueur"
+  },
+  {
+    "name": "Green Grapes",
+    "type": "fruit"
   },
   {
     "name": "Grenadine",
@@ -192,8 +208,16 @@
     "type": "garnish"
   },
   {
+    "name": "London Dry Gin",
+    "type": "base_spirit"
+  },
+  {
     "name": "Maraschino",
     "type": "liqueur"
+  },
+  {
+    "name": "Mezcal",
+    "type": "base_spirit"
   },
   {
     "name": "Mint Leaves",
@@ -242,6 +266,10 @@
   {
     "name": "Peychaud’s Bitters",
     "type": "bitters"
+  },
+  {
+    "name": "Pineapple",
+    "type": "fruit"
   },
   {
     "name": "Pineapple Juice",
@@ -314,5 +342,9 @@
   {
     "name": "White Rum",
     "type": "base_spirit"
+  },
+  {
+    "name": "Yellow Chartreuse",
+    "type": "liqueur"
   }
 ]

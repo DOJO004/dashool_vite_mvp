@@ -1962,5 +1962,447 @@
         "type": "ingredients"
       }
     ]
+  },
+  {
+    "name": "Trinidad Sour",
+    "prep_time": "3",
+    "strength": "Medium",
+    "note": "",
+    "method": "Shake",
+    "step": "[\"將安格式苦精、黑麥威士忌、檸檬汁與杏仁糖漿加入雪克杯。\",\"加入冰塊充分搖盪。\",\"過濾倒入冰鎮的 Coupe 杯中。\"]",
+    "image_url": "/notion-images/cocktails/Trinidad_Sour.png",
+    "glass_type": "Coupe",
+    "published": true,
+    "ingredients": [
+      {
+        "name": "Angostura Bitters",
+        "quantity": 45,
+        "unit": "ml",
+        "type": "base wine"
+      },
+      {
+        "name": "Lemon Juice",
+        "quantity": 15,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Orgeat Syrup",
+        "quantity": 15,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Rye Whisky",
+        "quantity": 15,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Lemon Twist",
+        "quantity": 1,
+        "unit": "piece",
+        "type": "garnish"
+      }
+    ]
+  },
+  {
+    "name": "Hotel Nacional Special",
+    "prep_time": "3",
+    "strength": "Medium",
+    "note": "",
+    "method": "Shake",
+    "step": "[\"將白蘭姆酒、鳳梨汁、萊姆汁與杏桃利口酒加入雪克杯。\",\"加入冰塊充分搖盪。\",\"過濾倒入冰鎮的 Coupe 杯中。\",\"以萊姆皮或鳳梨葉裝飾。\"]",
+    "image_url": "/notion-images/cocktails/Hotel_Nacional_Special.png",
+    "glass_type": "Coupe",
+    "published": true,
+    "ingredients": [
+      {
+        "name": "White Rum",
+        "quantity": 45,
+        "unit": "ml",
+        "type": "base wine"
+      },
+      {
+        "name": "Apricot Liqueur",
+        "quantity": 15,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Lime Juice",
+        "quantity": 15,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Pineapple Juice",
+        "quantity": 30,
+        "unit": "ml",
+        "type": "ingredients"
+      }
+    ]
+  },
+  {
+    "name": "Chartreuse Swizzle",
+    "prep_time": "4",
+    "strength": "Medium",
+    "note": "Swizzle 是一種調酒手法，指使用  swizzle stick（木製攪拌棒）在杯中快速來回搓轉，讓酒液降溫並產生細緻稀釋。\n現代在家操作時，也可以用 吧叉匙或長湯匙替代，只要掌握「快速搓轉」的動作即可。",
+    "method": "Swizzle",
+    "step": "[\"將綠色香甜酒、鳳梨汁、萊姆汁與糖漿加入杯中。\",\"加入碎冰。\",\"使用攪棒快速攪拌至冰鎮。\",\"補上碎冰並以薄荷裝飾。\"]",
+    "image_url": "/notion-images/cocktails/Chartreuse_Swizzle.png",
+    "glass_type": "Highball",
+    "published": true,
+    "ingredients": [
+      {
+        "name": "Green Chartreuse",
+        "quantity": 45,
+        "unit": "ml",
+        "type": "base wine"
+      },
+      {
+        "name": "Falernum",
+        "quantity": 15,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Lime Juice",
+        "quantity": 15,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Pineapple Juice",
+        "quantity": 30,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Mint Sprig",
+        "quantity": 1,
+        "unit": "one",
+        "type": "garnish"
+      },
+      {
+        "name": "Nutmeg",
+        "quantity": null,
+        "unit": "grated",
+        "type": "garnish"
+      }
+    ]
+  },
+  {
+    "name": "Queen's Park Swizzle",
+    "prep_time": "4",
+    "strength": "Medium",
+    "note": "Swizzle 是一種調酒手法，指使用 swizzle stick（木製攪拌棒）在杯中快速來回搓轉，讓酒液降溫並產生細緻稀釋。\n現代在家操作時，也可以用 吧叉匙或長湯匙替代，只要掌握「快速搓轉」的動作即可。",
+    "method": "Swizzle",
+    "step": "[\"將薄荷葉、萊姆汁與糖漿加入杯中。\",\"加入蘭姆酒與碎冰。\",\"使用攪棒快速旋轉攪拌至杯身結霜。\",\"滴上苦精並以薄荷枝裝飾。\"]",
+    "image_url": "/notion-images/cocktails/Queens_Park_Swizzle.png",
+    "glass_type": "Highball",
+    "published": true,
+    "ingredients": [
+      {
+        "name": "Dark Rum",
+        "quantity": 60,
+        "unit": "ml",
+        "type": "base wine"
+      },
+      {
+        "name": "Angostura Bitters",
+        "quantity": 2,
+        "unit": "dash",
+        "type": "ingredients"
+      },
+      {
+        "name": "Lime Juice",
+        "quantity": 22.5,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Simple Syrup",
+        "quantity": 15,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Mint Leaves",
+        "quantity": 8,
+        "unit": "leaves",
+        "type": "garnish"
+      }
+    ]
+  },
+  {
+    "name": "Monte Cassino",
+    "prep_time": "3",
+    "strength": "Medium",
+    "note": "",
+    "method": "Shake",
+    "step": "[\"將黑麥威士忌、黃香甜酒、檸檬汁與草本利口酒加入雪克杯。\",\"加入冰塊充分搖盪。\",\"過濾倒入冰鎮的 Coupe 杯中。\"]",
+    "image_url": "/notion-images/cocktails/Monte_Cassino.png",
+    "glass_type": "Coupe",
+    "published": true,
+    "ingredients": [
+      {
+        "name": "Rye Whisky",
+        "quantity": 22.5,
+        "unit": "ml",
+        "type": "base wine"
+      },
+      {
+        "name": "Bénédictine",
+        "quantity": 22.5,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Lemon Juice",
+        "quantity": 22.5,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Yellow Chartreuse",
+        "quantity": 22.5,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Lemon Twist",
+        "quantity": 1,
+        "unit": "piece",
+        "type": "garnish"
+      }
+    ]
+  },
+  {
+    "name": "Enzoni",
+    "prep_time": "3",
+    "strength": "Medium",
+    "note": "",
+    "method": "Shake",
+    "step": "[\"將綠葡萄與糖漿在雪克杯中輕壓。\",\"加入琴酒、金巴利與檸檬汁。\",\"加入冰塊充分搖盪。\",\"過濾倒入裝有冰塊的古典杯中。\"]",
+    "image_url": "/notion-images/cocktails/Enzoni.png",
+    "glass_type": "Rock",
+    "published": true,
+    "ingredients": [
+      {
+        "name": "London Dry Gin",
+        "quantity": 30,
+        "unit": "ml",
+        "type": "base wine"
+      },
+      {
+        "name": "Campari",
+        "quantity": 30,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Green Grapes",
+        "quantity": 5,
+        "unit": "piece",
+        "type": "ingredients"
+      },
+      {
+        "name": "Lemon Juice",
+        "quantity": 15,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Simple Syrup",
+        "quantity": 10,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Green Grapes",
+        "quantity": 1,
+        "unit": "piece",
+        "type": "garnish"
+      }
+    ]
+  },
+  {
+    "name": "Naked and Famous",
+    "prep_time": "3",
+    "strength": "Medium",
+    "note": "",
+    "method": "Shake",
+    "step": "[\"將梅茲卡爾、Aperol、黃香甜酒與萊姆汁等量加入雪克杯。\",\"加入冰塊搖盪均勻。\",\"過濾倒入冰鎮杯中。\"]",
+    "image_url": "/notion-images/cocktails/Naked_and_Famous.png",
+    "glass_type": "Coupe",
+    "published": true,
+    "ingredients": [
+      {
+        "name": "Mezcal",
+        "quantity": 22.5,
+        "unit": "ml",
+        "type": "base wine"
+      },
+      {
+        "name": "Aperol",
+        "quantity": 22.5,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Lime Juice",
+        "quantity": 22.5,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Yellow Chartreuse",
+        "quantity": 22.5,
+        "unit": "ml",
+        "type": "ingredients"
+      }
+    ]
+  },
+  {
+    "name": "Oaxaca Old Fashioned",
+    "prep_time": "3",
+    "strength": "Strong",
+    "note": "",
+    "method": "Stir",
+    "step": "[\"將龍舌蘭與梅茲卡爾加入攪拌杯。\",\"加入少量龍舌蘭糖漿與苦精。\",\"加入冰塊攪拌至冰鎮。\",\"過濾倒入裝有大冰塊的古典杯。\",\"以橙皮裝飾。\"]",
+    "image_url": "/notion-images/cocktails/Oaxaca_Old_Fashioned.png",
+    "glass_type": "Rock",
+    "published": true,
+    "ingredients": [
+      {
+        "name": "Tequila",
+        "quantity": 45,
+        "unit": "ml",
+        "type": "base wine"
+      },
+      {
+        "name": "Agave Syrup",
+        "quantity": 5,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Angostura Bitters",
+        "quantity": 2,
+        "unit": "drops",
+        "type": "ingredients"
+      },
+      {
+        "name": "Mezcal",
+        "quantity": 15,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Orange Peel",
+        "quantity": 1,
+        "unit": "piece",
+        "type": "garnish"
+      }
+    ]
+  },
+  {
+    "name": "Jungle Bird",
+    "prep_time": "3",
+    "strength": "Medium",
+    "note": "",
+    "method": "Shake",
+    "step": "[\"將黑蘭姆酒、金巴利、鳳梨汁、萊姆汁與糖漿加入雪克杯。\",\"加入冰塊搖盪均勻。\",\"過濾倒入裝有冰塊的杯中。\",\"以鳳梨片裝飾。\"]",
+    "image_url": "/notion-images/cocktails/Jungle_Bird.png",
+    "glass_type": "Rock",
+    "published": true,
+    "ingredients": [
+      {
+        "name": "Dark Rum",
+        "quantity": 45,
+        "unit": "ml",
+        "type": "base wine"
+      },
+      {
+        "name": "Campari",
+        "quantity": 22.5,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Lime Juice",
+        "quantity": 15,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Pineapple Juice",
+        "quantity": 45,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Simple Syrup",
+        "quantity": 15,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Pineapple",
+        "quantity": 1,
+        "unit": "piece",
+        "type": "garnish"
+      }
+    ]
+  },
+  {
+    "name": "Vieux Carré",
+    "prep_time": "3",
+    "strength": "Strong",
+    "note": "",
+    "method": "Stir",
+    "step": "[\"將黑麥威士忌、干邑、甜苦艾酒與草本利口酒加入攪拌杯。\",\"加入冰塊攪拌至冰鎮。\",\"過濾倒入裝有大冰塊的古典杯。\",\"以檸檬皮裝飾。\"]",
+    "image_url": "/notion-images/cocktails/Vieux_Carr.png",
+    "glass_type": "Rock",
+    "published": true,
+    "ingredients": [
+      {
+        "name": "Cognac Brandy",
+        "quantity": 30,
+        "unit": "ml",
+        "type": "base wine"
+      },
+      {
+        "name": "Rye Whisky",
+        "quantity": 30,
+        "unit": "ml",
+        "type": "base wine"
+      },
+      {
+        "name": "Angostura Bitters",
+        "quantity": 2,
+        "unit": "dash",
+        "type": "ingredients"
+      },
+      {
+        "name": "Bénédictine",
+        "quantity": 7.5,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Lemon Twist",
+        "quantity": 1,
+        "unit": "piece",
+        "type": "ingredients"
+      },
+      {
+        "name": "Peychaud’s Bitters",
+        "quantity": 2,
+        "unit": "dash",
+        "type": "ingredients"
+      }
+    ]
   }
 ]
