@@ -31,9 +31,9 @@ export default function ArticlesPage({
                 type='button'
                 onClick={() => onOpenArticle(article)}
                 className='group relative block w-full overflow-hidden rounded-2xl border border-white/10 bg-[#111] text-left'>
-                {article.title_image_url ? (
+                {article.cover ? (
                   <img
-                    src={article.title_image_url}
+                    src={article.cover}
                     alt={article.title}
                     className='h-40 w-full object-cover transition duration-300 group-hover:scale-[1.02]'
                     loading='lazy'
@@ -48,7 +48,7 @@ export default function ArticlesPage({
                     {article.title}
                   </h2>
                   <p className='text-label mt-2 text-[#d4a426]'>
-                    {(article.type || 'Article').toUpperCase()} ·{' '}
+                    {(article.category || 'Article').toUpperCase()} ·{' '}
                     {(article.reading_time || '6 min read').toUpperCase()}
                   </p>
                 </div>

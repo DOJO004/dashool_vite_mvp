@@ -22,9 +22,12 @@ export type ArticleBlock = {
 export type Article = {
   id: string;
   title: string;
-  title_image_url?: string | null;
+  cover?: string | null;
+  category?: string | null;
+  published?: boolean;
+  meta_title?: string | null;
+  meta_description?: string | null;
   slug?: string | null;
-  type?: string | null;
   reading_time?: string | null;
   content: ArticleBlock[] | string;
 };

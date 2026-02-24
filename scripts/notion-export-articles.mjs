@@ -137,8 +137,26 @@ function getStringFromProperty(property) {
   return '';
 }
 
-function getTypeFromProperties(properties = {}) {
-  const preferredKeys = ['type', 'Type', 'category', 'Category'];
+function getBooleanFromProperty(property) {
+  if (!property) return null;
+  if (property.type === 'checkbox') return Boolean(property.checkbox);
+  if (property.type === 'select') {
+    const value = (property.select?.name || '').trim().toLowerCase();
+    if (value === 'true' || value === 'yes' || value === 'published')
+      return true;
+    if (value === 'false' || value === 'no' || value === 'draft')
+      return false;
+  }
+  if (property.type === 'status') {
+    const value = (property.status?.name || '').trim().toLowerCase();
+    if (value === 'published') return true;
+    if (value === 'draft') return false;
+  }
+  return null;
+}
+
+function getCategoryFromProperties(properties = {}) {
+  const preferredKeys = ['category', 'Category'];
   for (const key of preferredKeys) {
     const value = getStringFromProperty(properties[key]);
     if (value) return value;
@@ -162,6 +180,29 @@ function getReadingTimeFromProperties(properties = {}) {
   return '';
 }
 
+function getMetaTitleFromProperties(properties = {}) {
+  const preferredKeys = ['meta_title', 'Meta Title', 'meta title', 'Meta title'];
+  for (const key of preferredKeys) {
+    const value = getStringFromProperty(properties[key]);
+    if (value) return value;
+  }
+  return '';
+}
+
+function getMetaDescriptionFromProperties(properties = {}) {
+  const preferredKeys = [
+    'meta_description',
+    'Meta Description',
+    'meta description',
+    'Meta description',
+  ];
+  for (const key of preferredKeys) {
+    const value = getStringFromProperty(properties[key]);
+    if (value) return value;
+  }
+  return '';
+}
+
 function getSlugFromProperties(properties = {}) {
   const preferredKeys = ['slug', 'Slug'];
   for (const key of preferredKeys) {
@@ -169,6 +210,15 @@ function getSlugFromProperties(properties = {}) {
     if (value) return value;
   }
   return '';
+}
+
+function getPublishedFromProperties(properties = {}) {
+  const preferredKeys = ['published', 'Published'];
+  for (const key of preferredKeys) {
+    const value = getBooleanFromProperty(properties[key]);
+    if (value !== null) return value;
+  }
+  return true;
 }
 
 async function queryAllPages(dataSourceId) {
@@ -409,9 +459,12 @@ async function main() {
     const properties = page.properties || {};
     const title = getTitleFromProperties(properties);
     const propContent = getContentFromProperties(properties);
-    const articleType = getTypeFromProperties(properties);
+    const category = getCategoryFromProperties(properties);
     const readingTime = getReadingTimeFromProperties(properties);
+    const metaTitle = getMetaTitleFromProperties(properties);
+    const metaDescription = getMetaDescriptionFromProperties(properties);
     const slug = getSlugFromProperties(properties);
+    const published = getPublishedFromProperties(properties);
     const blockTree = await fetchBlockTree(page.id);
     const blockText = await fetchPageContent(page.id);
     const titleImageUrl =
@@ -456,10 +509,13 @@ async function main() {
     articles.push({
       id: page.id,
       title: title || 'Untitled',
-      title_image_url: localTitleImageUrl,
+      cover: localTitleImageUrl,
+      category: category || null,
+      published,
       slug: slug || null,
-      type: articleType || null,
       reading_time: readingTime || null,
+      meta_title: metaTitle || title || 'Untitled',
+      meta_description: metaDescription || propContent || blockText || '',
       content,
     });
   }

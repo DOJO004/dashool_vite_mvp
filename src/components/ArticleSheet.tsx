@@ -8,6 +8,46 @@ type ArticleSheetProps = {
   article: Article | null;
 };
 
+function normalizePath(path: string): string {
+  const trimmed = String(path || '').trim();
+  if (!trimmed) return '/';
+  const withoutQuery = trimmed.split(/[?#]/)[0] || '';
+  const withLeadingSlash = withoutQuery.startsWith('/')
+    ? withoutQuery
+    : `/${withoutQuery}`;
+  const collapsed = withLeadingSlash.replace(/\/{2,}/g, '/');
+  return collapsed.length > 1 ? collapsed.replace(/\/+$/, '') : collapsed;
+}
+
+function buildArticlePathFromValue(value: string): string | null {
+  const trimmed = String(value || '').trim();
+  if (!trimmed) return null;
+
+  const withoutOrigin = trimmed.replace(/^https?:\/\/[^/]+/i, '');
+  const normalized = normalizePath(withoutOrigin);
+  const segments = normalized
+    .split('/')
+    .filter(Boolean)
+    .map((segment) => {
+      try {
+        return encodeURIComponent(decodeURIComponent(segment));
+      } catch {
+        return encodeURIComponent(segment);
+      }
+    });
+
+  if (segments.length === 0) return null;
+  return `/${segments.join('/')}`;
+}
+
+function getArticlePath(article: Article): string {
+  const slugPath = buildArticlePathFromValue((article.slug || '').trim());
+  if (slugPath) return slugPath;
+
+  const fallbackSlug = article.id.replace(/-/g, '') || article.id;
+  return buildArticlePathFromValue(fallbackSlug) || '/articles';
+}
+
 export default function ArticleSheet({
   open,
   onClose,
@@ -109,7 +149,8 @@ export default function ArticleSheet({
       if (block.type === 'bulleted_list_item') {
         return (
           <p key={key} className='text-sm leading-relaxed text-white/78'>
-            • {text}
+            <span className='mr-1 text-[#d4a426]'>•</span>
+            {text}
           </p>
         );
       }
@@ -173,15 +214,9 @@ export default function ArticleSheet({
     return <div className='space-y-2'>{renderBlocks(content)}</div>;
   }
 
-  function getSharePath(value: Article) {
-    const slug =
-      (value.slug || '').trim() || value.id.replace(/-/g, '') || value.id;
-    return `/articles/${encodeURIComponent(slug)}`;
-  }
-
   async function handleShare() {
     if (!article) return;
-    const shareUrl = `${window.location.origin}${getSharePath(article)}`;
+    const shareUrl = `${window.location.origin}${getArticlePath(article)}`;
     const shareData = {
       title: article.title,
       text: article.title,
@@ -232,10 +267,7 @@ export default function ArticleSheet({
         </div>
 
         <div className='px-5 pb-10 pt-2'>
-          <header className='mb-5 flex items-center justify-between'>
-            <h2 className='text-xl font-semibold text-white'>
-              {article?.title || t('articlesTitle')}
-            </h2>
+          <header className='mb-5 flex items-center justify-end'>
             <div className='flex items-center gap-2'>
               <button
                 type='button'
@@ -290,8 +322,30 @@ export default function ArticleSheet({
           {!article ? (
             <p className='text-sm text-white/60'>{t('articlesEmpty')}</p>
           ) : (
-            <article className='rounded-2xl border border-white/10 bg-white/[0.03] p-4'>
-              <div className='mt-2'>{renderContent(article.content)}</div>
+            <article className='space-y-4'>
+              <div className='text-[11px] font-semibold uppercase tracking-[0.14em] text-[#d4a426]'>
+                {(article.category || 'Article').toUpperCase()} ·{' '}
+                {(article.reading_time || '6 min read').toUpperCase()}
+              </div>
+
+              <h2 className='text-[31px] leading-tight font-semibold text-white'>
+                {article.title}
+              </h2>
+
+              {article.cover ? (
+                <figure className='overflow-hidden rounded-2xl border border-white/10 bg-white/5'>
+                  <img
+                    src={article.cover}
+                    alt={article.title}
+                    className='h-52 w-full object-cover'
+                    loading='lazy'
+                  />
+                </figure>
+              ) : null}
+
+              <div className='rounded-2xl border border-white/10 bg-white/[0.03] p-4'>
+                <div className='mt-1'>{renderContent(article.content)}</div>
+              </div>
             </article>
           )}
         </div>

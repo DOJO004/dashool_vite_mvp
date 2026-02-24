@@ -1,15 +1,78 @@
 [
   {
-    "id": "30edcb91-e7c5-80bd-ae4a-f5f5b163f8e7",
-    "title": "冰塊決定一杯調酒的 50%",
-    "title_image_url": "/notion-images/articles/30edcb91e7c580bdae4af5f5b163f8e7_cover.png",
-    "slug": "ice-and-cocktail-quality",
-    "type": "Technique",
-    "reading_time": "7",
+    "id": "311dcb91-e7c5-8009-9abc-daac7745c490",
+    "title": "Whiskey Sour 比例",
+    "cover": null,
+    "category": null,
+    "published": false,
+    "slug": null,
+    "reading_time": null,
+    "meta_title": "Whiskey Sour 比例",
+    "meta_description": "",
+    "content": []
+  },
+  {
+    "id": "311dcb91-e7c5-800f-845f-c5734f2bea07",
+    "title": "新手調酒比例",
+    "cover": null,
+    "category": null,
+    "published": false,
+    "slug": null,
+    "reading_time": null,
+    "meta_title": "新手調酒比例",
+    "meta_description": "",
+    "content": []
+  },
+  {
+    "id": "311dcb91-e7c5-8010-b1cd-fe3b0d603996",
+    "title": "Margarita 比例",
+    "cover": null,
+    "category": null,
+    "published": false,
+    "slug": null,
+    "reading_time": null,
+    "meta_title": "Margarita 比例",
+    "meta_description": "",
+    "content": []
+  },
+  {
+    "id": "311dcb91-e7c5-804a-bb13-f22f6bf373b8",
+    "title": "不苦的調酒",
+    "cover": null,
+    "category": null,
+    "published": false,
+    "slug": null,
+    "reading_time": null,
+    "meta_title": "不苦的調酒",
+    "meta_description": "",
+    "content": []
+  },
+  {
+    "id": "311dcb91-e7c5-807f-b438-ece5cb69f6f1",
+    "title": "Gin Tonic 比例",
+    "cover": null,
+    "category": null,
+    "published": false,
+    "slug": null,
+    "reading_time": null,
+    "meta_title": "Gin Tonic 比例",
+    "meta_description": "",
+    "content": []
+  },
+  {
+    "id": "311dcb91-e7c5-808a-9826-ce89e50ac89c",
+    "title": "冰塊決定一杯調酒的 50%？為什麼你在家做的酒總是差一點",
+    "cover": "/notion-images/articles/311dcb91e7c5808a9826ce89e50ac89c_cover.png",
+    "category": "Cocktail Structure",
+    "published": true,
+    "slug": "/structure/cocktail-ice-guide",
+    "reading_time": "5 min",
+    "meta_title": "調酒冰塊指南：為什麼冰塊會影響融水與風味",
+    "meta_description": "為什麼專業酒吧的酒比較順？關鍵在冰塊。本篇解析家用冰塊與透明大冰塊的差別、融化速度與稀釋控制，教你在家做出更穩定的調酒風味。",
     "content": [
       {
-        "id": "30edcb91-e7c5-8099-9874-ebd709bb8c26",
-        "type": "heading_1",
+        "id": "311dcb91-e7c5-80f3-9de4-fc9b8097540c",
+        "type": "heading_3",
         "has_children": false,
         "data": {
           "rich_text": [
@@ -17,7 +80,7 @@
               "plain_text": "為什麼你在家做的酒，總是差一點？",
               "href": null,
               "annotations": {
-                "bold": false,
+                "bold": true,
                 "italic": false,
                 "strikethrough": false,
                 "underline": false,
@@ -33,7 +96,7 @@
         "children": []
       },
       {
-        "id": "30edcb91-e7c5-80a5-8664-e68474d89645",
+        "id": "311dcb91-e7c5-805e-8369-c1ed013e4fd8",
         "type": "paragraph",
         "has_children": false,
         "data": {
@@ -58,13 +121,13 @@
         "children": []
       },
       {
-        "id": "30edcb91-e7c5-80a5-8bf8-c560fd794f83",
+        "id": "311dcb91-e7c5-80ff-9bb9-c94d0242a23f",
         "type": "paragraph",
         "has_children": false,
         "data": {
           "rich_text": [
             {
-              "plain_text": "我也是。",
+              "plain_text": "我也是這樣。\n",
               "href": null,
               "annotations": {
                 "bold": false,
@@ -83,25 +146,13 @@
         "children": []
       },
       {
-        "id": "30edcb91-e7c5-8063-943e-c85928232814",
-        "type": "paragraph",
-        "has_children": false,
-        "data": {
-          "rich_text": [],
-          "color": "default",
-          "checked": null,
-          "language": null
-        },
-        "children": []
-      },
-      {
-        "id": "30edcb91-e7c5-803c-9f1b-c10418874e01",
+        "id": "311dcb91-e7c5-8033-b35b-cb1ccc225d8f",
         "type": "paragraph",
         "has_children": false,
         "data": {
           "rich_text": [
             {
-              "plain_text": "但很少有人會注意到一件事：",
+              "plain_text": "但很少有人會注意到一件事：\n你有沒有想過——",
               "href": null,
               "annotations": {
                 "bold": false,
@@ -120,7 +171,7 @@
         "children": []
       },
       {
-        "id": "30edcb91-e7c5-806d-a6e0-e6721d37a08f",
+        "id": "311dcb91-e7c5-804b-a7fa-d6fcb1334137",
         "type": "paragraph",
         "has_children": false,
         "data": {
@@ -145,7 +196,7 @@
         "children": []
       },
       {
-        "id": "30edcb91-e7c5-8004-a36a-c732871b7b94",
+        "id": "311dcb91-e7c5-803a-830a-c2cdbfa71e3c",
         "type": "paragraph",
         "has_children": false,
         "data": {
@@ -157,7 +208,7 @@
         "children": []
       },
       {
-        "id": "30edcb91-e7c5-809a-85b2-f8455a7388ee",
+        "id": "311dcb91-e7c5-80f3-b6c4-dd6c4869521c",
         "type": "paragraph",
         "has_children": false,
         "data": {
@@ -182,7 +233,7 @@
         "children": []
       },
       {
-        "id": "30edcb91-e7c5-80be-87a5-d7aa76280686",
+        "id": "311dcb91-e7c5-80e6-8b67-ee77dd415c29",
         "type": "paragraph",
         "has_children": false,
         "data": {
@@ -194,7 +245,7 @@
         "children": []
       },
       {
-        "id": "30edcb91-e7c5-8092-bbc5-c4bea6874a9d",
+        "id": "311dcb91-e7c5-8000-abf4-c6ec0faf5e80",
         "type": "paragraph",
         "has_children": false,
         "data": {
@@ -219,7 +270,7 @@
         "children": []
       },
       {
-        "id": "30edcb91-e7c5-806e-816e-c4349060128a",
+        "id": "311dcb91-e7c5-8019-9dd5-dd46ee8486f6",
         "type": "paragraph",
         "has_children": false,
         "data": {
@@ -244,19 +295,7 @@
         "children": []
       },
       {
-        "id": "30edcb91-e7c5-80b9-88d7-edd8c0f3b472",
-        "type": "paragraph",
-        "has_children": false,
-        "data": {
-          "rich_text": [],
-          "color": "default",
-          "checked": null,
-          "language": null
-        },
-        "children": []
-      },
-      {
-        "id": "30edcb91-e7c5-8074-94bd-fed59a2626d2",
+        "id": "311dcb91-e7c5-80fb-aeaa-ecda60340d54",
         "type": "paragraph",
         "has_children": false,
         "data": {
@@ -281,7 +320,7 @@
         "children": []
       },
       {
-        "id": "30edcb91-e7c5-80a6-9a48-c6b9ba9224fa",
+        "id": "311dcb91-e7c5-8001-88b6-f9076f29663c",
         "type": "divider",
         "has_children": false,
         "data": {
@@ -293,8 +332,8 @@
         "children": []
       },
       {
-        "id": "30edcb91-e7c5-80f4-8ef1-c8343d5f2960",
-        "type": "heading_2",
+        "id": "311dcb91-e7c5-8093-b3ad-cd4fca7547ec",
+        "type": "heading_3",
         "has_children": false,
         "data": {
           "rich_text": [
@@ -302,7 +341,7 @@
               "plain_text": "家用冰塊 vs 專業酒吧冰塊",
               "href": null,
               "annotations": {
-                "bold": false,
+                "bold": true,
                 "italic": false,
                 "strikethrough": false,
                 "underline": false,
@@ -318,7 +357,7 @@
         "children": []
       },
       {
-        "id": "30edcb91-e7c5-8073-8f7c-f26348684ffe",
+        "id": "311dcb91-e7c5-80c5-8ddd-fc1d0909775a",
         "type": "heading_3",
         "has_children": false,
         "data": {
@@ -327,7 +366,7 @@
               "plain_text": "家用冰塊",
               "href": null,
               "annotations": {
-                "bold": false,
+                "bold": true,
                 "italic": false,
                 "strikethrough": false,
                 "underline": false,
@@ -343,13 +382,13 @@
         "children": []
       },
       {
-        "id": "30edcb91-e7c5-80f1-b1c2-cff4c4c0477d",
+        "id": "311dcb91-e7c5-80c6-b6e9-d3a47a70b667",
         "type": "image",
         "has_children": false,
         "data": {
           "image": {
             "type": "file",
-            "url": "/notion-images/articles/30edcb91e7c580bdae4af5f5b163f8e7_image1.png"
+            "url": "/notion-images/articles/311dcb91e7c5808a9826ce89e50ac89c_image1.png"
           },
           "caption": [],
           "rich_text": []
@@ -357,7 +396,7 @@
         "children": []
       },
       {
-        "id": "30edcb91-e7c5-80fc-a3f4-f112bb039d21",
+        "id": "311dcb91-e7c5-8018-b116-ca483923f608",
         "type": "paragraph",
         "has_children": false,
         "data": {
@@ -382,7 +421,7 @@
         "children": []
       },
       {
-        "id": "30edcb91-e7c5-80c6-b438-f3834496be95",
+        "id": "311dcb91-e7c5-809e-a639-e9f91cfab3e9",
         "type": "paragraph",
         "has_children": false,
         "data": {
@@ -407,25 +446,13 @@
         "children": []
       },
       {
-        "id": "30edcb91-e7c5-8043-93b9-dc534b9d5395",
-        "type": "paragraph",
-        "has_children": false,
-        "data": {
-          "rich_text": [],
-          "color": "default",
-          "checked": null,
-          "language": null
-        },
-        "children": []
-      },
-      {
-        "id": "30edcb91-e7c5-80cd-92d8-f397e647f846",
+        "id": "311dcb91-e7c5-80b7-90ad-f0568749c637",
         "type": "paragraph",
         "has_children": false,
         "data": {
           "rich_text": [
             {
-              "plain_text": "因為水裡的空氣和雜質被凍在裡面。",
+              "plain_text": "因為水裡的空氣與礦物質，在結冰過程中被困在冰體內。",
               "href": null,
               "annotations": {
                 "bold": false,
@@ -444,19 +471,7 @@
         "children": []
       },
       {
-        "id": "30edcb91-e7c5-80a2-bd64-fce86ade6166",
-        "type": "paragraph",
-        "has_children": false,
-        "data": {
-          "rich_text": [],
-          "color": "default",
-          "checked": null,
-          "language": null
-        },
-        "children": []
-      },
-      {
-        "id": "30edcb91-e7c5-8091-860c-d88cab6eb3d6",
+        "id": "311dcb91-e7c5-8098-b8a3-ddc27f8ac0c6",
         "type": "paragraph",
         "has_children": false,
         "data": {
@@ -481,7 +496,7 @@
         "children": []
       },
       {
-        "id": "30edcb91-e7c5-8084-a985-d21c3b6b2b7f",
+        "id": "311dcb91-e7c5-8038-ac1e-f6ad9c81653a",
         "type": "paragraph",
         "has_children": false,
         "data": {
@@ -506,13 +521,63 @@
         "children": []
       },
       {
-        "id": "30edcb91-e7c5-8060-bbcc-f64b74ec5527",
+        "id": "311dcb91-e7c5-8005-a493-c40048d39f40",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "一般冷凍庫的結冰方式是「四周往中心凍結」。",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "311dcb91-e7c5-80d1-95fa-e2a900029d32",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "當水逐漸結冰時，\n原本溶解在水裡的空氣與雜質會被擠到中央。",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "311dcb91-e7c5-80e5-b5f1-cf0dc708bbb8",
         "type": "image",
         "has_children": false,
         "data": {
           "image": {
             "type": "file",
-            "url": "/notion-images/articles/30edcb91e7c580bdae4af5f5b163f8e7_image2.png"
+            "url": "/notion-images/articles/311dcb91e7c5808a9826ce89e50ac89c_image2.png"
           },
           "caption": [],
           "rich_text": []
@@ -520,13 +585,13 @@
         "children": []
       },
       {
-        "id": "30edcb91-e7c5-803c-9f07-eb95240b0b3e",
+        "id": "311dcb91-e7c5-8033-a0a7-ff65d24cdbd4",
         "type": "paragraph",
         "has_children": false,
         "data": {
           "rich_text": [
             {
-              "plain_text": "於是你看到的，是一塊白白的核心。",
+              "plain_text": "於是你看到的，就是一塊白白的核心。",
               "href": null,
               "annotations": {
                 "bold": false,
@@ -545,25 +610,13 @@
         "children": []
       },
       {
-        "id": "30edcb91-e7c5-8069-bca9-f195bf15ff57",
-        "type": "paragraph",
-        "has_children": false,
-        "data": {
-          "rich_text": [],
-          "color": "default",
-          "checked": null,
-          "language": null
-        },
-        "children": []
-      },
-      {
-        "id": "30edcb91-e7c5-80e9-b9c7-fd55c1131e8d",
+        "id": "311dcb91-e7c5-8028-b4ff-ced267af90a8",
         "type": "paragraph",
         "has_children": false,
         "data": {
           "rich_text": [
             {
-              "plain_text": "這種冰塊結構鬆散、融化得快。",
+              "plain_text": "這種冰塊結構鬆散、密度較低，融化得更快。",
               "href": null,
               "annotations": {
                 "bold": false,
@@ -582,7 +635,7 @@
         "children": []
       },
       {
-        "id": "30edcb91-e7c5-807d-8e5e-cf624a110d2c",
+        "id": "311dcb91-e7c5-80d7-b047-cd0f63ec8ba7",
         "type": "paragraph",
         "has_children": false,
         "data": {
@@ -607,19 +660,7 @@
         "children": []
       },
       {
-        "id": "30edcb91-e7c5-803c-a895-d11ebdc2bdfd",
-        "type": "paragraph",
-        "has_children": false,
-        "data": {
-          "rich_text": [],
-          "color": "default",
-          "checked": null,
-          "language": null
-        },
-        "children": []
-      },
-      {
-        "id": "30edcb91-e7c5-80b3-8d19-fcdc16f4a981",
+        "id": "311dcb91-e7c5-80ab-a23d-fba3629bdc5d",
         "type": "paragraph",
         "has_children": false,
         "data": {
@@ -644,13 +685,13 @@
         "children": []
       },
       {
-        "id": "30edcb91-e7c5-804a-941f-c22224ebf996",
+        "id": "311dcb91-e7c5-80d0-ab3e-f575d159770b",
         "type": "paragraph",
         "has_children": false,
         "data": {
           "rich_text": [
             {
-              "plain_text": "其實是冰塊已經悄悄稀釋了整杯酒。",
+              "plain_text": "其實，是冰塊正在加速稀釋整杯酒。",
               "href": null,
               "annotations": {
                 "bold": false,
@@ -669,7 +710,7 @@
         "children": []
       },
       {
-        "id": "30edcb91-e7c5-80cc-a400-eda940a2b832",
+        "id": "311dcb91-e7c5-8057-a46b-d4ceabe65c05",
         "type": "divider",
         "has_children": false,
         "data": {
@@ -681,7 +722,7 @@
         "children": []
       },
       {
-        "id": "30edcb91-e7c5-80a3-ab97-d0c72405cac7",
+        "id": "311dcb91-e7c5-8035-b6e9-cffb89f3afd0",
         "type": "heading_3",
         "has_children": false,
         "data": {
@@ -690,7 +731,7 @@
               "plain_text": "專業酒吧的冰塊",
               "href": null,
               "annotations": {
-                "bold": false,
+                "bold": true,
                 "italic": false,
                 "strikethrough": false,
                 "underline": false,
@@ -706,13 +747,13 @@
         "children": []
       },
       {
-        "id": "30edcb91-e7c5-8076-907b-ea5d774b9373",
+        "id": "311dcb91-e7c5-808c-b88c-fbcc3dd58c7b",
         "type": "image",
         "has_children": false,
         "data": {
           "image": {
             "type": "file",
-            "url": "/notion-images/articles/30edcb91e7c580bdae4af5f5b163f8e7_image3.png"
+            "url": "/notion-images/articles/311dcb91e7c5808a9826ce89e50ac89c_image3.png"
           },
           "caption": [],
           "rich_text": []
@@ -720,7 +761,7 @@
         "children": []
       },
       {
-        "id": "30edcb91-e7c5-80c2-89b8-eff5dbbfedd2",
+        "id": "311dcb91-e7c5-8068-adae-f871dee1f453",
         "type": "paragraph",
         "has_children": false,
         "data": {
@@ -745,7 +786,7 @@
         "children": []
       },
       {
-        "id": "30edcb91-e7c5-80ef-b149-d6b412eade2e",
+        "id": "311dcb91-e7c5-80e0-9336-cdcd6e911665",
         "type": "paragraph",
         "has_children": false,
         "data": {
@@ -770,19 +811,7 @@
         "children": []
       },
       {
-        "id": "30edcb91-e7c5-8052-996d-c5081eaf3472",
-        "type": "paragraph",
-        "has_children": false,
-        "data": {
-          "rich_text": [],
-          "color": "default",
-          "checked": null,
-          "language": null
-        },
-        "children": []
-      },
-      {
-        "id": "30edcb91-e7c5-8032-8149-c437cc4d74b6",
+        "id": "311dcb91-e7c5-80f1-8ead-f90d40b2bb4d",
         "type": "paragraph",
         "has_children": false,
         "data": {
@@ -807,7 +836,7 @@
         "children": []
       },
       {
-        "id": "30edcb91-e7c5-80c0-aac3-d1649204254e",
+        "id": "311dcb91-e7c5-80c6-96bb-cfdb2832eec3",
         "type": "bulleted_list_item",
         "has_children": false,
         "data": {
@@ -832,7 +861,7 @@
         "children": []
       },
       {
-        "id": "30edcb91-e7c5-80b1-8d5e-d1c3594f8471",
+        "id": "311dcb91-e7c5-80af-85ff-d6c83642e95a",
         "type": "bulleted_list_item",
         "has_children": false,
         "data": {
@@ -857,7 +886,7 @@
         "children": []
       },
       {
-        "id": "30edcb91-e7c5-8022-ba31-ec0d67f3c1f5",
+        "id": "311dcb91-e7c5-80e7-9d41-fe5a53f6a203",
         "type": "bulleted_list_item",
         "has_children": false,
         "data": {
@@ -882,7 +911,7 @@
         "children": []
       },
       {
-        "id": "30edcb91-e7c5-8087-8b27-d1db935a52c0",
+        "id": "311dcb91-e7c5-804d-918c-edc062f13e4e",
         "type": "paragraph",
         "has_children": false,
         "data": {
@@ -907,19 +936,7 @@
         "children": []
       },
       {
-        "id": "30edcb91-e7c5-8061-8702-dc48e2835ac7",
-        "type": "paragraph",
-        "has_children": false,
-        "data": {
-          "rich_text": [],
-          "color": "default",
-          "checked": null,
-          "language": null
-        },
-        "children": []
-      },
-      {
-        "id": "30edcb91-e7c5-8066-a826-d7da38be059f",
+        "id": "311dcb91-e7c5-8000-97d5-d894a886f21f",
         "type": "paragraph",
         "has_children": false,
         "data": {
@@ -944,7 +961,7 @@
         "children": []
       },
       {
-        "id": "30edcb91-e7c5-80a7-ac60-e2a7d1ad060b",
+        "id": "311dcb91-e7c5-80e8-a87e-e80fee287bde",
         "type": "paragraph",
         "has_children": false,
         "data": {
@@ -969,7 +986,7 @@
         "children": []
       },
       {
-        "id": "30edcb91-e7c5-808d-bbb2-e7374f48609b",
+        "id": "311dcb91-e7c5-803e-bb5b-c7031e7ed508",
         "type": "divider",
         "has_children": false,
         "data": {
@@ -981,8 +998,8 @@
         "children": []
       },
       {
-        "id": "30edcb91-e7c5-8047-ba83-dda961777bf4",
-        "type": "heading_2",
+        "id": "311dcb91-e7c5-80df-b053-dba6122e4ab3",
+        "type": "heading_3",
         "has_children": false,
         "data": {
           "rich_text": [
@@ -990,7 +1007,7 @@
               "plain_text": "在家可以怎麼做？",
               "href": null,
               "annotations": {
-                "bold": false,
+                "bold": true,
                 "italic": false,
                 "strikethrough": false,
                 "underline": false,
@@ -1006,7 +1023,7 @@
         "children": []
       },
       {
-        "id": "30edcb91-e7c5-8085-8ffd-dc538f04b2c6",
+        "id": "311dcb91-e7c5-8008-bb81-f4b51707a9e2",
         "type": "paragraph",
         "has_children": false,
         "data": {
@@ -1031,7 +1048,7 @@
         "children": []
       },
       {
-        "id": "30edcb91-e7c5-8009-afd9-c88f80991113",
+        "id": "311dcb91-e7c5-8090-85bd-c9e4faa9de4e",
         "type": "paragraph",
         "has_children": false,
         "data": {
@@ -1056,19 +1073,7 @@
         "children": []
       },
       {
-        "id": "30edcb91-e7c5-80f1-917d-e372c42aead5",
-        "type": "paragraph",
-        "has_children": false,
-        "data": {
-          "rich_text": [],
-          "color": "default",
-          "checked": null,
-          "language": null
-        },
-        "children": []
-      },
-      {
-        "id": "30edcb91-e7c5-8060-a71c-e5922bc4e059",
+        "id": "311dcb91-e7c5-8018-97e1-ec956a9f2dbf",
         "type": "paragraph",
         "has_children": false,
         "data": {
@@ -1093,13 +1098,13 @@
         "children": []
       },
       {
-        "id": "30edcb91-e7c5-80b3-b6de-faa383d97676",
+        "id": "311dcb91-e7c5-8075-9887-f3229ac73746",
         "type": "image",
         "has_children": false,
         "data": {
           "image": {
             "type": "file",
-            "url": "/notion-images/articles/30edcb91e7c580bdae4af5f5b163f8e7_image4.png"
+            "url": "/notion-images/articles/311dcb91e7c5808a9826ce89e50ac89c_image4.png"
           },
           "caption": [],
           "rich_text": []
@@ -1107,7 +1112,7 @@
         "children": []
       },
       {
-        "id": "30edcb91-e7c5-80ad-a233-eb3b8a354c98",
+        "id": "311dcb91-e7c5-809e-9aab-cd42805a4c1c",
         "type": "paragraph",
         "has_children": false,
         "data": {
@@ -1132,19 +1137,7 @@
         "children": []
       },
       {
-        "id": "30edcb91-e7c5-806a-bcac-e4a7cbce33e1",
-        "type": "paragraph",
-        "has_children": false,
-        "data": {
-          "rich_text": [],
-          "color": "default",
-          "checked": null,
-          "language": null
-        },
-        "children": []
-      },
-      {
-        "id": "30edcb91-e7c5-80b9-b683-f826ccd23036",
+        "id": "311dcb91-e7c5-80d7-b5d0-d49d5d7ccfe0",
         "type": "paragraph",
         "has_children": false,
         "data": {
@@ -1169,7 +1162,7 @@
         "children": []
       },
       {
-        "id": "30edcb91-e7c5-8060-b9dd-c3f2a856993a",
+        "id": "311dcb91-e7c5-80a5-b44f-f106b48c5b4c",
         "type": "paragraph",
         "has_children": false,
         "data": {
@@ -1194,9 +1187,9 @@
         "children": []
       },
       {
-        "id": "30edcb91-e7c5-804d-ada5-e60d91c15cce",
+        "id": "311dcb91-e7c5-80da-ae4a-e6dc5acaca0e",
         "type": "bulleted_list_item",
-        "has_children": false,
+        "has_children": true,
         "data": {
           "rich_text": [
             {
@@ -1216,24 +1209,25 @@
           "checked": null,
           "language": null
         },
-        "children": []
+        "children": [
+          {
+            "id": "311dcb91-e7c5-8073-ab33-ef5891fa8578",
+            "type": "image",
+            "has_children": false,
+            "data": {
+              "image": {
+                "type": "file",
+                "url": "/notion-images/articles/311dcb91e7c5808a9826ce89e50ac89c_image5.png"
+              },
+              "caption": [],
+              "rich_text": []
+            },
+            "children": []
+          }
+        ]
       },
       {
-        "id": "30edcb91-e7c5-8079-854c-f79c5434c672",
-        "type": "image",
-        "has_children": false,
-        "data": {
-          "image": {
-            "type": "file",
-            "url": "/notion-images/articles/30edcb91e7c580bdae4af5f5b163f8e7_image5.png"
-          },
-          "caption": [],
-          "rich_text": []
-        },
-        "children": []
-      },
-      {
-        "id": "30edcb91-e7c5-8007-9438-d98c3581837f",
+        "id": "311dcb91-e7c5-8053-aa42-e421e1750782",
         "type": "paragraph",
         "has_children": false,
         "data": {
@@ -1258,13 +1252,13 @@
         "children": []
       },
       {
-        "id": "30edcb91-e7c5-805e-9bba-dc0cb872b0ec",
+        "id": "311dcb91-e7c5-80b4-9c36-d64c7dd5b7ad",
         "type": "paragraph",
         "has_children": false,
         "data": {
           "rich_text": [
             {
-              "plain_text": "前提是你的冷凍庫放得下。（蝦皮有賣小一點的）",
+              "plain_text": "前提是你的冷凍庫放得下（蝦皮有賣小一點的）。",
               "href": null,
               "annotations": {
                 "bold": false,
@@ -1283,7 +1277,7 @@
         "children": []
       },
       {
-        "id": "30edcb91-e7c5-8077-8e6f-c1caab863343",
+        "id": "311dcb91-e7c5-80bd-b0c9-f5340110eb3e",
         "type": "paragraph",
         "has_children": false,
         "data": {
@@ -1295,13 +1289,13 @@
         "children": []
       },
       {
-        "id": "30edcb91-e7c5-8047-9c1d-c577c8137434",
+        "id": "311dcb91-e7c5-80f8-958c-e7a541c8e751",
         "type": "paragraph",
         "has_children": false,
         "data": {
           "rich_text": [
             {
-              "plain_text": "裝七分滿的過濾水，",
+              "plain_text": "倒入七分滿的過濾水，",
               "href": null,
               "annotations": {
                 "bold": false,
@@ -1320,7 +1314,7 @@
         "children": []
       },
       {
-        "id": "30edcb91-e7c5-80eb-8bbd-f063afd74a60",
+        "id": "311dcb91-e7c5-806c-91a7-f7e14f231632",
         "type": "paragraph",
         "has_children": false,
         "data": {
@@ -1345,13 +1339,13 @@
         "children": []
       },
       {
-        "id": "30edcb91-e7c5-80f3-bf7c-e9953368a62f",
+        "id": "311dcb91-e7c5-806a-b66e-ebad64e5a913",
         "type": "paragraph",
         "has_children": false,
         "data": {
           "rich_text": [
             {
-              "plain_text": "放進冷凍庫約 48 小時。（上蓋記得拿掉）",
+              "plain_text": "放進冷凍庫約 48 小時（上蓋記得拿掉）。",
               "href": null,
               "annotations": {
                 "bold": false,
@@ -1370,7 +1364,7 @@
         "children": []
       },
       {
-        "id": "30edcb91-e7c5-8005-8c05-d89753dd6522",
+        "id": "311dcb91-e7c5-8080-b13c-e791efee90dc",
         "type": "paragraph",
         "has_children": false,
         "data": {
@@ -1382,7 +1376,7 @@
         "children": []
       },
       {
-        "id": "30edcb91-e7c5-8060-a257-e34c00de29c8",
+        "id": "311dcb91-e7c5-80ec-a8a0-eb2143a51f78",
         "type": "paragraph",
         "has_children": false,
         "data": {
@@ -1407,7 +1401,7 @@
         "children": []
       },
       {
-        "id": "30edcb91-e7c5-8024-879f-df9820854ff4",
+        "id": "311dcb91-e7c5-80b7-ba9f-e0d3d3d2c7f8",
         "type": "paragraph",
         "has_children": false,
         "data": {
@@ -1432,7 +1426,7 @@
         "children": []
       },
       {
-        "id": "30edcb91-e7c5-8081-86c8-f97ba43750c8",
+        "id": "311dcb91-e7c5-8006-9c74-fc760e4e0cc3",
         "type": "paragraph",
         "has_children": false,
         "data": {
@@ -1444,7 +1438,7 @@
         "children": []
       },
       {
-        "id": "30edcb91-e7c5-80be-96c2-f2142a8b7c49",
+        "id": "311dcb91-e7c5-805b-b78f-d0079163290c",
         "type": "paragraph",
         "has_children": false,
         "data": {
@@ -1469,7 +1463,7 @@
         "children": []
       },
       {
-        "id": "30edcb91-e7c5-806e-ab4e-ea0be2837571",
+        "id": "311dcb91-e7c5-80b9-90c7-d3ff60833bca",
         "type": "paragraph",
         "has_children": false,
         "data": {
@@ -1494,7 +1488,7 @@
         "children": []
       },
       {
-        "id": "30edcb91-e7c5-8092-bb11-e00b1adc67e5",
+        "id": "311dcb91-e7c5-80e0-b82b-f35e6b42a705",
         "type": "paragraph",
         "has_children": false,
         "data": {
@@ -1506,7 +1500,7 @@
         "children": []
       },
       {
-        "id": "30edcb91-e7c5-80a5-9fb4-f679eea6867d",
+        "id": "311dcb91-e7c5-807e-88a1-f7a071c19992",
         "type": "paragraph",
         "has_children": false,
         "data": {
@@ -1531,13 +1525,13 @@
         "children": []
       },
       {
-        "id": "30edcb91-e7c5-80b2-b47c-fff3d79b6257",
+        "id": "311dcb91-e7c5-8048-b5bf-e264874ee590",
         "type": "paragraph",
         "has_children": false,
         "data": {
           "rich_text": [
             {
-              "plain_text": "\n上層是透明的，\n下層則是霧霧的。",
+              "plain_text": "上層是透明的，下層則是霧霧的。",
               "href": null,
               "annotations": {
                 "bold": false,
@@ -1556,7 +1550,7 @@
         "children": []
       },
       {
-        "id": "30edcb91-e7c5-8008-ae0d-cb537ded1ffa",
+        "id": "311dcb91-e7c5-80b3-a741-d260f913ec19",
         "type": "paragraph",
         "has_children": false,
         "data": {
@@ -1568,7 +1562,7 @@
         "children": []
       },
       {
-        "id": "30edcb91-e7c5-805e-84bb-ed3b7a8d7695",
+        "id": "311dcb91-e7c5-800a-bb6e-cd0ff93ca4ea",
         "type": "paragraph",
         "has_children": false,
         "data": {
@@ -1593,7 +1587,7 @@
         "children": []
       },
       {
-        "id": "30edcb91-e7c5-8089-8648-e5ea035707d8",
+        "id": "311dcb91-e7c5-8025-99f3-f96d00bef40d",
         "type": "paragraph",
         "has_children": false,
         "data": {
@@ -1618,7 +1612,7 @@
         "children": []
       },
       {
-        "id": "30edcb91-e7c5-8097-9a76-f8d836366c83",
+        "id": "311dcb91-e7c5-808c-aaf1-c526a1185c3e",
         "type": "paragraph",
         "has_children": false,
         "data": {
@@ -1643,7 +1637,7 @@
         "children": []
       },
       {
-        "id": "30edcb91-e7c5-8055-979d-ed73da9b20c0",
+        "id": "311dcb91-e7c5-80d3-bd82-f61167747fdb",
         "type": "paragraph",
         "has_children": false,
         "data": {
@@ -1655,7 +1649,7 @@
         "children": []
       },
       {
-        "id": "30edcb91-e7c5-803e-a89f-c6a8d080f64f",
+        "id": "311dcb91-e7c5-8091-8345-efc87588d25c",
         "type": "paragraph",
         "has_children": false,
         "data": {
@@ -1680,7 +1674,7 @@
         "children": []
       },
       {
-        "id": "30edcb91-e7c5-8059-97c6-c1e95d3e6fd8",
+        "id": "311dcb91-e7c5-8044-a6d9-d177c037aa99",
         "type": "paragraph",
         "has_children": false,
         "data": {
@@ -1705,7 +1699,7 @@
         "children": []
       },
       {
-        "id": "30edcb91-e7c5-8011-9827-fe3ca12172a5",
+        "id": "311dcb91-e7c5-8098-b0e4-d029ca554218",
         "type": "paragraph",
         "has_children": false,
         "data": {
@@ -1717,7 +1711,7 @@
         "children": []
       },
       {
-        "id": "30edcb91-e7c5-8093-890f-df7744ac3549",
+        "id": "311dcb91-e7c5-8040-a800-ca2928435a8b",
         "type": "paragraph",
         "has_children": false,
         "data": {
@@ -1742,7 +1736,7 @@
         "children": []
       },
       {
-        "id": "30edcb91-e7c5-80ec-8399-f08937c24919",
+        "id": "311dcb91-e7c5-809e-80e9-f277076c32b7",
         "type": "paragraph",
         "has_children": false,
         "data": {
@@ -1767,7 +1761,7 @@
         "children": []
       },
       {
-        "id": "30edcb91-e7c5-8071-92cf-cb852bde3b8f",
+        "id": "311dcb91-e7c5-80ea-b1c3-c6a1880eee88",
         "type": "paragraph",
         "has_children": false,
         "data": {
@@ -1779,7 +1773,7 @@
         "children": []
       },
       {
-        "id": "30edcb91-e7c5-80c3-babf-ebbb24050568",
+        "id": "311dcb91-e7c5-802b-b02a-d54cf8326b0f",
         "type": "paragraph",
         "has_children": false,
         "data": {
@@ -1804,7 +1798,7 @@
         "children": []
       },
       {
-        "id": "30edcb91-e7c5-8027-ae65-f5702273e978",
+        "id": "311dcb91-e7c5-8083-9b16-e8006e63e61c",
         "type": "paragraph",
         "has_children": false,
         "data": {
@@ -1829,7 +1823,7 @@
         "children": []
       },
       {
-        "id": "30edcb91-e7c5-80d2-b6a5-e7a15253f5d8",
+        "id": "311dcb91-e7c5-804a-a837-e10e9b6b3de3",
         "type": "divider",
         "has_children": false,
         "data": {
@@ -1841,8 +1835,8 @@
         "children": []
       },
       {
-        "id": "30edcb91-e7c5-8098-85ea-f12dcba14228",
-        "type": "heading_2",
+        "id": "311dcb91-e7c5-809b-9089-c20e0ebdf2b9",
+        "type": "heading_3",
         "has_children": false,
         "data": {
           "rich_text": [
@@ -1850,7 +1844,7 @@
               "plain_text": "不同冰塊怎麼用？",
               "href": null,
               "annotations": {
-                "bold": false,
+                "bold": true,
                 "italic": false,
                 "strikethrough": false,
                 "underline": false,
@@ -1866,7 +1860,7 @@
         "children": []
       },
       {
-        "id": "30edcb91-e7c5-80f4-bfc7-ed7a7f965c02",
+        "id": "311dcb91-e7c5-8034-9fb1-d20ba3c1a600",
         "type": "heading_3",
         "has_children": false,
         "data": {
@@ -1875,7 +1869,7 @@
               "plain_text": "方冰（大冰塊）",
               "href": null,
               "annotations": {
-                "bold": false,
+                "bold": true,
                 "italic": false,
                 "strikethrough": false,
                 "underline": false,
@@ -1891,13 +1885,13 @@
         "children": []
       },
       {
-        "id": "30edcb91-e7c5-807c-a62c-dfa184891bbe",
+        "id": "311dcb91-e7c5-800d-8d48-e8df918e4035",
         "type": "image",
         "has_children": false,
         "data": {
           "image": {
             "type": "file",
-            "url": "/notion-images/articles/30edcb91e7c580bdae4af5f5b163f8e7_image6.png"
+            "url": "/notion-images/articles/311dcb91e7c5808a9826ce89e50ac89c_image6.png"
           },
           "caption": [],
           "rich_text": []
@@ -1905,7 +1899,7 @@
         "children": []
       },
       {
-        "id": "30edcb91-e7c5-804f-bf00-c16a462d3389",
+        "id": "311dcb91-e7c5-8001-81b4-f77db90e885c",
         "type": "paragraph",
         "has_children": false,
         "data": {
@@ -1930,7 +1924,7 @@
         "children": []
       },
       {
-        "id": "30edcb91-e7c5-8063-bc43-f79c76f8d869",
+        "id": "311dcb91-e7c5-80dc-be39-e3f25838db18",
         "type": "paragraph",
         "has_children": false,
         "data": {
@@ -1955,7 +1949,7 @@
         "children": []
       },
       {
-        "id": "30edcb91-e7c5-8081-97c5-c88350583c68",
+        "id": "311dcb91-e7c5-8026-b060-d1839e40e714",
         "type": "paragraph",
         "has_children": false,
         "data": {
@@ -1980,7 +1974,7 @@
         "children": []
       },
       {
-        "id": "30edcb91-e7c5-80f8-8299-f7d83f0f9b2f",
+        "id": "311dcb91-e7c5-80d8-8187-ee8de129e87f",
         "type": "divider",
         "has_children": false,
         "data": {
@@ -1992,7 +1986,7 @@
         "children": []
       },
       {
-        "id": "30edcb91-e7c5-804a-9a00-c46f8374fb50",
+        "id": "311dcb91-e7c5-80db-8e43-df7bcd4e419c",
         "type": "heading_3",
         "has_children": false,
         "data": {
@@ -2001,7 +1995,7 @@
               "plain_text": "長形冰",
               "href": null,
               "annotations": {
-                "bold": false,
+                "bold": true,
                 "italic": false,
                 "strikethrough": false,
                 "underline": false,
@@ -2017,13 +2011,13 @@
         "children": []
       },
       {
-        "id": "30edcb91-e7c5-80d5-b4a1-e81f61d4e12f",
+        "id": "311dcb91-e7c5-8002-ba59-e66d4c612815",
         "type": "image",
         "has_children": false,
         "data": {
           "image": {
             "type": "file",
-            "url": "/notion-images/articles/30edcb91e7c580bdae4af5f5b163f8e7_image7.png"
+            "url": "/notion-images/articles/311dcb91e7c5808a9826ce89e50ac89c_image7.png"
           },
           "caption": [],
           "rich_text": []
@@ -2031,7 +2025,7 @@
         "children": []
       },
       {
-        "id": "30edcb91-e7c5-80fb-9239-d4636ef85708",
+        "id": "311dcb91-e7c5-8060-8fde-fafbdb3163ad",
         "type": "paragraph",
         "has_children": false,
         "data": {
@@ -2056,13 +2050,13 @@
         "children": []
       },
       {
-        "id": "30edcb91-e7c5-804c-901f-d560c68bf91c",
+        "id": "311dcb91-e7c5-8024-b395-e74539597816",
         "type": "paragraph",
         "has_children": false,
         "data": {
           "rich_text": [
             {
-              "plain_text": "氣泡類酒款看起來更乾淨，口感也更俐落。",
+              "plain_text": "氣泡類酒款看起來更乾淨，口感更俐落。",
               "href": null,
               "annotations": {
                 "bold": false,
@@ -2081,13 +2075,13 @@
         "children": []
       },
       {
-        "id": "30edcb91-e7c5-805f-8d0c-feeaf4994027",
+        "id": "311dcb91-e7c5-80ad-b3dc-ebcd4ea9d107",
         "type": "paragraph",
         "has_children": false,
         "data": {
           "rich_text": [
             {
-              "plain_text": "像 Highball、Gin Tonic。",
+              "plain_text": "例如：Highball、Gin Tonic。",
               "href": null,
               "annotations": {
                 "bold": false,
@@ -2106,7 +2100,7 @@
         "children": []
       },
       {
-        "id": "30edcb91-e7c5-80ed-9fb8-e983baed7ace",
+        "id": "311dcb91-e7c5-802f-9540-d3d116ee055f",
         "type": "divider",
         "has_children": false,
         "data": {
@@ -2118,7 +2112,7 @@
         "children": []
       },
       {
-        "id": "30edcb91-e7c5-809b-a440-e92022655126",
+        "id": "311dcb91-e7c5-80ab-8ffe-ef4fefb89117",
         "type": "heading_3",
         "has_children": false,
         "data": {
@@ -2127,7 +2121,7 @@
               "plain_text": "球冰",
               "href": null,
               "annotations": {
-                "bold": false,
+                "bold": true,
                 "italic": false,
                 "strikethrough": false,
                 "underline": false,
@@ -2143,9 +2137,9 @@
         "children": []
       },
       {
-        "id": "30edcb91-e7c5-8005-bad5-d215aa66b348",
+        "id": "311dcb91-e7c5-8058-b7b7-ed72ea5c4c7f",
         "type": "quote",
-        "has_children": true,
+        "has_children": false,
         "data": {
           "rich_text": [
             {
@@ -2153,7 +2147,7 @@
               "href": null,
               "annotations": {
                 "bold": false,
-                "italic": false,
+                "italic": true,
                 "strikethrough": false,
                 "underline": false,
                 "code": false,
@@ -2165,42 +2159,16 @@
           "checked": null,
           "language": null
         },
-        "children": [
-          {
-            "id": "30edcb91-e7c5-809d-add3-c755712e0689",
-            "type": "paragraph",
-            "has_children": false,
-            "data": {
-              "rich_text": [
-                {
-                  "plain_text": "真的不要拿菜刀硬敲，再次提醒 小心手。",
-                  "href": null,
-                  "annotations": {
-                    "bold": false,
-                    "italic": false,
-                    "strikethrough": false,
-                    "underline": false,
-                    "code": false,
-                    "color": "default"
-                  }
-                }
-              ],
-              "color": "default",
-              "checked": null,
-              "language": null
-            },
-            "children": []
-          }
-        ]
+        "children": []
       },
       {
-        "id": "30edcb91-e7c5-8066-996e-fe14678dcf3f",
+        "id": "311dcb91-e7c5-8039-bc11-f016943621cf",
         "type": "image",
         "has_children": false,
         "data": {
           "image": {
             "type": "file",
-            "url": "/notion-images/articles/30edcb91e7c580bdae4af5f5b163f8e7_image8.png"
+            "url": "/notion-images/articles/311dcb91e7c5808a9826ce89e50ac89c_image8.png"
           },
           "caption": [],
           "rich_text": []
@@ -2208,7 +2176,7 @@
         "children": []
       },
       {
-        "id": "30edcb91-e7c5-8041-ac88-d5d4628ba0b1",
+        "id": "311dcb91-e7c5-80a7-8f9b-dfb763d40ed8",
         "type": "paragraph",
         "has_children": false,
         "data": {
@@ -2233,7 +2201,7 @@
         "children": []
       },
       {
-        "id": "30edcb91-e7c5-8008-b0fe-d65ea7c77ad9",
+        "id": "311dcb91-e7c5-80ac-b0be-df96aa6c0476",
         "type": "paragraph",
         "has_children": false,
         "data": {
@@ -2258,7 +2226,7 @@
         "children": []
       },
       {
-        "id": "30edcb91-e7c5-804c-a876-c9bc16146d73",
+        "id": "311dcb91-e7c5-805b-9ecf-de88dda01a92",
         "type": "paragraph",
         "has_children": false,
         "data": {
@@ -2283,7 +2251,7 @@
         "children": []
       },
       {
-        "id": "30edcb91-e7c5-80a3-9027-c0a0693e93bc",
+        "id": "311dcb91-e7c5-80a3-9169-f60ef4a469ea",
         "type": "divider",
         "has_children": false,
         "data": {
@@ -2295,8 +2263,8 @@
         "children": []
       },
       {
-        "id": "30edcb91-e7c5-80cb-9c4b-f27f63112f16",
-        "type": "heading_1",
+        "id": "311dcb91-e7c5-80f3-8085-e347848941df",
+        "type": "heading_3",
         "has_children": false,
         "data": {
           "rich_text": [
@@ -2304,7 +2272,7 @@
               "plain_text": "結語",
               "href": null,
               "annotations": {
-                "bold": false,
+                "bold": true,
                 "italic": false,
                 "strikethrough": false,
                 "underline": false,
@@ -2320,7 +2288,7 @@
         "children": []
       },
       {
-        "id": "30edcb91-e7c5-8015-b87c-fe41bbd86a34",
+        "id": "311dcb91-e7c5-8057-9b1a-e916b80d286a",
         "type": "paragraph",
         "has_children": false,
         "data": {
@@ -2345,7 +2313,7 @@
         "children": []
       },
       {
-        "id": "30edcb91-e7c5-8088-9728-ff7701c66ce3",
+        "id": "311dcb91-e7c5-8004-882a-e6661772bdc4",
         "type": "paragraph",
         "has_children": false,
         "data": {
@@ -2357,13 +2325,13 @@
         "children": []
       },
       {
-        "id": "30edcb91-e7c5-808f-bdf4-da0f5d33b3a6",
+        "id": "311dcb91-e7c5-802f-966d-ef3476ae5f11",
         "type": "paragraph",
         "has_children": false,
         "data": {
           "rich_text": [
             {
-              "plain_text": "在調酒的世界裡，",
+              "plain_text": "在調酒的世界裡，\n冰塊不是配角。",
               "href": null,
               "annotations": {
                 "bold": false,
@@ -2382,13 +2350,13 @@
         "children": []
       },
       {
-        "id": "30edcb91-e7c5-80d4-8f58-c67a693204e1",
+        "id": "311dcb91-e7c5-804c-8f5a-c06f074b2044",
         "type": "paragraph",
         "has_children": false,
         "data": {
           "rich_text": [
             {
-              "plain_text": "冰塊不是配角，它是調酒的一部分。",
+              "plain_text": "它是風味的一部分。",
               "href": null,
               "annotations": {
                 "bold": false,
@@ -2407,7 +2375,7 @@
         "children": []
       },
       {
-        "id": "30edcb91-e7c5-807c-b4f3-db3039a1758b",
+        "id": "311dcb91-e7c5-80aa-be17-eb4004695b22",
         "type": "paragraph",
         "has_children": false,
         "data": {
@@ -2419,13 +2387,13 @@
         "children": []
       },
       {
-        "id": "30edcb91-e7c5-809a-9894-c38d20915d84",
+        "id": "311dcb91-e7c5-80cc-baad-d82f22dcf9a1",
         "type": "paragraph",
         "has_children": false,
         "data": {
           "rich_text": [
             {
-              "plain_text": "在研究比例之前，",
+              "plain_text": "在研究比例之前，\n先把冰塊做好。",
               "href": null,
               "annotations": {
                 "bold": false,
@@ -2444,32 +2412,7 @@
         "children": []
       },
       {
-        "id": "30edcb91-e7c5-80fa-b17e-d052bd64ce43",
-        "type": "paragraph",
-        "has_children": false,
-        "data": {
-          "rich_text": [
-            {
-              "plain_text": "讓我們先把冰塊做好。",
-              "href": null,
-              "annotations": {
-                "bold": false,
-                "italic": false,
-                "strikethrough": false,
-                "underline": false,
-                "code": false,
-                "color": "default"
-              }
-            }
-          ],
-          "color": "default",
-          "checked": null,
-          "language": null
-        },
-        "children": []
-      },
-      {
-        "id": "30edcb91-e7c5-80a7-a630-f9df4e9d93b1",
+        "id": "311dcb91-e7c5-8079-b4ff-c78902399da5",
         "type": "paragraph",
         "has_children": false,
         "data": {
@@ -2481,13 +2424,13 @@
         "children": []
       },
       {
-        "id": "30edcb91-e7c5-8046-aa45-d003a12965f1",
+        "id": "311dcb91-e7c5-805a-9222-fdbe37b66d43",
         "type": "paragraph",
         "has_children": false,
         "data": {
           "rich_text": [
             {
-              "plain_text": "有些你以為是技巧的問題，",
+              "plain_text": "很多時候，你以為是技巧不夠。",
               "href": null,
               "annotations": {
                 "bold": false,
@@ -2506,7 +2449,7 @@
         "children": []
       },
       {
-        "id": "30edcb91-e7c5-8008-96b3-ca67d0f37853",
+        "id": "311dcb91-e7c5-8079-8606-fc29ce011aed",
         "type": "paragraph",
         "has_children": false,
         "data": {
@@ -2531,7 +2474,7 @@
         "children": []
       },
       {
-        "id": "30edcb91-e7c5-805c-80cb-d1d503b68729",
+        "id": "311dcb91-e7c5-8076-9e88-c2aa65858333",
         "type": "paragraph",
         "has_children": false,
         "data": {
@@ -2543,13 +2486,63 @@
         "children": []
       },
       {
-        "id": "30edcb91-e7c5-8080-a0bf-eb367cab003d",
+        "id": "311dcb91-e7c5-805a-b693-f41c131e90f3",
         "type": "paragraph",
         "has_children": false,
         "data": {
           "rich_text": [
             {
-              "plain_text": "這一步做好了，你已經往專業邁進了一步。",
+              "plain_text": "當你開始控制融水，\n你就真正踏進了調酒的世界。",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      }
+    ]
+  },
+  {
+    "id": "311dcb91-e7c5-8092-b78f-e3590064022e",
+    "title": "Mojito 比例",
+    "cover": null,
+    "category": null,
+    "published": false,
+    "slug": null,
+    "reading_time": null,
+    "meta_title": "Mojito 比例",
+    "meta_description": "",
+    "content": []
+  },
+  {
+    "id": "311dcb91-e7c5-809f-aa05-cf7ebd2696ad",
+    "title": "Negroni 比例解析：為什麼 1:1:1 有時候會太苦？",
+    "cover": "/notion-images/articles/311dcb91e7c5809faa05cf7ebd2696ad_cover.png",
+    "category": "Curated Lists",
+    "published": true,
+    "slug": "/ratio/negroni-ratio-1-1-1",
+    "reading_time": "5 min",
+    "meta_title": "Negroni 比例解析：為什麼 1:1:1 有時候會太苦？",
+    "meta_description": "經典 Negroni 比例為 1:1:1，但為什麼有時候會太苦？本篇完整解析 Negroni 結構、比例邏輯與稀釋控制，讓你理解苦味平衡的關鍵。",
+    "content": [
+      {
+        "id": "311dcb91-e7c5-80be-b4fd-cd8f2c07d8c3",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "很多人第一次接觸 Negroni，都會聽到一句話：",
               "href": null,
               "annotations": {
                 "bold": false,
@@ -2568,7 +2561,3079 @@
         "children": []
       },
       {
-        "id": "30edcb91-e7c5-8034-9bcd-e68719db532b",
+        "id": "311dcb91-e7c5-8085-8d49-d8bd9207bba7",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "1 : 1 : 1",
+              "href": null,
+              "annotations": {
+                "bold": true,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "311dcb91-e7c5-8022-95ca-db7f3c0af541",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "Gin",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "311dcb91-e7c5-80b5-958e-de09c4a598b7",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "Campari",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "311dcb91-e7c5-80e1-b4bf-ec0b29b59d6c",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "Sweet Vermouth",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "311dcb91-e7c5-80cf-80f2-f1a5756c3f89",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "311dcb91-e7c5-8089-85dc-d045b1e72e6e",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "簡單到幾乎不用記。",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "311dcb91-e7c5-80a1-afdd-cdf30e97f595",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "311dcb91-e7c5-80e4-a530-c86915b6212c",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "但真正困難的，往往不是比例。",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "311dcb91-e7c5-80d3-ba0c-de0d83f68577",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "311dcb91-e7c5-8074-8442-d16b0d802b99",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "而是——",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "311dcb91-e7c5-803c-8ede-e216a60e0312",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "為什麼有時候做出來特別苦？",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "311dcb91-e7c5-8003-ac5e-e4d494051952",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "為什麼有些酒吧喝起來比較順？",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "311dcb91-e7c5-808f-8b6e-fb6b8e1b80fc",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "311dcb91-e7c5-804d-9d0f-cc23c9bb1de3",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "這篇不只講 Negroni 比例，",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "311dcb91-e7c5-80a6-9271-d6df6198b7d5",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "也會拆解它背後的結構邏輯與稀釋控制。",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "311dcb91-e7c5-807e-a1c3-da800bb76e82",
+        "type": "divider",
+        "has_children": false,
+        "data": {
+          "rich_text": [],
+          "color": null,
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "311dcb91-e7c5-808e-8d69-df08131bc9ef",
+        "type": "heading_2",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "Negroni 的誕生背景",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "311dcb91-e7c5-80e8-9f17-cac9914a48e4",
+        "type": "image",
+        "has_children": false,
+        "data": {
+          "image": {
+            "type": "file",
+            "url": "/notion-images/articles/311dcb91e7c5809faa05cf7ebd2696ad_image1.png"
+          },
+          "caption": [],
+          "rich_text": []
+        },
+        "children": []
+      },
+      {
+        "id": "311dcb91-e7c5-80a6-a226-f48ae0fe7d57",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "Negroni 誕生於 1919 年的 ",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            },
+            {
+              "plain_text": "Florence",
+              "href": "https://zh.wikipedia.org/zh-tw/%E4%BD%9B%E7%BD%97%E4%BC%A6%E8%90%A8",
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            },
+            {
+              "plain_text": "。",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "311dcb91-e7c5-80a1-b99d-ddc845463c84",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "傳說中，",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            },
+            {
+              "plain_text": "Camillo Negroni",
+              "href": "https://zh.wikipedia.org/zh-tw/%E5%B0%BC%E6%A0%BC%E7%BD%97%E5%B0%BC",
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            },
+            {
+              "plain_text": " 伯爵希望酒保把 Americano 的蘇打水改成 Gin，讓酒更有力。",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "311dcb91-e7c5-80dc-b87c-f92847ff7199",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "於是誕生了這杯：",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "311dcb91-e7c5-801f-a7d0-f03e08b58892",
+        "type": "bulleted_list_item",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "高酒精",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "311dcb91-e7c5-80b5-957d-c7b93210a9bb",
+        "type": "bulleted_list_item",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "強烈苦味",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "311dcb91-e7c5-808e-9bbb-c2c78cfa6880",
+        "type": "bulleted_list_item",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "草本層次分明",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "311dcb91-e7c5-8060-95f4-e7d45a46261a",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "至今仍是 ",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            },
+            {
+              "plain_text": "International Bartenders Association",
+              "href": "https://iba-world.com/",
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            },
+            {
+              "plain_text": "（IBA）官方經典調酒之一。",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "311dcb91-e7c5-8099-81b7-cfa976da8bbc",
+        "type": "divider",
+        "has_children": false,
+        "data": {
+          "rich_text": [],
+          "color": null,
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "311dcb91-e7c5-8008-aa68-db2f14bb1b4f",
+        "type": "heading_2",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "Negroni 經典比例（IBA 標準）",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "311dcb91-e7c5-80d4-b564-e7e759911340",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "標準比例為：",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "311dcb91-e7c5-8099-ad9e-ff24e903a801",
+        "type": "bulleted_list_item",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "30ml Gin",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "311dcb91-e7c5-80b4-b8c5-cebf03024265",
+        "type": "bulleted_list_item",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "30ml Campari",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "311dcb91-e7c5-80c7-9edf-f26cf9691c84",
+        "type": "bulleted_list_item",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "30ml Sweet Vermouth",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "311dcb91-e7c5-8092-aeff-f2cab6c03cdf",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "攪拌後倒入裝有大冰塊的威士忌杯，",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "311dcb91-e7c5-8069-a3de-ee3cd45959cd",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "擠橙皮油增香。",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "311dcb91-e7c5-809d-a6b6-fbef08cdaf9b",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "311dcb91-e7c5-8055-a85c-ee62b6bd549a",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "這就是最經典的 ",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            },
+            {
+              "plain_text": "Negroni 1:1:1 標準比例",
+              "href": null,
+              "annotations": {
+                "bold": true,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            },
+            {
+              "plain_text": "。",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "311dcb91-e7c5-80ba-9e4f-c69679be834f",
+        "type": "divider",
+        "has_children": false,
+        "data": {
+          "rich_text": [],
+          "color": null,
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "311dcb91-e7c5-806a-8cf0-d4fe03635849",
+        "type": "heading_2",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "為什麼是 1:1:1？",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "311dcb91-e7c5-808e-aee2-f93ad0b131d9",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "Negroni 是一杯「結構平衡型」調酒。",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "311dcb91-e7c5-808c-ba87-e014a7f6119d",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "311dcb91-e7c5-803c-8e2e-c8c5976282d3",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "三個元素各自代表：",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "311dcb91-e7c5-8008-b133-e8df51aeee30",
+        "type": "bulleted_list_item",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "Gin → 酒體骨架與草本基底",
+              "href": null,
+              "annotations": {
+                "bold": true,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "311dcb91-e7c5-80bf-a1b5-ddecfede29cb",
+        "type": "bulleted_list_item",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "Campari → 苦味主體",
+              "href": null,
+              "annotations": {
+                "bold": true,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "311dcb91-e7c5-80cb-8b7d-f1595102b58d",
+        "type": "bulleted_list_item",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "Sweet Vermouth → 甜味與香料平衡",
+              "href": null,
+              "annotations": {
+                "bold": true,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "311dcb91-e7c5-80b6-8b05-e4870b397f05",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "1:1:1 的設計，讓三者互相制衡。",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "311dcb91-e7c5-80b0-9aae-f03df15b560f",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "311dcb91-e7c5-80a2-899f-f7d2ccfecb48",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "如果改動比例，會發生什麼？",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "311dcb91-e7c5-80c5-9a6e-dcee2966231e",
+        "type": "bulleted_list_item",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "減少 Vermouth → 苦味變尖銳",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "311dcb91-e7c5-8024-bdf0-cbee19945088",
+        "type": "bulleted_list_item",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "增加 Gin → 酒感變重，辛辣感提高",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "311dcb91-e7c5-8059-93d6-d4bc0f8612db",
+        "type": "bulleted_list_item",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "減少 Campari → 苦味變溫和，甜感浮出",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "311dcb91-e7c5-803e-8ef7-fe367f88b5aa",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "311dcb91-e7c5-8093-9707-fe80f7df6e82",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "比例沒有絕對正確。",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "311dcb91-e7c5-804b-ba4a-c6aacefb8946",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "但 1:1:1 是最穩定的起點。",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "311dcb91-e7c5-80c3-999e-f1a818369530",
+        "type": "divider",
+        "has_children": false,
+        "data": {
+          "rich_text": [],
+          "color": null,
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "311dcb91-e7c5-8018-ad2c-cd9db805a66c",
+        "type": "heading_2",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "Negroni 為什麼有時候會「太苦」？",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "311dcb91-e7c5-805c-a478-f697f59afb3f",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "很多人覺得 Negroni 太苦，其實問題常常不在比例。",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "311dcb91-e7c5-805c-bf65-e53ff2d1fcb7",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "而在——稀釋。",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "311dcb91-e7c5-8036-b281-f7c5302d7d8f",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "311dcb91-e7c5-8048-9a5b-e9dedca12589",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "Negroni 的最佳稀釋大約落在 ",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            },
+            {
+              "plain_text": "20%–25%",
+              "href": null,
+              "annotations": {
+                "bold": true,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            },
+            {
+              "plain_text": "。",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "311dcb91-e7c5-80fb-aeb5-c9033b726601",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "攪拌時間通常為 ",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            },
+            {
+              "plain_text": "20–30 秒",
+              "href": null,
+              "annotations": {
+                "bold": true,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            },
+            {
+              "plain_text": "（視冰塊大小而定）。",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "311dcb91-e7c5-8052-927c-cc772e1d946a",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "311dcb91-e7c5-80f0-9b2c-efd5c660d239",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "常見造成「過苦」的原因：",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "311dcb91-e7c5-801b-84b3-f866b1493441",
+        "type": "bulleted_list_item",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "使用小冰塊（融化過快，稀釋難以控制）",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "311dcb91-e7c5-800d-a967-e041c0e0958a",
+        "type": "bulleted_list_item",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "攪拌時間過短（稀釋不足，酒精刺激感明顯）",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "311dcb91-e7c5-802a-aeb6-f98fef4c1c80",
+        "type": "bulleted_list_item",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "使用偏乾型 Vermouth（甜度不足）",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "311dcb91-e7c5-8039-8f35-c0ef0b0c169e",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "311dcb91-e7c5-8008-802c-d56fe0ceb5f0",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "Negroni 的苦味來自 Campari。",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "311dcb91-e7c5-8074-8c78-d1bba636a4a1",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "但如果稀釋不足，苦味會變得尖銳，而不是圓潤。",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "311dcb91-e7c5-80f3-86bb-fb96365b339d",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "這也是為什麼大冰塊能讓它更平衡——",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "311dcb91-e7c5-80e1-8b89-fc9da3363cb0",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "因為大冰塊能穩定控制融水速度。",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "311dcb91-e7c5-8087-a99b-f5a43a8b700e",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "（內部連結：冰塊指南）",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "311dcb91-e7c5-809b-81b0-db3bb76c3caf",
+        "type": "divider",
+        "has_children": false,
+        "data": {
+          "rich_text": [],
+          "color": null,
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "311dcb91-e7c5-80ee-8281-eeb3f6df9462",
+        "type": "heading_2",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "常見 Negroni 變化比例",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "311dcb91-e7c5-80ad-bf4a-fba66714b2f7",
+        "type": "heading_3",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "偏乾（Dry Version）",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "311dcb91-e7c5-80fe-8173-cebd36cd8428",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "40 : 30 : 30",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "311dcb91-e7c5-80e6-8c37-e22670b18e20",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "Gin 增加，酒體更強，草本更明顯。",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "311dcb91-e7c5-8053-ba45-df6b088518af",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "適合喜歡 Martini 結構的人。",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "311dcb91-e7c5-807e-a6a0-c0b0835bf6ce",
+        "type": "divider",
+        "has_children": false,
+        "data": {
+          "rich_text": [],
+          "color": null,
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "311dcb91-e7c5-803f-8f17-dd1e0157c91f",
+        "type": "heading_3",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "偏甜版本",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "311dcb91-e7c5-8078-9a77-e1fadbc005e8",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "30 : 30 : 40",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "311dcb91-e7c5-8071-be7b-f0076636eb8a",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "Vermouth 增加，苦味被包覆。",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "311dcb91-e7c5-80a2-a516-d66d1de8911e",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "適合剛開始嘗試苦味調酒的人。",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "311dcb91-e7c5-80a6-ae1c-dc3f4adcef22",
+        "type": "divider",
+        "has_children": false,
+        "data": {
+          "rich_text": [],
+          "color": null,
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "311dcb91-e7c5-80a4-9d7e-f6ddf5ff3f66",
+        "type": "heading_3",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "高酒精版本",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "311dcb91-e7c5-8036-af99-e692197d1b1d",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "等比例但使用 Navy Strength Gin。",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "311dcb91-e7c5-8050-8914-f8f8f704c38e",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "酒精強度提升，苦味會被放大。",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "311dcb91-e7c5-80cb-804c-c3c9825f186d",
+        "type": "divider",
+        "has_children": false,
+        "data": {
+          "rich_text": [],
+          "color": null,
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "311dcb91-e7c5-8009-8d92-d0001f49660d",
+        "type": "heading_2",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "Negroni 可以替代什麼材料？",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "311dcb91-e7c5-80a6-a2c7-fb97ed1b49b3",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "替代，其實是結構轉移。",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "311dcb91-e7c5-8013-9d88-d2d5e580d3d9",
+        "type": "bulleted_list_item",
+        "has_children": true,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "Gin → 換成 Mezcal",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": [
+          {
+            "id": "311dcb91-e7c5-80c7-866f-c2e0c74a395c",
+            "type": "paragraph",
+            "has_children": false,
+            "data": {
+              "rich_text": [
+                {
+                  "plain_text": "會增加煙燻感，苦味變得更厚重。",
+                  "href": null,
+                  "annotations": {
+                    "bold": false,
+                    "italic": false,
+                    "strikethrough": false,
+                    "underline": false,
+                    "code": false,
+                    "color": "default"
+                  }
+                }
+              ],
+              "color": "default",
+              "checked": null,
+              "language": null
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "311dcb91-e7c5-80be-9d7b-d08854b33c0f",
+        "type": "bulleted_list_item",
+        "has_children": true,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "Campari → 換成 Aperol",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": [
+          {
+            "id": "311dcb91-e7c5-80e6-898a-eb652faacb6c",
+            "type": "paragraph",
+            "has_children": false,
+            "data": {
+              "rich_text": [
+                {
+                  "plain_text": "苦味下降，橙皮甜感更明顯。",
+                  "href": null,
+                  "annotations": {
+                    "bold": false,
+                    "italic": false,
+                    "strikethrough": false,
+                    "underline": false,
+                    "code": false,
+                    "color": "default"
+                  }
+                }
+              ],
+              "color": "default",
+              "checked": null,
+              "language": null
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "311dcb91-e7c5-8054-8bf2-efc0db0038b8",
+        "type": "bulleted_list_item",
+        "has_children": true,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "Sweet Vermouth → 更換不同品牌",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": [
+          {
+            "id": "311dcb91-e7c5-8073-aedf-e4c638be97e2",
+            "type": "paragraph",
+            "has_children": false,
+            "data": {
+              "rich_text": [
+                {
+                  "plain_text": "甜度與香料層次會大幅影響平衡。",
+                  "href": null,
+                  "annotations": {
+                    "bold": false,
+                    "italic": false,
+                    "strikethrough": false,
+                    "underline": false,
+                    "code": false,
+                    "color": "default"
+                  }
+                }
+              ],
+              "color": "default",
+              "checked": null,
+              "language": null
+            },
+            "children": []
+          },
+          {
+            "id": "311dcb91-e7c5-807d-ad4c-ef94ab7c487c",
+            "type": "paragraph",
+            "has_children": false,
+            "data": {
+              "rich_text": [],
+              "color": "default",
+              "checked": null,
+              "language": null
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "311dcb91-e7c5-80c1-b72a-d7358adf5adb",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "每一次替代，都是在改寫這杯酒的結構。",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "311dcb91-e7c5-800a-9709-f6c80cc0d55c",
+        "type": "divider",
+        "has_children": false,
+        "data": {
+          "rich_text": [],
+          "color": null,
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "311dcb91-e7c5-8047-87b4-d677905979dc",
+        "type": "heading_2",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "誰會喜歡 Negroni？",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "311dcb91-e7c5-808f-99b3-d92130384da9",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "如果你喜歡：",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "311dcb91-e7c5-802d-94f9-f3bc91a62962",
+        "type": "bulleted_list_item",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "黑咖啡",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "311dcb91-e7c5-8065-956b-eedc7bdfe2c1",
+        "type": "bulleted_list_item",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "70% 以上黑巧克力",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "311dcb91-e7c5-80b3-8a27-ccff1f991756",
+        "type": "bulleted_list_item",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "草本風味",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "311dcb91-e7c5-802e-b58c-d109f37db87e",
+        "type": "bulleted_list_item",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "不甜的調酒",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "311dcb91-e7c5-8060-8cee-ed491452075b",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "Negroni 會非常適合你。",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "311dcb91-e7c5-809f-b2f9-da05c8d8323f",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "311dcb91-e7c5-80d8-a3ff-e16115e9a057",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "剛開始喝酒的人，可能不會立刻喜歡它，",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "311dcb91-e7c5-8042-9e5b-fb40d18b0e36",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "但它就像老朋友一樣，是一杯需要時間習慣、卻會慢慢讓人上癮的酒。",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "311dcb91-e7c5-8047-b3c1-de6e69277715",
+        "type": "divider",
+        "has_children": false,
+        "data": {
+          "rich_text": [],
+          "color": null,
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "311dcb91-e7c5-8020-ae90-e4db9384cd99",
+        "type": "heading_2",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "Negroni 常見問題 FAQ",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "311dcb91-e7c5-806b-b7fb-fb4a1d6cbe3f",
+        "type": "heading_3",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "Negroni 一定要 1:1:1 嗎？",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "311dcb91-e7c5-8026-b522-e579415157de",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "不一定。",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "311dcb91-e7c5-8044-b04d-cc7dde0e5c86",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "但 1:1:1 是最穩定的起點。",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "311dcb91-e7c5-8026-a7b7-c8da9801632d",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "311dcb91-e7c5-8031-b9e2-cee8c3b4fbe5",
+        "type": "heading_3",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "Negroni 為什麼那麼苦？",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "311dcb91-e7c5-8054-b6b4-e30d7873b51f",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "苦味主要來自 Campari。",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "311dcb91-e7c5-801c-8fc3-d46efde0165c",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "稀釋不足也會讓苦味變尖。",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "311dcb91-e7c5-8000-b95d-f76547f64dc1",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "311dcb91-e7c5-8076-8dfe-d0ee7c21ee07",
+        "type": "heading_3",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "Negroni 可以用伏特加嗎？",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "311dcb91-e7c5-8083-8406-e84bec8d960d",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "當然可以。",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "311dcb91-e7c5-803d-aebc-e0188bfdb17e",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "但會失去 Gin 的草本結構，整體層次較單薄。",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "311dcb91-e7c5-80f1-a87f-cff68c437a7b",
+        "type": "divider",
+        "has_children": false,
+        "data": {
+          "rich_text": [],
+          "color": null,
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "311dcb91-e7c5-8055-868d-c4d0c62d808d",
+        "type": "heading_2",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "總結：1:1:1 不是公式，而是平衡設計",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "311dcb91-e7c5-807e-94b9-fd223a699cb4",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "Negroni 的比例很簡單。",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "311dcb91-e7c5-8042-85c0-f5c7446a3a29",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "難的是理解它的平衡。",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "311dcb91-e7c5-804b-a064-fb19fdb408e9",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "311dcb91-e7c5-80dc-a355-c099d963824c",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "1:1:1 不是死規則。",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "311dcb91-e7c5-80a5-b3b1-e3949dcbf88e",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "它是一個讓苦、甜、酒體互相制衡的設計。",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "311dcb91-e7c5-8008-91c9-efdd35410b30",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "311dcb91-e7c5-8018-89d6-f13690e78631",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "當你理解這件事，",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "311dcb91-e7c5-8071-b8c1-ff0d4d035d74",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "你就能開始調整它。",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "311dcb91-e7c5-80fb-a308-d0aeac44851e",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "而不是只照著做。",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "311dcb91-e7c5-8087-a1a4-f1881bb56b5d",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "大膽去嘗試，你會找到屬於自己的 Negroni。",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "311dcb91-e7c5-8001-b05a-cf5478fb6a96",
         "type": "paragraph",
         "has_children": false,
         "data": {
@@ -2580,5 +5645,41 @@
         "children": []
       }
     ]
+  },
+  {
+    "id": "311dcb91-e7c5-80a2-82b2-f57110823d96",
+    "title": "Old Fashioned 比例",
+    "cover": null,
+    "category": null,
+    "published": false,
+    "slug": null,
+    "reading_time": null,
+    "meta_title": "Old Fashioned 比例",
+    "meta_description": "",
+    "content": []
+  },
+  {
+    "id": "311dcb91-e7c5-80d2-b330-e3c6dc983de1",
+    "title": "在家調酒推薦",
+    "cover": null,
+    "category": null,
+    "published": false,
+    "slug": null,
+    "reading_time": null,
+    "meta_title": "在家調酒推薦",
+    "meta_description": "",
+    "content": []
+  },
+  {
+    "id": "311dcb91-e7c5-80f0-a197-e3531aa121c8",
+    "title": "Daiquiri 比例",
+    "cover": null,
+    "category": null,
+    "published": false,
+    "slug": null,
+    "reading_time": null,
+    "meta_title": "Daiquiri 比例",
+    "meta_description": "",
+    "content": []
   }
 ]

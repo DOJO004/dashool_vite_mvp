@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import CocktailDetailSheet from './components/CocktailDetailSheet';
 import AboutSheet from './components/AboutSheet';
 import DownloadAppSheet from './components/DownloadAppSheet';
@@ -47,15 +48,45 @@ function slugifyArticleFallback(value: string): string {
     .replace(/[^a-z0-9-_]/g, '');
 }
 
-function getArticleSlugFromPath(path: string): string | null {
-  if (!path.startsWith('/articles/')) return null;
-  const slug = path.slice('/articles/'.length).split('/')[0] || '';
-  if (!slug) return null;
-  try {
-    return decodeURIComponent(slug);
-  } catch {
-    return slug;
-  }
+function normalizePath(path: string): string {
+  const trimmed = String(path || '').trim();
+  if (!trimmed) return '/';
+  const withoutQuery = trimmed.split(/[?#]/)[0] || '';
+  const withLeadingSlash = withoutQuery.startsWith('/')
+    ? withoutQuery
+    : `/${withoutQuery}`;
+  const collapsed = withLeadingSlash.replace(/\/{2,}/g, '/');
+  return collapsed.length > 1 ? collapsed.replace(/\/+$/, '') : collapsed;
+}
+
+function buildArticlePathFromValue(value: string): string | null {
+  const trimmed = String(value || '').trim();
+  if (!trimmed) return null;
+
+  const withoutOrigin = trimmed.replace(/^https?:\/\/[^/]+/i, '');
+  const normalized = normalizePath(withoutOrigin);
+  const segments = normalized
+    .split('/')
+    .filter(Boolean)
+    .map((segment) => {
+      try {
+        return encodeURIComponent(decodeURIComponent(segment));
+      } catch {
+        return encodeURIComponent(segment);
+      }
+    });
+
+  if (segments.length === 0) return null;
+  return `/${segments.join('/')}`;
+}
+
+function getArticlePath(article: Article): string {
+  const slugPath = buildArticlePathFromValue((article.slug || '').trim());
+  if (slugPath) return slugPath;
+
+  const fallbackSlug =
+    article.id.replace(/-/g, '') || slugifyArticleFallback(article.title);
+  return buildArticlePathFromValue(fallbackSlug) || '/articles';
 }
 
 function App() {
@@ -76,7 +107,9 @@ function App() {
   const [showAbout, setShowAbout] = useState(false);
   const [showDownloadApp, setShowDownloadApp] = useState(false);
   const [showInventory, setShowInventory] = useState(false);
-  const [currentPath, setCurrentPath] = useState(window.location.pathname);
+  const location = useLocation();
+  const navigate = useNavigate();
+  const currentPath = location.pathname;
 
   const [authLoading, setAuthLoading] = useState(true);
   const [authError, setAuthError] = useState<string | null>(null);
@@ -184,24 +217,16 @@ function App() {
   }, []);
 
   useEffect(() => {
-    const articleSlug = getArticleSlugFromPath(currentPath);
-    if (!articleSlug) {
-      if (currentPath === '/articles') {
-        setSelectedArticle(null);
-      }
+    const normalizedCurrentPath = normalizePath(currentPath);
+    if (normalizedCurrentPath === '/' || normalizedCurrentPath === '/articles') {
+      setSelectedArticle(null);
       return;
     }
     if (articles.length === 0) return;
 
     const matched = articles.find((article) => {
-      const slug = (article.slug || '').trim();
-      const rawId = article.id || '';
-      const compactId = rawId.replace(/-/g, '');
-      return (
-        slug === articleSlug ||
-        rawId === articleSlug ||
-        compactId === articleSlug
-      );
+      if (article.published === false) return false;
+      return getArticlePath(article) === normalizedCurrentPath;
     });
 
     setSelectedArticle(matched || null);
@@ -228,14 +253,6 @@ function App() {
     if (ageVerified !== 'true') {
       setShowAgeGate(true);
     }
-  }, []);
-
-  useEffect(() => {
-    function handlePopState() {
-      setCurrentPath(window.location.pathname);
-    }
-    window.addEventListener('popstate', handlePopState);
-    return () => window.removeEventListener('popstate', handlePopState);
   }, []);
 
   useEffect(() => {
@@ -417,21 +434,6 @@ function App() {
     window.location.replace('about:blank');
   }
 
-  function navigateTo(path: string) {
-    if (window.location.pathname !== path) {
-      window.history.pushState({}, '', path);
-    }
-    setCurrentPath(path);
-  }
-
-  function getArticlePath(article: Article): string {
-    const slug =
-      (article.slug || '').trim() ||
-      article.id.replace(/-/g, '') ||
-      slugifyArticleFallback(article.title);
-    return `/articles/${encodeURIComponent(slug)}`;
-  }
-
   const setupError = getSupabaseSetupError();
 
   const cocktails = useMemo(() => rows.filter((row) => row.published), [rows]);
@@ -504,8 +506,11 @@ function App() {
     );
   }
 
+  const normalizedCurrentPath = normalizePath(currentPath);
+  const isArticleDetailPath =
+    normalizedCurrentPath !== '/' && normalizedCurrentPath !== '/articles';
   const isArticlesRoute =
-    currentPath === '/articles' || currentPath.startsWith('/articles/');
+    normalizedCurrentPath === '/articles' || isArticleDetailPath;
 
   if (isArticlesRoute) {
     return (
@@ -517,11 +522,11 @@ function App() {
             setShowMenu={setShowMenu}
             onGoHome={() => {
               setShowMenu(false);
-              navigateTo('/');
+              navigate('/');
             }}
             onOpenArticles={() => {
               setShowMenu(false);
-              navigateTo('/articles');
+              navigate('/articles');
               setSelectedArticle(null);
             }}
             onOpenInventory={() => {
@@ -544,10 +549,10 @@ function App() {
           />
 
           <ArticlesPage
-            articles={articles}
+            articles={articles.filter((article) => article.published !== false)}
             onOpenArticle={(article) => {
               setSelectedArticle(article);
-              navigateTo(getArticlePath(article));
+              navigate(getArticlePath(article));
             }}
           />
         </div>
@@ -556,7 +561,7 @@ function App() {
           open={Boolean(selectedArticle)}
           onClose={() => {
             setSelectedArticle(null);
-            navigateTo('/articles');
+            navigate('/articles');
           }}
           article={selectedArticle}
         />
@@ -609,11 +614,11 @@ function App() {
           setShowMenu={setShowMenu}
           onGoHome={() => {
             setShowMenu(false);
-            navigateTo('/');
+            navigate('/');
           }}
           onOpenArticles={() => {
             setShowMenu(false);
-            navigateTo('/articles');
+            navigate('/articles');
             setSelectedArticle(null);
           }}
           onOpenInventory={() => {
