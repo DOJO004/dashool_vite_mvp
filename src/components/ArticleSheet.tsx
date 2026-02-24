@@ -1,4 +1,4 @@
-import { useRef, useState, type TouchEvent } from 'react';
+import { useRef, useState, type ReactNode, type TouchEvent } from 'react';
 import { useI18n } from '../i18n';
 import type { Article, ArticleBlock, ArticleRichText } from '../types/article';
 
@@ -100,6 +100,30 @@ export default function ArticleSheet({
       .join('');
   }
 
+  function renderRichText(richText: unknown): ReactNode {
+    if (!Array.isArray(richText)) return null;
+
+    return (richText as ArticleRichText[]).map((item, index) => {
+      const text = item?.plain_text || '';
+      if (!text) return null;
+
+      if (item?.href) {
+        return (
+          <a
+            key={`rt-${index}-${item.href}`}
+            href={item.href}
+            target='_blank'
+            rel='noreferrer noopener'
+            className='text-[#d4a426] underline underline-offset-2 hover:text-[#e7bc53]'>
+            {text}
+          </a>
+        );
+      }
+
+      return <span key={`rt-${index}`}>{text}</span>;
+    });
+  }
+
   function renderBlocks(blocks: ArticleBlock[], depth = 0) {
     return blocks.map((block) => {
       const key = `${depth}-${block.id}`;
@@ -109,21 +133,21 @@ export default function ArticleSheet({
       if (block.type === 'heading_1') {
         return (
           <h4 key={key} className='mt-3 text-xl font-semibold text-white'>
-            {text}
+            {renderRichText(block.data?.rich_text)}
           </h4>
         );
       }
       if (block.type === 'heading_2') {
         return (
           <h4 key={key} className='mt-3 text-lg font-semibold text-white'>
-            {text}
+            {renderRichText(block.data?.rich_text)}
           </h4>
         );
       }
       if (block.type === 'heading_3') {
         return (
           <h4 key={key} className='mt-3 text-base font-semibold text-white'>
-            {text}
+            {renderRichText(block.data?.rich_text)}
           </h4>
         );
       }
@@ -132,7 +156,7 @@ export default function ArticleSheet({
           <blockquote
             key={key}
             className='my-2 border-l-2 border-[#f4af25]/65 pl-3 text-sm italic text-white/80'>
-            {text}
+            {renderRichText(block.data?.rich_text)}
           </blockquote>
         );
       }
@@ -142,7 +166,7 @@ export default function ArticleSheet({
         }
         return (
           <p key={key} className='text-sm leading-relaxed text-white/78'>
-            {text}
+            {renderRichText(block.data?.rich_text)}
           </p>
         );
       }
@@ -150,14 +174,14 @@ export default function ArticleSheet({
         return (
           <p key={key} className='text-sm leading-relaxed text-white/78'>
             <span className='mr-1 text-[#d4a426]'>•</span>
-            {text}
+            {renderRichText(block.data?.rich_text)}
           </p>
         );
       }
       if (block.type === 'numbered_list_item') {
         return (
           <p key={key} className='text-sm leading-relaxed text-white/78'>
-            {text}
+            {renderRichText(block.data?.rich_text)}
           </p>
         );
       }
@@ -176,7 +200,7 @@ export default function ArticleSheet({
             />
             {caption && (
               <figcaption className='px-3 py-2 text-xs text-white/55'>
-                {caption}
+                {renderRichText(block.data?.caption)}
               </figcaption>
             )}
           </figure>
@@ -192,7 +216,9 @@ export default function ArticleSheet({
       return (
         <div key={key} className='space-y-2'>
           {text && (
-            <p className='text-sm leading-relaxed text-white/78'>{text}</p>
+            <p className='text-sm leading-relaxed text-white/78'>
+              {renderRichText(block.data?.rich_text)}
+            </p>
           )}
           {children}
         </div>

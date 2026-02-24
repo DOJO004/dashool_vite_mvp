@@ -4243,7 +4243,31 @@
         "data": {
           "rich_text": [
             {
-              "plain_text": "（內部連結：冰塊指南）",
+              "plain_text": "（",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            },
+            {
+              "plain_text": "冰塊決定一杯調酒的 50%？為什麼你在家做的酒總是差一點",
+              "href": "https://dashool.com/structure/cocktail-ice-guide",
+              "annotations": {
+                "bold": true,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            },
+            {
+              "plain_text": "）",
               "href": null,
               "annotations": {
                 "bold": false,
