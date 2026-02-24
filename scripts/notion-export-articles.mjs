@@ -1,6 +1,6 @@
 import 'dotenv/config';
 import { Client, APIErrorCode, isNotionClientError } from '@notionhq/client';
-import { mkdir, writeFile } from 'node:fs/promises';
+import { access, mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 
 const token = process.env.NOTION_TOKEN;
@@ -331,10 +331,44 @@ function sanitizeFileName(fileName) {
   return fileName.replace(/[\\/:*?"<>|]/g, '_');
 }
 
+async function fileExists(filePath) {
+  try {
+    await access(filePath);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+async function findExistingLocalizedImage(fileNameBase) {
+  const allowedExts = ['.png', '.jpg', '.webp', '.gif', '.avif', '.svg'];
+  for (const ext of allowedExts) {
+    const fileName = sanitizeFileName(`${fileNameBase}${ext}`);
+    const filePath = path.join(articleImagesDir, fileName);
+    if (await fileExists(filePath)) {
+      return `${articleImagesWebBase}/${encodeURIComponent(fileName)}`;
+    }
+  }
+  return null;
+}
+
 async function downloadImageToLocal(url, fileNameBase) {
   if (!url) return null;
 
   try {
+    const existingImage = await findExistingLocalizedImage(fileNameBase);
+    if (existingImage) {
+      return existingImage;
+    }
+
+    const guessedFromUrl = sanitizeFileName(
+      `${fileNameBase}${inferImageExtension(url, '')}`,
+    );
+    const guessedPath = path.join(articleImagesDir, guessedFromUrl);
+    if (await fileExists(guessedPath)) {
+      return `${articleImagesWebBase}/${encodeURIComponent(guessedFromUrl)}`;
+    }
+
     const response = await fetch(url);
     if (!response.ok) {
       console.error(`Failed to download image (${response.status}): ${url}`);
@@ -346,6 +380,9 @@ async function downloadImageToLocal(url, fileNameBase) {
       `${fileNameBase}${inferImageExtension(url, contentType)}`,
     );
     const filePath = path.join(articleImagesDir, fileName);
+    if (await fileExists(filePath)) {
+      return `${articleImagesWebBase}/${encodeURIComponent(fileName)}`;
+    }
     const arrayBuffer = await response.arrayBuffer();
 
     await writeFile(filePath, Buffer.from(arrayBuffer));

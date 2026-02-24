@@ -1,6 +1,6 @@
 import 'dotenv/config';
 import { Client, APIErrorCode, isNotionClientError } from '@notionhq/client';
-import { mkdir, writeFile } from 'node:fs/promises';
+import { access, mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 
 const token = process.env.NOTION_TOKEN;
@@ -10,6 +10,16 @@ const ingredientsTable = process.env.NOTION_COCKTAIL_INGREDIENTS_TABLE;
 const ingredientsRelationField = process.env.NOTION_INGREDIENTS_RELATION_FIELD;
 const pageSize = Number(process.env.NOTION_PAGE_SIZE || 10);
 const localizeImages = process.env.NOTION_LOCALIZE_IMAGES !== 'false';
+const imageFetchTimeoutMs = Number(
+  process.env.NOTION_IMAGE_FETCH_TIMEOUT_MS || 20000,
+);
+const imageFetchRetries = Math.max(
+  1,
+  Number(process.env.NOTION_IMAGE_FETCH_RETRIES || 3),
+);
+const imageFetchRetryBaseDelayMs = Number(
+  process.env.NOTION_IMAGE_FETCH_RETRY_BASE_MS || 600,
+);
 const imageOutputDir = path.resolve(
   process.cwd(),
   'public/notion-images/cocktails',
@@ -451,22 +461,124 @@ function sanitizeFileName(fileName) {
   return fileName.replace(/[\\/:*?"<>|]/g, '_');
 }
 
+async function fileExists(filePath) {
+  try {
+    await access(filePath);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function sleep(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+function isRetryableNetworkError(error) {
+  if (!(error instanceof Error)) return false;
+  if (error.name === 'AbortError') return true;
+
+  const cause = error.cause;
+  const code =
+    cause && typeof cause === 'object' ? String(cause.code || '') : '';
+
+  if (code.startsWith('UND_ERR_')) return true;
+  return (
+    code === 'ECONNRESET' ||
+    code === 'ETIMEDOUT' ||
+    code === 'EAI_AGAIN' ||
+    code === 'ENOTFOUND' ||
+    code === 'EPIPE' ||
+    code === 'ECONNREFUSED'
+  );
+}
+
+function isRetryableStatus(status) {
+  return (
+    status === 408 ||
+    status === 425 ||
+    status === 429 ||
+    status === 500 ||
+    status === 502 ||
+    status === 503 ||
+    status === 504
+  );
+}
+
+async function fetchWithRetry(imageUrl, cocktailName) {
+  let lastError = null;
+
+  for (let attempt = 1; attempt <= imageFetchRetries; attempt += 1) {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), imageFetchTimeoutMs);
+
+    try {
+      const response = await fetch(imageUrl, { signal: controller.signal });
+      if (response.ok) return response;
+
+      const retryable = isRetryableStatus(response.status);
+      if (!retryable || attempt === imageFetchRetries) {
+        throw new Error(`HTTP ${response.status}`);
+      }
+
+      const delayMs = imageFetchRetryBaseDelayMs * 2 ** (attempt - 1);
+      console.warn(
+        `Image download retry (${attempt}/${imageFetchRetries}) for ${cocktailName}: HTTP ${response.status}`,
+      );
+      await sleep(delayMs);
+    } catch (error) {
+      lastError = error;
+      const retryable = isRetryableNetworkError(error);
+      if (!retryable || attempt === imageFetchRetries) {
+        throw error;
+      }
+
+      const delayMs = imageFetchRetryBaseDelayMs * 2 ** (attempt - 1);
+      console.warn(
+        `Image download retry (${attempt}/${imageFetchRetries}) for ${cocktailName}: ${
+          error instanceof Error ? error.message : String(error)
+        }`,
+      );
+      await sleep(delayMs);
+    } finally {
+      clearTimeout(timeout);
+    }
+  }
+
+  throw lastError || new Error('Image download failed.');
+}
+
 async function downloadImageToPublic(imageUrl, cocktailName, cache) {
   if (!imageUrl) return null;
   if (cache.has(imageUrl)) return cache.get(imageUrl);
 
   try {
-    const response = await fetch(imageUrl);
-    if (!response.ok) {
-      throw new Error(`HTTP ${response.status}`);
+    await mkdir(imageOutputDir, { recursive: true });
+
+    const precomputedFileName = sanitizeFileName(
+      extractFileNameFromUrl(imageUrl, null),
+    );
+    const precomputedTargetFile = path.join(imageOutputDir, precomputedFileName);
+    if (await fileExists(precomputedTargetFile)) {
+      const localPath = `/notion-images/cocktails/${encodeURIComponent(
+        precomputedFileName,
+      )}`;
+      cache.set(imageUrl, localPath);
+      return localPath;
     }
+
+    const response = await fetchWithRetry(imageUrl, cocktailName);
 
     const fileName = sanitizeFileName(
       extractFileNameFromUrl(imageUrl, response.headers.get('content-type')),
     );
-
-    await mkdir(imageOutputDir, { recursive: true });
     const targetFile = path.join(imageOutputDir, fileName);
+    if (await fileExists(targetFile)) {
+      const localPath = `/notion-images/cocktails/${encodeURIComponent(fileName)}`;
+      cache.set(imageUrl, localPath);
+      return localPath;
+    }
+
     const buffer = Buffer.from(await response.arrayBuffer());
     await writeFile(targetFile, buffer);
 

@@ -106,7 +106,7 @@
     "method": "Stir",
     "step": "[\"攪拌杯加入冰塊。\",\"依序倒入琴酒、Campari、甜苦艾酒。\",\"攪拌約20秒至充分冰鎮。\",\"過濾倒入加冰的古典杯。\",\"擠壓橙皮油脂後放入裝飾。\"]",
     "image_url": "/notion-images/cocktails/negroni.png",
-    "glass_type": "Rock",
+    "glass_type": "Rocks",
     "published": true,
     "ingredients": [
       {
@@ -143,7 +143,7 @@
     "method": "Muddle + Stir",
     "step": "[\"杯中加入方糖（或糖漿）與苦精。\",\"若使用方糖，加入少量水後搗碎溶解。\",\"加入大冰塊，倒入波本或黑麥威士忌。\",\"攪拌約15–20秒至充分冰鎮。\",\"擠壓橙皮油脂後放入杯中，視喜好加櫻桃裝飾。\"]",
     "image_url": "/notion-images/cocktails/old_fashioned.png",
-    "glass_type": "Rock",
+    "glass_type": "Rocks",
     "published": true,
     "ingredients": [
       {
@@ -217,7 +217,7 @@
     "method": "Shake",
     "step": "[\"雪克壺加入威士忌、檸檬汁、糖漿（可選加蛋白）。\",\"若有蛋白，先不加冰乾搖約10秒；再加入冰塊濕搖10–15秒。\",\"過濾倒入裝冰的古典杯。\",\"以檸檬皮或櫻桃裝飾（可選滴少量苦精在泡沫上）。\"]",
     "image_url": "/notion-images/cocktails/whisky_sour.png",
-    "glass_type": "Rock",
+    "glass_type": "Rocks",
     "published": true,
     "ingredients": [
       {
@@ -377,7 +377,7 @@
     "method": "Shake",
     "step": "[\"將蘭姆酒、萊姆汁、橙酒與杏仁糖漿加入雪克杯。\",\"加入冰塊充分搖盪。\",\"倒入裝有碎冰的古典杯中。\",\"以薄荷與萊姆殼裝飾。\"]",
     "image_url": "/notion-images/cocktails/mai_tai.png",
-    "glass_type": "Rock",
+    "glass_type": "Rocks",
     "published": true,
     "ingredients": [
       {
@@ -647,7 +647,7 @@
     "method": "Build",
     "step": "[\"古典杯中加入冰塊。\",\"倒入蘇格蘭威士忌。\",\"加入蜂蜜草本利口酒。\",\"輕輕攪拌均勻。\"]",
     "image_url": "/notion-images/cocktails/rusty_nail.png",
-    "glass_type": "Rock",
+    "glass_type": "Rocks",
     "published": true,
     "ingredients": [
       {
@@ -844,7 +844,7 @@
     "method": "Shake",
     "step": "[\"將威士忌、檸檬汁與蜂蜜薑糖漿加入雪克杯。\",\"加入冰塊充分搖盪。\",\"過濾倒入裝有大冰塊的杯中。\",\"在表面緩緩漂浮少量泥煤威士忌。\"]",
     "image_url": "/notion-images/cocktails/penicillin.png",
-    "glass_type": "Rock",
+    "glass_type": "Rocks",
     "published": true,
     "ingredients": [
       {
@@ -887,7 +887,7 @@
     "method": "Stir",
     "step": "[\"杯中加入少量苦艾酒旋轉後倒掉多餘酒液。\",\"將黑麥威士忌、糖與苦精加入攪拌杯。\",\"加入冰塊攪拌至冰鎮。\",\"過濾倒入處理好的杯中。\",\"以檸檬皮擠油裝飾。\"]",
     "image_url": "/notion-images/cocktails/sazerac.png",
-    "glass_type": "Rock",
+    "glass_type": "Rocks",
     "published": true,
     "ingredients": [
       {
@@ -979,7 +979,7 @@
     "method": "Build",
     "step": "[\"古典杯中加入冰塊。\",\"倒入伏特加。\",\"加入咖啡利口酒。\",\"輕輕攪拌均勻即可。\"]",
     "image_url": "/notion-images/cocktails/black_russian.png",
-    "glass_type": "Rock",
+    "glass_type": "Rocks",
     "published": true,
     "ingredients": [
       {
@@ -1121,7 +1121,7 @@
     "method": "Shake",
     "step": "[\"將琴酒、檸檬汁與糖漿加入雪克杯。\",\"加入冰塊搖盪均勻。\",\"倒入裝有碎冰的古典杯。\",\"淋上黑莓利口酒並裝飾黑莓。\"]",
     "image_url": "/notion-images/cocktails/bramble.png",
-    "glass_type": "Rock",
+    "glass_type": "Rocks",
     "published": true,
     "ingredients": [
       {
@@ -1164,7 +1164,7 @@
     "method": "Build",
     "step": "[\"香檳杯中倒入黑醋栗利口酒。\",\"緩緩加入香檳。\",\"輕輕攪拌即可。\"]",
     "image_url": "/notion-images/cocktails/kir_royale.png",
-    "glass_type": "Champagne",
+    "glass_type": "Champagne Flute",
     "published": true,
     "ingredients": [
       {
@@ -1275,7 +1275,7 @@
     "method": "Stir",
     "step": "[\"將波本威士忌、甜苦艾酒與金巴利加入攪拌杯中。\",\"加入冰塊並攪拌約 20 秒至充分冰鎮。\",\"過濾倒入裝有大冰塊的古典杯中。\",\"以橙皮捲裝飾。\"]",
     "image_url": "/notion-images/cocktails/boulevardier.png",
-    "glass_type": "Rock",
+    "glass_type": "Rocks",
     "published": true,
     "ingredients": [
       {
@@ -1355,7 +1355,7 @@
     "method": "Build",
     "step": "[\"杯中加入冰塊。\",\"倒入伏特加與咖啡利口酒。\",\"緩緩加入鮮奶油。\",\"輕輕攪拌即可。\"]",
     "image_url": "/notion-images/cocktails/white_russian.png",
-    "glass_type": "Rock",
+    "glass_type": "Rocks",
     "published": true,
     "ingredients": [
       {
@@ -1386,7 +1386,7 @@
     "method": "Build",
     "step": "[\"將萊姆塊與砂糖放入杯中搗壓出汁。\",\"加入冰塊至八分滿。\",\"倒入卡夏莎酒。\",\"輕輕攪拌均勻即可。\"]",
     "image_url": "/notion-images/cocktails/caipirinha.png",
-    "glass_type": "Rock",
+    "glass_type": "Rocks",
     "published": true,
     "ingredients": [
       {
@@ -1651,7 +1651,7 @@
     "method": "Build",
     "step": "[\"古典杯中加入冰塊。\",\"倒入蘇格蘭威士忌。\",\"加入杏仁利口酒。\",\"輕輕攪拌均勻即可。\"]",
     "image_url": "/notion-images/cocktails/godfather.png",
-    "glass_type": "Rock",
+    "glass_type": "Rocks",
     "published": true,
     "ingredients": [
       {
@@ -1713,7 +1713,7 @@
     "method": "Shake",
     "step": "[\"將琴酒、檸檬汁與糖漿加入雪克杯。\",\"加入冰塊搖盪均勻。\",\"過濾倒入香檳杯中。\",\"加入香檳至滿。\",\"以檸檬皮捲裝飾。\"]",
     "image_url": "/notion-images/cocktails/french_75.png",
-    "glass_type": "Champagne",
+    "glass_type": "Champagne Flute",
     "published": true,
     "ingredients": [
       {
@@ -1799,7 +1799,7 @@
     "method": "Build",
     "step": "[\"杯中加入冰塊。\",\"倒入金巴利與甜苦艾酒。\",\"加入蘇打水至滿。\",\"輕輕攪拌並以橙片裝飾。\"]",
     "image_url": "/notion-images/cocktails/americano.png",
-    "glass_type": "Rock",
+    "glass_type": "Rocks",
     "published": true,
     "ingredients": [
       {
@@ -2186,7 +2186,7 @@
     "method": "Shake",
     "step": "[\"將綠葡萄與糖漿在雪克杯中輕壓。\",\"加入琴酒、金巴利與檸檬汁。\",\"加入冰塊充分搖盪。\",\"過濾倒入裝有冰塊的古典杯中。\"]",
     "image_url": "/notion-images/cocktails/Enzoni.png",
-    "glass_type": "Rock",
+    "glass_type": "Rocks",
     "published": true,
     "ingredients": [
       {
@@ -2272,7 +2272,7 @@
     "method": "Stir",
     "step": "[\"將龍舌蘭與梅茲卡爾加入攪拌杯。\",\"加入少量龍舌蘭糖漿與苦精。\",\"加入冰塊攪拌至冰鎮。\",\"過濾倒入裝有大冰塊的古典杯。\",\"以橙皮裝飾。\"]",
     "image_url": "/notion-images/cocktails/Oaxaca_Old_Fashioned.png",
-    "glass_type": "Rock",
+    "glass_type": "Rocks",
     "published": true,
     "ingredients": [
       {
@@ -2315,7 +2315,7 @@
     "method": "Shake",
     "step": "[\"將黑蘭姆酒、金巴利、鳳梨汁、萊姆汁與糖漿加入雪克杯。\",\"加入冰塊搖盪均勻。\",\"過濾倒入裝有冰塊的杯中。\",\"以鳳梨片裝飾。\"]",
     "image_url": "/notion-images/cocktails/Jungle_Bird.png",
-    "glass_type": "Rock",
+    "glass_type": "Rocks",
     "published": true,
     "ingredients": [
       {
@@ -2364,7 +2364,7 @@
     "method": "Stir",
     "step": "[\"將黑麥威士忌、干邑、甜苦艾酒與草本利口酒加入攪拌杯。\",\"加入冰塊攪拌至冰鎮。\",\"過濾倒入裝有大冰塊的古典杯。\",\"以檸檬皮裝飾。\"]",
     "image_url": "/notion-images/cocktails/Vieux_Carr.png",
-    "glass_type": "Rock",
+    "glass_type": "Rocks",
     "published": true,
     "ingredients": [
       {
@@ -2404,5 +2404,605 @@
         "type": "ingredients"
       }
     ]
+  },
+  {
+    "name": "Monkey Gland",
+    "prep_time": "3",
+    "strength": "Medium",
+    "note": "",
+    "method": "Shake",
+    "step": "[\"將琴酒、柳橙汁與少量石榴糖漿加入雪克杯\",\"杯中可先潤杯少量苦艾酒\",\"加入冰塊搖盪\",\"過濾倒入冰鎮杯中\"]",
+    "image_url": "/notion-images/cocktails/Monkey_Gland.png",
+    "glass_type": "Coupe",
+    "published": false,
+    "ingredients": []
+  },
+  {
+    "name": "Alaska",
+    "prep_time": "3",
+    "strength": "Strong",
+    "note": "",
+    "method": "Stir",
+    "step": "[\"將琴酒與黃香甜酒加入攪拌杯\",\"加入冰塊攪拌至冰鎮\",\"過濾倒入冰鎮杯中\"]",
+    "image_url": "/notion-images/cocktails/Alaska.png",
+    "glass_type": "Coupe",
+    "published": false,
+    "ingredients": []
+  },
+  {
+    "name": "Planter's Punch",
+    "prep_time": "3",
+    "strength": "Medium",
+    "note": "",
+    "method": "Build",
+    "step": "[\"杯中加入冰塊\",\"倒入黑蘭姆酒與檸檬汁\",\"加入糖漿與苦精\",\"輕輕攪拌均勻\"]",
+    "image_url": "/notion-images/cocktails/Planters_Punch.png",
+    "glass_type": "Highball",
+    "published": false,
+    "ingredients": []
+  },
+  {
+    "name": "Illegal",
+    "prep_time": "3",
+    "strength": "Medium-Strong",
+    "note": "",
+    "method": "Shake",
+    "step": "[\"將梅茲卡爾、蘭姆酒、檸檬汁與糖漿加入雪克杯\",\"加入冰塊搖盪\",\"過濾倒入冰鎮杯中\"]",
+    "image_url": "/notion-images/cocktails/Illegal.png",
+    "glass_type": "Coupe",
+    "published": false,
+    "ingredients": []
+  },
+  {
+    "name": "Between the Sheets",
+    "prep_time": "3",
+    "strength": "Strong",
+    "note": "",
+    "method": "Shake",
+    "step": "[\"將白蘭姆酒、干邑與橙酒加入雪克杯\",\"加入冰塊搖盪\",\"過濾倒入冰鎮杯中\"]",
+    "image_url": "/notion-images/cocktails/Between_the_Sheets.png",
+    "glass_type": "Coupe",
+    "published": false,
+    "ingredients": []
+  },
+  {
+    "name": "Bamboo",
+    "prep_time": "3",
+    "strength": "Medium",
+    "note": "",
+    "method": "Stir",
+    "step": "[\"將乾苦艾酒與雪莉酒加入攪拌杯\",\"加入冰塊攪拌\",\"過濾倒入冰鎮杯中\"]",
+    "image_url": "/notion-images/cocktails/Bamboo.png",
+    "glass_type": "Coupe",
+    "published": false,
+    "ingredients": []
+  },
+  {
+    "name": "John Collins",
+    "prep_time": "3",
+    "strength": "Light-Medium",
+    "note": "",
+    "method": "Shake",
+    "step": "[\"將琴酒、檸檬汁與糖漿加入雪克杯\",\"加入冰塊搖盪\",\"倒入高球杯\",\"加入蘇打水至滿\"]",
+    "image_url": "/notion-images/cocktails/John_Collins.png",
+    "glass_type": "Highball",
+    "published": false,
+    "ingredients": []
+  },
+  {
+    "name": "Cobble Hill",
+    "prep_time": "3",
+    "strength": "Strong",
+    "note": "",
+    "method": "Stir",
+    "step": "[\"將黑麥威士忌、乾苦艾酒與甜味酒加入攪拌杯\",\"加入冰塊攪拌\",\"過濾倒入裝有冰塊的杯中\"]",
+    "image_url": "/notion-images/cocktails/Cobble_Hill.png",
+    "glass_type": "Rocks",
+    "published": false,
+    "ingredients": []
+  },
+  {
+    "name": "Bellini",
+    "prep_time": "2",
+    "strength": "Light",
+    "note": "",
+    "method": "Build",
+    "step": "[\"將白桃泥倒入香檳杯\",\"緩緩加入氣泡酒\",\"輕輕攪拌\"]",
+    "image_url": "/notion-images/cocktails/Bellini.png",
+    "glass_type": "Champagne Flute",
+    "published": false,
+    "ingredients": []
+  },
+  {
+    "name": "Spritz Veneziano",
+    "prep_time": "2",
+    "strength": "Light",
+    "note": "",
+    "method": "Build",
+    "step": "[\"紅酒杯中加入冰塊\",\"倒入苦味利口酒\",\"加入氣泡酒與蘇打水\",\"輕輕攪拌\"]",
+    "image_url": "/notion-images/cocktails/Spritz_Veneziano.png",
+    "glass_type": "Wine",
+    "published": false,
+    "ingredients": []
+  },
+  {
+    "name": "Tommy's Margarita",
+    "prep_time": "3",
+    "strength": "Medium-Strong",
+    "note": "",
+    "method": "Shake",
+    "step": "[\"將龍舌蘭、萊姆汁與龍舌蘭糖漿加入雪克杯\",\"加入冰塊充分搖盪\",\"過濾倒入裝有冰塊的古典杯中\"]",
+    "image_url": "/notion-images/cocktails/Tommys_Margarita.png",
+    "glass_type": "Rocks",
+    "published": false,
+    "ingredients": []
+  },
+  {
+    "name": "Caesar",
+    "prep_time": "3",
+    "strength": "Medium",
+    "note": "",
+    "method": "Build",
+    "step": "[\"杯口沾鹽與香料\",\"杯中加入冰塊\",\"倒入伏特加與蛤蜊番茄汁\",\"加入調味料攪拌均勻\"]",
+    "image_url": "/notion-images/cocktails/Caesar.png",
+    "glass_type": "Highball",
+    "published": false,
+    "ingredients": []
+  },
+  {
+    "name": "Sea Breeze",
+    "prep_time": "2",
+    "strength": "Light-Medium",
+    "note": "",
+    "method": "Build",
+    "step": "[\"杯中加入冰塊\",\"倒入伏特加、蔓越莓汁與葡萄柚汁\",\"輕輕攪拌均勻\"]",
+    "image_url": "/notion-images/cocktails/Sea_Breeze.png",
+    "glass_type": "Highball",
+    "published": false,
+    "ingredients": []
+  },
+  {
+    "name": "Army & Navy",
+    "prep_time": "3",
+    "strength": "Medium",
+    "note": "",
+    "method": "Shake",
+    "step": "[\"將琴酒、檸檬汁與杏仁糖漿加入雪克杯\",\"加入冰塊充分搖盪\",\"過濾倒入冰鎮的 Coupe 杯中\"]",
+    "image_url": "/notion-images/cocktails/Army__Navy.png",
+    "glass_type": "Coupe",
+    "published": false,
+    "ingredients": []
+  },
+  {
+    "name": "Brooklyn",
+    "prep_time": "3",
+    "strength": "Strong",
+    "note": "",
+    "method": "Stir",
+    "step": "[\"將黑麥威士忌、乾苦艾酒、櫻桃利口酒與草本苦味酒加入攪拌杯\",\"加入冰塊攪拌至冰鎮\",\"過濾倒入冰鎮杯中\"]",
+    "image_url": "/notion-images/cocktails/Brooklyn.png",
+    "glass_type": "Coupe",
+    "published": false,
+    "ingredients": []
+  },
+  {
+    "name": "Derby",
+    "prep_time": "3",
+    "strength": "Medium",
+    "note": "",
+    "method": "Stir",
+    "step": "[\"將琴酒、甜苦艾酒與橙味苦精加入攪拌杯\",\"加入冰塊攪拌\",\"過濾倒入冰鎮杯中\"]",
+    "image_url": "/notion-images/cocktails/Derby.png",
+    "glass_type": "Coupe",
+    "published": false,
+    "ingredients": []
+  },
+  {
+    "name": "Bijou",
+    "prep_time": "3",
+    "strength": "Strong",
+    "note": "",
+    "method": "Stir",
+    "step": "[\"將琴酒、甜苦艾酒與綠色香甜酒加入攪拌杯\",\"加入冰塊攪拌至冰鎮\",\"過濾倒入冰鎮杯中\",\"以櫻桃裝飾\"]",
+    "image_url": "/notion-images/cocktails/Bijou.png",
+    "glass_type": "Coupe",
+    "published": false,
+    "ingredients": []
+  },
+  {
+    "name": "Pegu Club",
+    "prep_time": "3",
+    "strength": "Medium-Strong",
+    "note": "",
+    "method": "Shake",
+    "step": "[\"將琴酒、橙酒與萊姆汁加入雪克杯\",\"加入冰塊搖盪\",\"過濾倒入冰鎮杯中\"]",
+    "image_url": "/notion-images/cocktails/Pegu_Club.png",
+    "glass_type": "Coupe",
+    "published": false,
+    "ingredients": []
+  },
+  {
+    "name": "Elderflower Spritz",
+    "prep_time": "2",
+    "strength": "Light",
+    "note": "",
+    "method": "Build",
+    "step": "[\"紅酒杯中加入冰塊\",\"倒入接骨木花利口酒\",\"加入氣泡酒與蘇打水\",\"輕輕攪拌\"]",
+    "image_url": "/notion-images/cocktails/Elderflower_Spritz.png",
+    "glass_type": "Wine",
+    "published": false,
+    "ingredients": []
+  },
+  {
+    "name": "Death in the Afternoon",
+    "prep_time": "2",
+    "strength": "Strong",
+    "note": "",
+    "method": "Build",
+    "step": "[\"香檳杯中倒入少量苦艾酒\",\"緩緩加入冰鎮香檳至滿\",\"不需攪拌\"]",
+    "image_url": "/notion-images/cocktails/Death_in_the_Afternoon.png",
+    "glass_type": "Champagne Flute",
+    "published": false,
+    "ingredients": []
+  },
+  {
+    "name": "Horse's Neck",
+    "prep_time": "2",
+    "strength": "Light-Medium",
+    "note": "",
+    "method": "Build",
+    "step": "[\"杯中加入冰塊\",\"倒入白蘭地或威士忌\",\"加入薑汁汽水至滿\",\"以長檸檬皮裝飾\"]",
+    "image_url": "/notion-images/cocktails/Horses_Neck.png",
+    "glass_type": "Highball",
+    "published": false,
+    "ingredients": []
+  },
+  {
+    "name": "Grasshopper",
+    "prep_time": "3",
+    "strength": "Medium",
+    "note": "",
+    "method": "Shake",
+    "step": "[\"將綠薄荷利口酒、可可利口酒與鮮奶油加入雪克杯\",\"加入冰塊搖盪\",\"過濾倒入冰鎮杯中\"]",
+    "image_url": "/notion-images/cocktails/Grasshopper.png",
+    "glass_type": "Coupe",
+    "published": false,
+    "ingredients": []
+  },
+  {
+    "name": "Old Cuban",
+    "prep_time": "4",
+    "strength": "Medium",
+    "note": "",
+    "method": "Shake",
+    "step": "[\"將蘭姆酒、萊姆汁、糖漿與薄荷加入雪克杯\",\"加入冰塊搖盪\",\"過濾倒入杯中\",\"加入香檳至滿\"]",
+    "image_url": "/notion-images/cocktails/Old_Cuban.png",
+    "glass_type": "Coupe",
+    "published": false,
+    "ingredients": []
+  },
+  {
+    "name": "Milano-Torino",
+    "prep_time": "2",
+    "strength": "Medium",
+    "note": "",
+    "method": "Build",
+    "step": "[\"杯中加入冰塊\",\"倒入甜苦艾酒與金巴利\",\"輕輕攪拌\"]",
+    "image_url": "/notion-images/cocktails/Milano-Torino.png",
+    "glass_type": "Rocks",
+    "published": false,
+    "ingredients": []
+  },
+  {
+    "name": "Paradise",
+    "prep_time": "3",
+    "strength": "Medium",
+    "note": "",
+    "method": "Shake",
+    "step": "[\"將琴酒、杏桃白蘭地與柳橙汁加入雪克杯\",\"加入冰塊搖盪\",\"過濾倒入冰鎮杯中\"]",
+    "image_url": "/notion-images/cocktails/Paradise.png",
+    "glass_type": "Coupe",
+    "published": false,
+    "ingredients": []
+  },
+  {
+    "name": "Canchánchara",
+    "prep_time": "3",
+    "strength": "Medium",
+    "note": "",
+    "method": "Build",
+    "step": "[\"將蜂蜜與萊姆汁放入杯中攪拌\",\"加入蘭姆酒\",\"加入冰塊輕輕攪拌\"]",
+    "image_url": "/notion-images/cocktails/Canchnchara.png",
+    "glass_type": "Rocks",
+    "published": false,
+    "ingredients": []
+  },
+  {
+    "name": "Kamikaze",
+    "prep_time": "3",
+    "strength": "Medium-Strong",
+    "note": "",
+    "method": "Shake",
+    "step": "[\"將伏特加、橙酒與萊姆汁加入雪克杯\",\"加入冰塊搖盪\",\"過濾倒入冰鎮杯中\"]",
+    "image_url": "/notion-images/cocktails/Kamikaze.png",
+    "glass_type": "Coupe",
+    "published": false,
+    "ingredients": []
+  },
+  {
+    "name": "Hanky Panky",
+    "prep_time": "3",
+    "strength": "Strong",
+    "note": "",
+    "method": "Stir",
+    "step": "[\"將琴酒、甜苦艾酒與草本苦味酒加入攪拌杯\",\"加入冰塊攪拌\",\"過濾倒入冰鎮杯中\"]",
+    "image_url": "/notion-images/cocktails/Hanky_Panky.png",
+    "glass_type": "Coupe",
+    "published": false,
+    "ingredients": []
+  },
+  {
+    "name": "Ward Eight",
+    "prep_time": "3",
+    "strength": "Medium-Strong",
+    "note": "",
+    "method": "Shake",
+    "step": "[\"將黑麥威士忌、檸檬汁、柳橙汁與石榴糖漿加入雪克杯\",\"加入冰塊搖盪\",\"過濾倒入冰鎮杯中\"]",
+    "image_url": "/notion-images/cocktails/Ward_Eight.png",
+    "glass_type": "Coupe",
+    "published": false,
+    "ingredients": []
+  },
+  {
+    "name": "Blue Lagoon",
+    "prep_time": "2",
+    "strength": "Light-Medium",
+    "note": "",
+    "method": "Build",
+    "step": "[\"杯中加入冰塊\",\"倒入伏特加與藍柑橘酒\",\"加入檸檬汽水至滿\",\"輕輕攪拌\"]",
+    "image_url": "/notion-images/cocktails/Blue_Lagoon.png",
+    "glass_type": "Highball",
+    "published": false,
+    "ingredients": []
+  },
+  {
+    "name": "Champs-Élysées",
+    "prep_time": "3",
+    "strength": "Medium-Strong",
+    "note": "",
+    "method": "Shake",
+    "step": "[\"將干邑、黃香甜酒、檸檬汁與糖漿加入雪克杯\",\"加入冰塊搖盪\",\"過濾倒入冰鎮杯中\"]",
+    "image_url": "/notion-images/cocktails/Champs-lyses.png",
+    "glass_type": "Coupe",
+    "published": false,
+    "ingredients": []
+  },
+  {
+    "name": "Mary Pickford",
+    "prep_time": "3",
+    "strength": "Medium",
+    "note": "",
+    "method": "Shake",
+    "step": "[\"將白蘭姆酒、鳳梨汁、櫻桃利口酒與糖漿加入雪克杯\",\"加入冰塊搖盪均勻\",\"過濾倒入冰鎮杯中\"]",
+    "image_url": "/notion-images/cocktails/Mary_Pickford.png",
+    "glass_type": "Coupe",
+    "published": false,
+    "ingredients": []
+  },
+  {
+    "name": "Porto Flip",
+    "prep_time": "3",
+    "strength": "Strong",
+    "note": "",
+    "method": "Shake",
+    "step": "[\"將波特酒、白蘭地與蛋黃加入雪克杯\",\"加入冰塊搖盪\",\"過濾倒入冰鎮杯中\"]",
+    "image_url": "/notion-images/cocktails/Porto_Flip.png",
+    "glass_type": "Coupe",
+    "published": false,
+    "ingredients": []
+  },
+  {
+    "name": "Barracuda",
+    "prep_time": "3",
+    "strength": "Medium",
+    "note": "",
+    "method": "Shake",
+    "step": "[\"將蘭姆酒、鳳梨汁與檸檬汁加入雪克杯\",\"加入冰塊搖盪\",\"過濾倒入杯中\",\"加入氣泡酒至滿\"]",
+    "image_url": "/notion-images/cocktails/Barracuda.png",
+    "glass_type": "Champagne Flute",
+    "published": false,
+    "ingredients": []
+  },
+  {
+    "name": "Irish Coffee",
+    "prep_time": "4",
+    "strength": "Medium",
+    "note": "熱飲型調酒",
+    "method": "Build",
+    "step": "[\"杯中加入愛爾蘭威士忌與糖\",\"倒入熱咖啡攪拌均勻\",\"表面鋪上輕打發鮮奶油\"]",
+    "image_url": "/notion-images/cocktails/Irish_Coffee.png",
+    "glass_type": "Irish Coffee",
+    "published": false,
+    "ingredients": []
+  },
+  {
+    "name": "Painkiller",
+    "prep_time": "3",
+    "strength": "Medium",
+    "note": "",
+    "method": "Shake",
+    "step": "[\"將黑蘭姆酒、鳳梨汁、柳橙汁與椰奶加入雪克杯\",\"加入冰塊搖盪\",\"倒入裝有冰塊的杯中\",\"撒上肉豆蔻粉\"]",
+    "image_url": "/notion-images/cocktails/Painkiller.png",
+    "glass_type": "Highball",
+    "published": false,
+    "ingredients": []
+  },
+  {
+    "name": "Japanese Slipper",
+    "prep_time": "3",
+    "strength": "Medium",
+    "note": "",
+    "method": "Shake",
+    "step": "[\"將哈密瓜利口酒、橙酒與檸檬汁加入雪克杯\",\"加入冰塊搖盪\",\"過濾倒入冰鎮杯中\"]",
+    "image_url": "/notion-images/cocktails/Japanese_Slipper.png",
+    "glass_type": "Coupe",
+    "published": false,
+    "ingredients": []
+  },
+  {
+    "name": "Lion's Tail",
+    "prep_time": "3",
+    "strength": "Medium-Strong",
+    "note": "",
+    "method": "Shake",
+    "step": "[\"將波本威士忌、萊姆汁、糖漿與多香果利口酒加入雪克杯\",\"加入冰塊搖盪\",\"過濾倒入冰鎮杯中\"]",
+    "image_url": "/notion-images/cocktails/Lions_Tail.png",
+    "glass_type": "Coupe",
+    "published": false,
+    "ingredients": []
+  },
+  {
+    "name": "La Paloma",
+    "prep_time": "2",
+    "strength": "Light-Medium",
+    "note": "",
+    "method": "Build",
+    "step": "[\"杯中加入冰塊\",\"倒入龍舌蘭\",\"加入葡萄柚汽水與萊姆汁\",\"輕輕攪拌\"]",
+    "image_url": "/notion-images/cocktails/La_Paloma.png",
+    "glass_type": "Highball",
+    "published": false,
+    "ingredients": []
+  },
+  {
+    "name": "Angel Face",
+    "prep_time": "3",
+    "strength": "Strong",
+    "note": "",
+    "method": "Shake",
+    "step": "[\"將琴酒、蘋果白蘭地與杏桃白蘭地加入雪克杯\",\"加入冰塊搖盪\",\"過濾倒入冰鎮杯中\"]",
+    "image_url": "/notion-images/cocktails/Angel_Face.png",
+    "glass_type": "Coupe",
+    "published": false,
+    "ingredients": []
+  },
+  {
+    "name": "Remember the Maine",
+    "prep_time": "3",
+    "strength": "Strong",
+    "note": "",
+    "method": "Stir",
+    "step": "[\"將黑麥威士忌、甜苦艾酒與櫻桃利口酒加入攪拌杯\",\"加入冰塊攪拌\",\"過濾倒入冰鎮杯中\"]",
+    "image_url": "/notion-images/cocktails/Remember_the_Maine.png",
+    "glass_type": "Coupe",
+    "published": false,
+    "ingredients": []
+  },
+  {
+    "name": "French Martini",
+    "prep_time": "3",
+    "strength": "Medium",
+    "note": "",
+    "method": "Shake",
+    "step": "[\"將伏特加、覆盆子利口酒與鳳梨汁加入雪克杯\",\"加入冰塊搖盪\",\"過濾倒入冰鎮杯中\"]",
+    "image_url": "/notion-images/cocktails/French_Martini.png",
+    "glass_type": "Martini",
+    "published": false,
+    "ingredients": []
+  },
+  {
+    "name": "Gimlet",
+    "prep_time": "3",
+    "strength": "Medium",
+    "note": "",
+    "method": "Shake",
+    "step": "[\"將琴酒與萊姆汁加入雪克杯\",\"加入冰塊充分搖盪\",\"過濾倒入冰鎮杯中\"]",
+    "image_url": "/notion-images/cocktails/Gimlet.png",
+    "glass_type": "Coupe",
+    "published": false,
+    "ingredients": []
+  },
+  {
+    "name": "Martinez",
+    "prep_time": "3",
+    "strength": "Strong",
+    "note": "Martini 前身之一",
+    "method": "Stir",
+    "step": "[\"將老湯姆琴酒與甜苦艾酒加入攪拌杯\",\"加入冰塊攪拌\",\"過濾倒入冰鎮杯中\"]",
+    "image_url": "/notion-images/cocktails/Martinez.png",
+    "glass_type": "Coupe",
+    "published": false,
+    "ingredients": []
+  },
+  {
+    "name": "Harvey Wallbanger",
+    "prep_time": "2",
+    "strength": "Light-Medium",
+    "note": "",
+    "method": "Build",
+    "step": "[\"高球杯中加入冰塊\",\"倒入伏特加與柳橙汁\",\"緩緩加入加利安奴利口酒\",\"輕輕攪拌\"]",
+    "image_url": "/notion-images/cocktails/Harvey_Wallbanger.png",
+    "glass_type": "Highball",
+    "published": false,
+    "ingredients": []
+  },
+  {
+    "name": "White Lady",
+    "prep_time": "3",
+    "strength": "Medium",
+    "note": "",
+    "method": "Shake",
+    "step": "[\"將琴酒、橙酒與檸檬汁加入雪克杯\",\"加入冰塊搖盪\",\"過濾倒入冰鎮杯中\"]",
+    "image_url": "/notion-images/cocktails/White_Lady.png",
+    "glass_type": "Coupe",
+    "published": false,
+    "ingredients": []
+  },
+  {
+    "name": "Golden Dream",
+    "prep_time": "3",
+    "strength": "Medium",
+    "note": "",
+    "method": "Shake",
+    "step": "[\"將橙酒、草本利口酒與鮮奶油加入雪克杯\",\"加入冰塊搖盪\",\"過濾倒入冰鎮杯中\"]",
+    "image_url": "/notion-images/cocktails/Golden_Dream.png",
+    "glass_type": "Coupe",
+    "published": false,
+    "ingredients": []
+  },
+  {
+    "name": "Lucien Gaudin",
+    "prep_time": "3",
+    "strength": "Strong",
+    "note": "",
+    "method": "Stir",
+    "step": "[\"將琴酒、金巴利、橙酒與乾苦艾酒加入攪拌杯\",\"加入冰塊攪拌\",\"過濾倒入冰鎮杯中\"]",
+    "image_url": "/notion-images/cocktails/Lucien_Gaudin.png",
+    "glass_type": "Coupe",
+    "published": false,
+    "ingredients": []
+  },
+  {
+    "name": "Lemon Drop Martini",
+    "prep_time": "3",
+    "strength": "Medium",
+    "note": "",
+    "method": "Shake",
+    "step": "[\"將伏特加、檸檬汁與糖漿加入雪克杯\",\"加入冰塊充分搖盪\",\"過濾倒入糖邊的 Martini 杯中\"]",
+    "image_url": "/notion-images/cocktails/Lemon_Drop_Martini.png",
+    "glass_type": "Martini",
+    "published": false,
+    "ingredients": []
+  },
+  {
+    "name": "Casino",
+    "prep_time": "3",
+    "strength": "Medium",
+    "note": "",
+    "method": "Shake",
+    "step": "[\"將琴酒、櫻桃利口酒、橙味苦精與檸檬汁加入雪克杯\",\"加入冰塊搖盪均勻\",\"過濾倒入冰鎮杯中\"]",
+    "image_url": "/notion-images/cocktails/Casino.png",
+    "glass_type": "Coupe",
+    "published": false,
+    "ingredients": []
   }
 ]
