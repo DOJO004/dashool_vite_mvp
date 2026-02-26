@@ -1,9 +1,14 @@
 import type { Language } from './i18n';
+import type { DictionaryKey } from './i18n';
 
 type TermKind = 'strength' | 'method' | 'glass';
 
 function normalizeTermKey(value: string): string {
-  return value.trim().toLowerCase().replace(/\s+/g, ' ');
+  return value
+    .trim()
+    .toLowerCase()
+    .replace(/[’‘`´]/g, "'")
+    .replace(/\s+/g, ' ');
 }
 
 const zhTwStrengthMap: Record<string, string> = {
@@ -22,6 +27,7 @@ const zhTwMethodMap: Record<string, string> = {
 
 const zhTwGlassMap: Record<string, string> = {
   rock: '古典杯',
+  rocks: '古典杯',
   martini: '馬丁尼杯',
   highball: '高球杯',
   coupe: '碟型杯',
@@ -126,6 +132,71 @@ const zhTwIngredientMap: Record<string, string> = {
   'Yellow Chartreuse': '黃色夏翠絲',
 };
 
+const cocktailNameKeyMap: Record<string, DictionaryKey> = {
+  negroni: 'cocktailNameNegroni',
+  'old fashioned': 'cocktailNameOldFashioned',
+  'whisky sour': 'cocktailNameWhiskySour',
+  boulevardier: 'cocktailNameBoulevardier',
+  'mai tai': 'cocktailNameMaiTai',
+  caipirinha: 'cocktailNameCaipirinha',
+  sazerac: 'cocktailNameSazerac',
+  'black russian': 'cocktailNameBlackRussian',
+  americano: 'cocktailNameAmericano',
+  bramble: 'cocktailNameBramble',
+  penicillin: 'cocktailNamePenicillin',
+  'rusty nail': 'cocktailNameRustyNail',
+  'white russian': 'cocktailNameWhiteRussian',
+  godfather: 'cocktailNameGodfather',
+  daiquiri: 'cocktailNameDaiquiri',
+  margarita: 'cocktailNameMargarita',
+  martini: 'cocktailNameMartini',
+  cosmopolitan: 'cocktailNameCosmopolitan',
+  'espresso martini': 'cocktailNameEspressoMartini',
+  vesper: 'cocktailNameVesper',
+  'gin tonic': 'cocktailNameGinTonic',
+  mojito: 'cocktailNameMojito',
+  'tom collins': 'cocktailNameTomCollins',
+  paloma: 'cocktailNamePaloma',
+  "dark 'n' stormy": 'cocktailNameDarkNStormy',
+  'dark n stormy': 'cocktailNameDarkNStormy',
+  'singapore sling': 'cocktailNameSingaporeSling',
+  'gin fizz': 'cocktailNameGinFizz',
+  'rum punch': 'cocktailNameRumPunch',
+  'el diablo': 'cocktailNameElDiablo',
+  'ramos gin fizz': 'cocktailNameRamosGinFizz',
+  'tequila sunrise': 'cocktailNameTequilaSunrise',
+  'cuba libre': 'cocktailNameCubaLibre',
+  manhattan: 'cocktailNameManhattan',
+  sidecar: 'cocktailNameSidecar',
+  'pisco sour': 'cocktailNamePiscoSour',
+  'clover club': 'cocktailNameCloverClub',
+  'moscow mule': 'cocktailNameMoscowMule',
+  'paper plane': 'cocktailNamePaperPlane',
+  'hemingway daiquiri': 'cocktailNameHemingwayDaiquiri',
+  'corpse reviver no.2': 'cocktailNameCorpseReviverNo2',
+  "bee's knees": 'cocktailNameBeesKnees',
+  'brandy alexander': 'cocktailNameBrandyAlexander',
+  aviation: 'cocktailNameAviation',
+  'last word': 'cocktailNameLastWord',
+  'blood and sand': 'cocktailNameBloodAndSand',
+  southside: 'cocktailNameSouthside',
+  'aperol spritz': 'cocktailNameAperolSpritz',
+  'french 75': 'cocktailNameFrench75',
+  'kir royale': 'cocktailNameKirRoyale',
+  'mint julep': 'cocktailNameMintJulep',
+  'hotel nacional special': 'cocktailNameHotelNacionalSpecial',
+  "queen's park swizzle": 'cocktailNameQueensParkSwizzle',
+  'chartreuse swizzle': 'cocktailNameChartreuseSwizzle',
+  enzoni: 'cocktailNameEnzoni',
+  'jungle bird': 'cocktailNameJungleBird',
+  'monte cassino': 'cocktailNameMonteCassino',
+  'naked and famous': 'cocktailNameNakedAndFamous',
+  'oaxaca old fashioned': 'cocktailNameOaxacaOldFashioned',
+  'trinidad sour': 'cocktailNameTrinidadSour',
+  'vieux carré': 'cocktailNameVieuxCarre',
+  'vieux carre': 'cocktailNameVieuxCarre',
+};
+
 export function localizeCocktailTerm(
   language: Language,
   kind: TermKind,
@@ -152,4 +223,17 @@ export function localizeIngredientName(
     ([name]) => normalizeTermKey(name) === key,
   );
   return found?.[1] || value;
+}
+
+export function localizeCocktailName(
+  language: Language,
+  value: string | null | undefined,
+  t: (key: DictionaryKey) => string,
+): string {
+  if (!value) return '';
+  if (language === 'en') return value;
+
+  const key = cocktailNameKeyMap[normalizeTermKey(value)];
+  if (!key) return value;
+  return t(key);
 }

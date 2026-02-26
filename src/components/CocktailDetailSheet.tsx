@@ -3,7 +3,11 @@ import type { Cocktail, Ingredient } from '../types/cocktail';
 import type { CocktailRecommendation } from '../services/recommendation';
 import type { VolumeUnit } from '../i18n';
 import { useI18n } from '../i18n';
-import { localizeCocktailTerm, localizeIngredientName } from '../cocktailTerms';
+import {
+  localizeCocktailName,
+  localizeCocktailTerm,
+  localizeIngredientName,
+} from '../cocktailTerms';
 
 type CocktailDetailSheetProps = {
   cocktail: Cocktail | null;
@@ -195,6 +199,14 @@ export default function CocktailDetailSheet({
     return ingredientDisplayNameMap.get(key) || name;
   }
 
+  const localizedCocktailName = cocktail
+    ? localizeCocktailName(language, cocktail.name, t)
+    : '';
+  const englishCocktailName = cocktail?.name || '';
+  const showLocalizedCocktailName =
+    localizedCocktailName.trim().toLowerCase() !==
+    englishCocktailName.trim().toLowerCase();
+
   function renderStatusLabel(recommendationValue: CocktailRecommendation | null): string {
     if (!recommendationValue) return t('detailStatusNoRecommendation');
     if (recommendationValue.status === 'can_make') {
@@ -240,7 +252,7 @@ export default function CocktailDetailSheet({
               {cocktail.image_url ? (
                 <img
                   src={cocktail.image_url}
-                  alt={cocktail.name}
+                  alt={localizedCocktailName}
                   className='h-80 w-full object-cover'
                 />
               ) : (
@@ -272,8 +284,13 @@ export default function CocktailDetailSheet({
 
               <div className='absolute bottom-5 left-4 right-4'>
                 <h2 className='text-5xl font-semibold leading-none'>
-                  {cocktail.name}
+                  {englishCocktailName}
                 </h2>
+                {showLocalizedCocktailName && (
+                  <p className='mt-2 text-sm text-white/75'>
+                    {localizedCocktailName}
+                  </p>
+                )}
                 <p className='mt-3 inline-flex rounded-full bg-black/45 px-3 py-1 text-xs font-semibold text-[#f4af25]'>
                   {renderStatusLabel(recommendation)}
                 </p>

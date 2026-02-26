@@ -33,6 +33,7 @@ import {
   normalizeIngredientName,
   type CocktailRecommendation,
 } from './services/recommendation';
+import { localizeCocktailName } from './cocktailTerms';
 
 function statusRank(status: CocktailRecommendation['status']): number {
   if (status === 'can_make') return 0;
@@ -89,14 +90,47 @@ function getArticlePath(article: Article): string {
   return buildArticlePathFromValue(fallbackSlug) || '/articles';
 }
 
+const BASE_SPIRIT_ALIASES: Record<string, string[]> = {
+  gin: ['gin'],
+  whisky: ['whisky', 'whiskey', 'bourbon', 'scotch', 'rye'],
+  vodka: ['vodka'],
+  tequila: ['tequila', 'mezcal'],
+  rum: ['rum', 'rhum', 'cachaca'],
+  brandy: ['brandy', 'cognac', 'armagnac', 'calvados', 'pisco'],
+};
+
+function matchesBaseWineQuery(cocktail: Cocktail, query: string): boolean {
+  const normalized = query.trim().toLowerCase();
+  if (!normalized) return true;
+
+  const terms = BASE_SPIRIT_ALIASES[normalized] || [normalized];
+
+  return cocktail.ingredients.some((ingredient) => {
+    if ((ingredient.type || '').toLowerCase() !== 'base wine') return false;
+    const name = (ingredient.name || '').toLowerCase();
+    return terms.some((term) => name.includes(term));
+  });
+}
+
+const QUICK_SEARCH_KEYWORDS = [
+  { value: 'classics', labelKey: 'quickSearchClassics' },
+  { value: 'gin', labelKey: 'quickSearchGin' },
+  { value: 'whisky', labelKey: 'quickSearchWhisky' },
+  { value: 'vodka', labelKey: 'quickSearchVodka' },
+  { value: 'tequila', labelKey: 'quickSearchTequila' },
+  { value: 'rum', labelKey: 'quickSearchRum' },
+  { value: 'brandy', labelKey: 'quickSearchBrandy' },
+] as const;
+
 function App() {
-  const { t } = useI18n();
+  const { language, t } = useI18n();
   const [rows, setRows] = useState<Cocktail[]>([]);
   const [loading, setLoading] = useState(true);
   const [isBooting, setIsBooting] = useState(true);
   const [isBootFading, setIsBootFading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [query, setQuery] = useState('');
+  const [baseWineFilter, setBaseWineFilter] = useState('');
   const [debouncedQuery, setDebouncedQuery] = useState('');
   const [selectedCocktail, setSelectedCocktail] = useState<Cocktail | null>(
     null,
@@ -437,7 +471,7 @@ function App() {
   const setupError = getSupabaseSetupError();
 
   const cocktails = useMemo(() => rows.filter((row) => row.published), [rows]);
-  const normalizedQuery = debouncedQuery.trim().toLowerCase();
+  const normalizedNameQuery = debouncedQuery.trim().toLowerCase();
 
   const inventorySet = useMemo(() => new Set(inventoryNames), [inventoryNames]);
   const inventoryNormalized = useMemo(
@@ -446,9 +480,17 @@ function App() {
   );
 
   const cocktailCards = useMemo(() => {
-    const filtered = cocktails.filter((row) =>
-      row.name.toLowerCase().includes(normalizedQuery),
-    );
+    const filtered = cocktails.filter((row) => {
+      const localizedName = localizeCocktailName(language, row.name, t);
+      const matchesName = row.name
+        .toLowerCase()
+        .includes(normalizedNameQuery);
+      const matchesLocalizedName = localizedName
+        .toLowerCase()
+        .includes(normalizedNameQuery);
+      const matchesBaseWine = matchesBaseWineQuery(row, baseWineFilter);
+      return (matchesName || matchesLocalizedName) && matchesBaseWine;
+    });
 
     if (!session) {
       return filtered
@@ -487,9 +529,12 @@ function App() {
   }, [
     cocktails,
     inventoryNormalized,
-    normalizedQuery,
+    normalizedNameQuery,
+    baseWineFilter,
+    language,
     session,
     showCraftableOnly,
+    t,
   ]);
 
   const selectedRecommendation = useMemo(() => {
@@ -668,9 +713,31 @@ function App() {
           </p>
         )}
 
-        <p className='mb-3 text-label text-white/45'>
-          {t('sectionExploreClassics')}
-        </p>
+        <div className='mb-4 overflow-x-auto pb-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden'>
+          <div className='flex min-w-max gap-2 pr-2'>
+            {QUICK_SEARCH_KEYWORDS.map(({ value, labelKey }) => {
+              const isClassics = value === 'classics';
+              const targetFilter = isClassics ? '' : value;
+              const isActive =
+                (isClassics && baseWineFilter === '') ||
+                baseWineFilter === value;
+
+              return (
+                <button
+                  key={value}
+                  type='button'
+                  onClick={() => setBaseWineFilter(targetFilter)}
+                  className={`rounded-full border px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.04em] transition ${
+                    isActive
+                      ? 'border-[#f4af25] bg-[#f4af25]/15 text-[#f4af25]'
+                      : 'border-white/20 text-white/75 hover:border-white/35 hover:text-white'
+                  }`}>
+                  {t(labelKey)}
+                </button>
+              );
+            })}
+          </div>
+        </div>
 
         {authError && (
           <p className='mb-4 text-sm text-red-300'>
@@ -700,10 +767,16 @@ function App() {
 
           {!loading &&
             !error &&
-            cocktailCards.map(({ row }, index) => (
-              <article
-                key={`${row.name || 'cocktail'}-${index}`}
-                className='group'>
+            cocktailCards.map(({ row }, index) => {
+              const englishName = row.name;
+              const localizedName = localizeCocktailName(language, row.name, t);
+              const showLocalizedName =
+                localizedName.trim().toLowerCase() !==
+                englishName.trim().toLowerCase();
+              return (
+                <article
+                  key={`${row.name || 'cocktail'}-${index}`}
+                  className='group'>
                 <button
                   type='button'
                   onClick={() => setSelectedCocktail(row)}
@@ -712,7 +785,7 @@ function App() {
                     {row.image_url ? (
                       <img
                         src={row.image_url}
-                        alt={row.name}
+                        alt={localizedName}
                         className='h-full w-full object-cover object-[50%_32%]'
                         loading='lazy'
                       />
@@ -725,13 +798,19 @@ function App() {
 
                     <div className='absolute bottom-2.5 left-2.5 right-2.5'>
                       <h2 className='card-title line-clamp-2 text-white'>
-                        {row.name}
+                        {englishName}
                       </h2>
+                      {showLocalizedName && (
+                        <p className='mt-1 line-clamp-1 text-[11px] text-white/70'>
+                          {localizedName}
+                        </p>
+                      )}
                     </div>
                   </div>
                 </button>
-              </article>
-            ))}
+                </article>
+              );
+            })}
         </section>
       </div>
 
