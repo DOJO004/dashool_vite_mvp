@@ -30,12 +30,6 @@ export default function DownloadAppSheet({
   function handleSheetTouchStart(event: TouchEvent<HTMLElement>) {
     const touch = event.touches[0];
     if (!touch) return;
-
-    if (touch.clientX > 32) {
-      edgeSwipeStart.current = null;
-      return;
-    }
-
     edgeSwipeStart.current = { x: touch.clientX, y: touch.clientY };
   }
 

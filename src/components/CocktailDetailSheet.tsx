@@ -152,13 +152,6 @@ export default function CocktailDetailSheet({
   function handleSheetTouchStart(event: TouchEvent<HTMLElement>) {
     const touch = event.touches[0];
     if (!touch) return;
-
-    const nearLeftEdge = touch.clientX <= 32;
-    if (!nearLeftEdge) {
-      edgeSwipeStart.current = null;
-      return;
-    }
-
     edgeSwipeStart.current = { x: touch.clientX, y: touch.clientY };
   }
 

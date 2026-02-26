@@ -27,12 +27,6 @@ export default function AboutSheet({ open, onClose }: AboutSheetProps) {
   function handleSheetTouchStart(event: TouchEvent<HTMLElement>) {
     const touch = event.touches[0];
     if (!touch) return;
-
-    if (touch.clientX > 32) {
-      edgeSwipeStart.current = null;
-      return;
-    }
-
     edgeSwipeStart.current = { x: touch.clientX, y: touch.clientY };
   }
 
@@ -101,7 +95,9 @@ export default function AboutSheet({ open, onClose }: AboutSheetProps) {
           </header>
 
           <section className='space-y-5 text-white/85'>
-            <h3 className='text-xl font-semibold text-white'>{t('aboutTitle')}</h3>
+            <h3 className='text-xl font-semibold text-white'>
+              {t('aboutTitle')}
+            </h3>
             <p className='leading-relaxed'>{t('aboutIntro')}</p>
             <p className='leading-relaxed'>{t('aboutDisclaimer')}</p>
             <div className='rounded-2xl border border-white/15 bg-white/5 p-4'>
@@ -112,9 +108,9 @@ export default function AboutSheet({ open, onClose }: AboutSheetProps) {
                 {t('aboutContactHint')}
               </p>
               <a
-                href='mailto:dojo@dashool.com'
+                href='mailto:support@dashool.com'
                 className='mt-2 inline-block text-lg font-medium text-[#f4af25]'>
-                dojo@dashool.com
+                support@dashool.com
               </a>
             </div>
           </section>
