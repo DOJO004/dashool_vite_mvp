@@ -155,7 +155,7 @@ export default function ArticleSheet({
         return (
           <blockquote
             key={key}
-            className='my-2 border-l-2 border-[#f4af25]/65 pl-3 text-sm italic text-white/80'>
+            className='my-4 border-l-2 border-[#f4af25]/65 pl-3 text-base italic text-white/80'>
             {renderRichText(block.data?.rich_text)}
           </blockquote>
         );
@@ -165,14 +165,14 @@ export default function ArticleSheet({
           return <div key={key} className='h-4' aria-hidden='true' />;
         }
         return (
-          <p key={key} className='text-sm leading-relaxed text-white/78'>
+          <p key={key} className='text-base leading-loose text-white/78'>
             {renderRichText(block.data?.rich_text)}
           </p>
         );
       }
       if (block.type === 'bulleted_list_item') {
         return (
-          <p key={key} className='text-sm leading-relaxed text-white/78'>
+          <p key={key} className='text-base leading-loose text-white/78'>
             <span className='mr-1 text-[#d4a426]'>•</span>
             {renderRichText(block.data?.rich_text)}
           </p>
@@ -180,7 +180,7 @@ export default function ArticleSheet({
       }
       if (block.type === 'numbered_list_item') {
         return (
-          <p key={key} className='text-sm leading-relaxed text-white/78'>
+          <p key={key} className='text-base leading-loose text-white/78'>
             {renderRichText(block.data?.rich_text)}
           </p>
         );
@@ -216,7 +216,7 @@ export default function ArticleSheet({
       return (
         <div key={key} className='space-y-2'>
           {text && (
-            <p className='text-sm leading-relaxed text-white/78'>
+            <p className='text-base leading-loose text-white/78'>
               {renderRichText(block.data?.rich_text)}
             </p>
           )}
@@ -229,7 +229,7 @@ export default function ArticleSheet({
   function renderContent(content: Article['content']) {
     if (typeof content === 'string') {
       return (
-        <p className='whitespace-pre-line text-sm leading-relaxed text-white/75'>
+        <p className='whitespace-pre-line text-base leading-loose text-white/75'>
           {content}
         </p>
       );
@@ -346,7 +346,7 @@ export default function ArticleSheet({
           )}
 
           {!article ? (
-            <p className='text-sm text-white/60'>{t('articlesEmpty')}</p>
+            <p className='text-base text-white/60'>{t('articlesEmpty')}</p>
           ) : (
             <article className='space-y-4'>
               <div className='text-[11px] font-semibold uppercase tracking-[0.14em] text-[#d4a426]'>
