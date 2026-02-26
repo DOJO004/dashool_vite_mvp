@@ -258,7 +258,7 @@
     "strength": "Strong",
     "note": "",
     "method": "Stir",
-    "step": "1. 攪拌杯加入冰塊。 2. 倒入琴酒與不甜苦艾酒。 3. 攪拌約20秒至充分冰鎮。 4. 過濾倒入預冰的馬丁尼杯。 5. 以橄欖或檸檬皮裝飾。",
+    "step": "[\"攪拌杯加入冰塊。\",\"倒入琴酒與不甜苦艾酒。\",\"攪拌約20秒至充分冰鎮。\",\"過濾倒入預冰的馬丁尼杯。\",\"以橄欖或檸檬皮裝飾。\"]",
     "image_url": "/notion-images/cocktails/maritni.png",
     "glass_type": "Martini",
     "published": true,
