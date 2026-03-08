@@ -1,75 +1,123 @@
 [
   {
     "name": "Absinthe",
-    "type": "base_spirit"
+    "type": "ingredients"
   },
   {
     "name": "Agave Syrup",
-    "type": "sweetener"
+    "type": "ingredients"
+  },
+  {
+    "name": "Aged Rum",
+    "type": "base wine"
+  },
+  {
+    "name": "Allspice Dram",
+    "type": "ingredients"
   },
   {
     "name": "Amaretto",
-    "type": "liqueur"
+    "type": "ingredients"
+  },
+  {
+    "name": "Amaro",
+    "type": "ingredients"
   },
   {
     "name": "Amaro Nonino",
-    "type": "liqueur"
+    "type": "ingredients"
+  },
+  {
+    "name": "Amer Picon",
+    "type": "ingredients"
   },
   {
     "name": "Angostura Bitters",
-    "type": "bitters"
+    "type": "garnish"
   },
   {
     "name": "Aperol",
-    "type": "liqueur"
+    "type": "ingredients"
+  },
+  {
+    "name": "Apple Brandy",
+    "type": "base wine"
+  },
+  {
+    "name": "Apricot Brandy",
+    "type": "ingredients"
   },
   {
     "name": "Apricot Liqueur",
-    "type": "liqueur"
+    "type": "ingredients"
   },
   {
     "name": "Bénédictine",
-    "type": "liqueur"
+    "type": "ingredients"
   },
   {
     "name": "Blackberry",
-    "type": "fruit"
+    "type": "garnish"
   },
   {
     "name": "Blended Scotch Whisky",
-    "type": "base_spirit"
+    "type": "base wine"
+  },
+  {
+    "name": "Blue Curaçao",
+    "type": "ingredients"
   },
   {
     "name": "Bourbon",
-    "type": "base_spirit"
+    "type": "base wine"
   },
   {
     "name": "Brandy",
-    "type": "base_spirit"
+    "type": "base wine"
   },
   {
     "name": "Cachaça",
-    "type": "base_spirit"
+    "type": "base wine"
   },
   {
     "name": "Campari",
-    "type": "liqueur"
+    "type": "ingredients"
   },
   {
     "name": "Candied Ginger",
     "type": "garnish"
   },
   {
+    "name": "Celery Stick",
+    "type": "garnish"
+  },
+  {
+    "name": "Chambord",
+    "type": "ingredients"
+  },
+  {
     "name": "Champagne",
-    "type": "fortified_wine"
+    "type": "base wine"
   },
   {
     "name": "Cherry",
-    "type": "fruit"
+    "type": "garnish"
   },
   {
     "name": "Cherry Heering",
-    "type": "liqueur"
+    "type": "ingredients"
+  },
+  {
+    "name": "Cherry Liqueur",
+    "type": "ingredients"
+  },
+  {
+    "name": "Clamato Juice",
+    "type": "ingredients"
+  },
+  {
+    "name": "Coconut Cream",
+    "type": "ingredients"
   },
   {
     "name": "Coffee Beans",
@@ -77,107 +125,171 @@
   },
   {
     "name": "Coffee Liqueur",
-    "type": "liqueur"
+    "type": "ingredients"
+  },
+  {
+    "name": "Cognac",
+    "type": "base wine"
   },
   {
     "name": "Cognac Brandy",
-    "type": "base_spirit"
+    "type": "base wine"
   },
   {
     "name": "Cointreau",
-    "type": "liqueur"
+    "type": "ingredients"
   },
   {
     "name": "Cola",
-    "type": "soda"
+    "type": "ingredients"
   },
   {
     "name": "Cranberry Juice",
-    "type": "juice"
+    "type": "ingredients"
   },
   {
     "name": "Cream",
-    "type": "dairy"
+    "type": "ingredients"
+  },
+  {
+    "name": "Cream Float",
+    "type": "garnish"
+  },
+  {
+    "name": "Crème de Cacao",
+    "type": "base wine"
   },
   {
     "name": "Crème de Cassis",
-    "type": "liqueur"
+    "type": "ingredients"
   },
   {
     "name": "Crème de Mûre",
-    "type": "liqueur"
+    "type": "ingredients"
   },
   {
     "name": "Crème de Violette",
-    "type": "liqueur"
+    "type": "ingredients"
+  },
+  {
+    "name": "Cucumber Slice",
+    "type": "ingredients"
   },
   {
     "name": "Dark Crème de Cacao",
-    "type": "liqueur"
+    "type": "ingredients"
   },
   {
     "name": "Dark Rum",
-    "type": "base_spirit"
+    "type": "base wine"
   },
   {
     "name": "Drambuie",
-    "type": "liqueur"
+    "type": "ingredients"
+  },
+  {
+    "name": "Dry Sherry",
+    "type": "base wine"
   },
   {
     "name": "Dry Vermouth",
-    "type": "fortified_wine"
+    "type": "ingredients"
   },
   {
     "name": "Egg White",
-    "type": "other"
+    "type": "ingredients"
+  },
+  {
+    "name": "Egg Yolk",
+    "type": "ingredients"
+  },
+  {
+    "name": "Elderflower Liqueur",
+    "type": "ingredients"
   },
   {
     "name": "Espresso",
-    "type": "other"
+    "type": "ingredients"
   },
   {
     "name": "Falernum",
-    "type": "liqueur"
+    "type": "ingredients"
+  },
+  {
+    "name": "Fernet Branca",
+    "type": "ingredients"
+  },
+  {
+    "name": "Galliano",
+    "type": "ingredients"
   },
   {
     "name": "Gin",
-    "type": "base_spirit"
+    "type": "base wine"
+  },
+  {
+    "name": "Ginger Ale",
+    "type": "ingredients"
   },
   {
     "name": "Ginger Beer",
-    "type": "soda"
+    "type": "ingredients"
+  },
+  {
+    "name": "Gold Rum",
+    "type": "base wine"
   },
   {
     "name": "Grapefruit Juice",
-    "type": "juice"
+    "type": "ingredients"
   },
   {
     "name": "Grapefruit Soda",
-    "type": "soda"
+    "type": "ingredients"
   },
   {
     "name": "Green Chartreuse",
-    "type": "liqueur"
+    "type": "ingredients"
+  },
+  {
+    "name": "Green Crème de Menthe",
+    "type": "base wine"
   },
   {
     "name": "Green Grapes",
-    "type": "fruit"
+    "type": "ingredients"
   },
   {
     "name": "Grenadine",
-    "type": "syrup"
+    "type": "ingredients"
   },
   {
     "name": "Honey",
-    "type": "sweetener"
+    "type": "ingredients"
+  },
+  {
+    "name": "Honey Syrup",
+    "type": "ingredients"
+  },
+  {
+    "name": "Hot Coffee",
+    "type": "ingredients"
+  },
+  {
+    "name": "Hot Sauce",
+    "type": "ingredients"
+  },
+  {
+    "name": "Irish Whiskey",
+    "type": "base wine"
   },
   {
     "name": "Islay Scotch Whisky",
-    "type": "base_spirit"
+    "type": "ingredients"
   },
   {
     "name": "Lemon Juice",
-    "type": "juice"
+    "type": "ingredients"
   },
   {
     "name": "Lemon Peel",
@@ -185,19 +297,23 @@
   },
   {
     "name": "Lemon Slice",
-    "type": "garnish"
+    "type": "ingredients"
   },
   {
     "name": "Lemon Twist",
     "type": "garnish"
   },
   {
+    "name": "Lemonade",
+    "type": "ingredients"
+  },
+  {
     "name": "Lillet Blanc",
-    "type": "fortified_wine"
+    "type": "ingredients"
   },
   {
     "name": "Lime Juice",
-    "type": "juice"
+    "type": "ingredients"
   },
   {
     "name": "Lime Twist",
@@ -208,20 +324,28 @@
     "type": "garnish"
   },
   {
+    "name": "Lime Wheel",
+    "type": "garnish"
+  },
+  {
     "name": "London Dry Gin",
-    "type": "base_spirit"
+    "type": "base wine"
   },
   {
     "name": "Maraschino",
-    "type": "liqueur"
+    "type": "ingredients"
   },
   {
     "name": "Mezcal",
-    "type": "base_spirit"
+    "type": "base wine"
+  },
+  {
+    "name": "Midori",
+    "type": "base wine"
   },
   {
     "name": "Mint Leaves",
-    "type": "garnish"
+    "type": "ingredients"
   },
   {
     "name": "Mint Sprig",
@@ -232,20 +356,28 @@
     "type": "garnish"
   },
   {
+    "name": "Old Tom Gin",
+    "type": "base wine"
+  },
+  {
     "name": "Olive",
     "type": "garnish"
   },
   {
+    "name": "Orange Bitters",
+    "type": "ingredients"
+  },
+  {
     "name": "Orange Curaçao",
-    "type": "liqueur"
+    "type": "ingredients"
   },
   {
     "name": "Orange Flower Water",
-    "type": "other"
+    "type": "ingredients"
   },
   {
     "name": "Orange Juice",
-    "type": "juice"
+    "type": "ingredients"
   },
   {
     "name": "Orange Peel",
@@ -260,91 +392,123 @@
     "type": "garnish"
   },
   {
+    "name": "Orgeat",
+    "type": "ingredients"
+  },
+  {
     "name": "Orgeat Syrup",
-    "type": "syrup"
+    "type": "ingredients"
+  },
+  {
+    "name": "Overproof Rum",
+    "type": "base wine"
   },
   {
     "name": "Peychaud’s Bitters",
-    "type": "bitters"
+    "type": "ingredients"
   },
   {
     "name": "Pineapple",
-    "type": "fruit"
+    "type": "garnish"
   },
   {
     "name": "Pineapple Juice",
-    "type": "juice"
+    "type": "ingredients"
   },
   {
     "name": "Pisco",
-    "type": "base_spirit"
+    "type": "base wine"
+  },
+  {
+    "name": "Port",
+    "type": "base wine"
   },
   {
     "name": "Prosecco",
-    "type": "fortified_wine"
+    "type": "ingredients"
   },
   {
     "name": "Raspberry Syrup",
-    "type": "syrup"
+    "type": "ingredients"
+  },
+  {
+    "name": "Rye Whiskey",
+    "type": "base wine"
   },
   {
     "name": "Rye Whisky",
-    "type": "base_spirit"
+    "type": "base wine"
   },
   {
     "name": "Salt",
-    "type": "other"
+    "type": "garnish"
   },
   {
     "name": "Scotch Whisky",
-    "type": "base_spirit"
+    "type": "base wine"
   },
   {
     "name": "Simple Syrup",
-    "type": "syrup"
+    "type": "ingredients"
   },
   {
     "name": "Soda Water",
-    "type": "soda"
+    "type": "ingredients"
   },
   {
     "name": "Sugar",
-    "type": "sweetener"
+    "type": "ingredients"
   },
   {
     "name": "Sugar Cube",
-    "type": "sweetener"
+    "type": "ingredients"
+  },
+  {
+    "name": "Sugar Rim",
+    "type": "garnish"
   },
   {
     "name": "Sugar Syrup",
-    "type": "syrup"
+    "type": "garnish"
   },
   {
     "name": "Sweet Vermouth",
-    "type": "fortified_wine"
+    "type": "ingredients"
   },
   {
     "name": "Tequila",
-    "type": "base_spirit"
+    "type": "base wine"
+  },
+  {
+    "name": "Tequila Blanco",
+    "type": "base wine"
   },
   {
     "name": "Tonic Water",
-    "type": "soda"
+    "type": "ingredients"
   },
   {
     "name": "Triple Sec",
-    "type": "liqueur"
+    "type": "ingredients"
   },
   {
     "name": "Vodka",
-    "type": "base_spirit"
+    "type": "base wine"
+  },
+  {
+    "name": "White Peach Purée",
+    "type": "ingredients"
   },
   {
     "name": "White Rum",
-    "type": "base_spirit"
+    "type": "base wine"
+  },
+  {
+    "name": "Worcestershire Sauce",
+    "type": "ingredients"
   },
   {
     "name": "Yellow Chartreuse",
-    "type": "liqueur"
+    "type": "ingredients"
   }
 ]

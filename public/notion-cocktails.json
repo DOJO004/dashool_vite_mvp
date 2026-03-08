@@ -86,7 +86,7 @@
       },
       {
         "name": "Lime Juice",
-        "quantity": 25,
+        "quantity": 30,
         "unit": "ml",
         "type": "ingredients"
       },
@@ -197,8 +197,8 @@
       },
       {
         "name": "Soda Water",
-        "quantity": 60,
-        "unit": "top up",
+        "quantity": null,
+        "unit": "top",
         "type": "ingredients"
       },
       {
@@ -2414,8 +2414,33 @@
     "step": "[\"將琴酒、柳橙汁與少量石榴糖漿加入雪克杯\",\"杯中可先潤杯少量苦艾酒\",\"加入冰塊搖盪\",\"過濾倒入冰鎮杯中\"]",
     "image_url": "/notion-images/cocktails/Monkey_Gland.png",
     "glass_type": "Coupe",
-    "published": false,
-    "ingredients": []
+    "published": true,
+    "ingredients": [
+      {
+        "name": "Gin",
+        "quantity": 45,
+        "unit": "ml",
+        "type": "base wine"
+      },
+      {
+        "name": "Absinthe",
+        "quantity": 0,
+        "unit": null,
+        "type": "ingredients"
+      },
+      {
+        "name": "Grenadine",
+        "quantity": 5,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Orange Juice",
+        "quantity": 45,
+        "unit": "ml",
+        "type": "ingredients"
+      }
+    ]
   },
   {
     "name": "Alaska",
@@ -2426,8 +2451,27 @@
     "step": "[\"將琴酒與黃香甜酒加入攪拌杯\",\"加入冰塊攪拌至冰鎮\",\"過濾倒入冰鎮杯中\"]",
     "image_url": "/notion-images/cocktails/Alaska.png",
     "glass_type": "Coupe",
-    "published": false,
-    "ingredients": []
+    "published": true,
+    "ingredients": [
+      {
+        "name": "Gin",
+        "quantity": 45,
+        "unit": "ml",
+        "type": "base wine"
+      },
+      {
+        "name": "Yellow Chartreuse",
+        "quantity": 15,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Lemon Twist",
+        "quantity": 1,
+        "unit": "piece",
+        "type": "garnish"
+      }
+    ]
   },
   {
     "name": "Planter's Punch",
@@ -2438,8 +2482,39 @@
     "step": "[\"杯中加入冰塊\",\"倒入黑蘭姆酒與檸檬汁\",\"加入糖漿與苦精\",\"輕輕攪拌均勻\"]",
     "image_url": "/notion-images/cocktails/Planters_Punch.png",
     "glass_type": "Highball",
-    "published": false,
-    "ingredients": []
+    "published": true,
+    "ingredients": [
+      {
+        "name": "Dark Rum",
+        "quantity": 45,
+        "unit": "ml",
+        "type": "base wine"
+      },
+      {
+        "name": "Angostura Bitters",
+        "quantity": 2,
+        "unit": "dash",
+        "type": "ingredients"
+      },
+      {
+        "name": "Lime Juice",
+        "quantity": 20,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Simple Syrup",
+        "quantity": 15,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Lime Wheel",
+        "quantity": 1,
+        "unit": "piece",
+        "type": "garnish"
+      }
+    ]
   },
   {
     "name": "Illegal",
@@ -2450,8 +2525,45 @@
     "step": "[\"將梅茲卡爾、蘭姆酒、檸檬汁與糖漿加入雪克杯\",\"加入冰塊搖盪\",\"過濾倒入冰鎮杯中\"]",
     "image_url": "/notion-images/cocktails/Illegal.png",
     "glass_type": "Coupe",
-    "published": false,
-    "ingredients": []
+    "published": true,
+    "ingredients": [
+      {
+        "name": "Mezcal",
+        "quantity": 30,
+        "unit": "ml",
+        "type": "base wine"
+      },
+      {
+        "name": "Overproof Rum",
+        "quantity": 15,
+        "unit": "ml",
+        "type": "base wine"
+      },
+      {
+        "name": "Lime Juice",
+        "quantity": 20,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Maraschino",
+        "quantity": 10,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Simple Syrup",
+        "quantity": 15,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Lime Twist",
+        "quantity": 1,
+        "unit": "piece",
+        "type": "garnish"
+      }
+    ]
   },
   {
     "name": "Between the Sheets",
@@ -2462,8 +2574,33 @@
     "step": "[\"將白蘭姆酒、干邑與橙酒加入雪克杯\",\"加入冰塊搖盪\",\"過濾倒入冰鎮杯中\"]",
     "image_url": "/notion-images/cocktails/Between_the_Sheets.png",
     "glass_type": "Coupe",
-    "published": false,
-    "ingredients": []
+    "published": true,
+    "ingredients": [
+      {
+        "name": "Cognac",
+        "quantity": 30,
+        "unit": "ml",
+        "type": "base wine"
+      },
+      {
+        "name": "White Rum",
+        "quantity": 30,
+        "unit": "ml",
+        "type": "base wine"
+      },
+      {
+        "name": "Lemon Juice",
+        "quantity": 20,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Triple Sec",
+        "quantity": 20,
+        "unit": "ml",
+        "type": "ingredients"
+      }
+    ]
   },
   {
     "name": "Bamboo",
@@ -2474,8 +2611,33 @@
     "step": "[\"將乾苦艾酒與雪莉酒加入攪拌杯\",\"加入冰塊攪拌\",\"過濾倒入冰鎮杯中\"]",
     "image_url": "/notion-images/cocktails/Bamboo.png",
     "glass_type": "Coupe",
-    "published": false,
-    "ingredients": []
+    "published": true,
+    "ingredients": [
+      {
+        "name": "Dry Sherry",
+        "quantity": 45,
+        "unit": "ml",
+        "type": "base wine"
+      },
+      {
+        "name": "Dry Vermouth",
+        "quantity": 45,
+        "unit": "ml",
+        "type": "base wine"
+      },
+      {
+        "name": "Orange Bitters",
+        "quantity": 1,
+        "unit": "dash",
+        "type": "ingredients"
+      },
+      {
+        "name": "Lemon Twist",
+        "quantity": 1,
+        "unit": "piece",
+        "type": "garnish"
+      }
+    ]
   },
   {
     "name": "John Collins",
@@ -2486,8 +2648,39 @@
     "step": "[\"將琴酒、檸檬汁與糖漿加入雪克杯\",\"加入冰塊搖盪\",\"倒入高球杯\",\"加入蘇打水至滿\"]",
     "image_url": "/notion-images/cocktails/John_Collins.png",
     "glass_type": "Highball",
-    "published": false,
-    "ingredients": []
+    "published": true,
+    "ingredients": [
+      {
+        "name": "Gin",
+        "quantity": 45,
+        "unit": "ml",
+        "type": "base wine"
+      },
+      {
+        "name": "Lemon Juice",
+        "quantity": 25,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Simple Syrup",
+        "quantity": 15,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Soda Water",
+        "quantity": null,
+        "unit": "top",
+        "type": "ingredients"
+      },
+      {
+        "name": "Lemon Slice",
+        "quantity": 1,
+        "unit": "piece",
+        "type": "garnish"
+      }
+    ]
   },
   {
     "name": "Cobble Hill",
@@ -2498,8 +2691,39 @@
     "step": "[\"將黑麥威士忌、乾苦艾酒與甜味酒加入攪拌杯\",\"加入冰塊攪拌\",\"過濾倒入裝有冰塊的杯中\"]",
     "image_url": "/notion-images/cocktails/Cobble_Hill.png",
     "glass_type": "Rocks",
-    "published": false,
-    "ingredients": []
+    "published": true,
+    "ingredients": [
+      {
+        "name": "Rye Whiskey",
+        "quantity": 45,
+        "unit": "ml",
+        "type": "base wine"
+      },
+      {
+        "name": "Amaro",
+        "quantity": 10,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Cucumber Slice",
+        "quantity": 1,
+        "unit": "piece",
+        "type": "ingredients"
+      },
+      {
+        "name": "Dry Vermouth",
+        "quantity": 20,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Cucumber Slice",
+        "quantity": 1,
+        "unit": "piece",
+        "type": "garnish"
+      }
+    ]
   },
   {
     "name": "Bellini",
@@ -2510,8 +2734,21 @@
     "step": "[\"將白桃泥倒入香檳杯\",\"緩緩加入氣泡酒\",\"輕輕攪拌\"]",
     "image_url": "/notion-images/cocktails/Bellini.png",
     "glass_type": "Champagne Flute",
-    "published": false,
-    "ingredients": []
+    "published": true,
+    "ingredients": [
+      {
+        "name": "Prosecco",
+        "quantity": 90,
+        "unit": "ml",
+        "type": "base wine"
+      },
+      {
+        "name": "White Peach Purée",
+        "quantity": 45,
+        "unit": "ml",
+        "type": "ingredients"
+      }
+    ]
   },
   {
     "name": "Spritz Veneziano",
@@ -2522,8 +2759,33 @@
     "step": "[\"紅酒杯中加入冰塊\",\"倒入苦味利口酒\",\"加入氣泡酒與蘇打水\",\"輕輕攪拌\"]",
     "image_url": "/notion-images/cocktails/Spritz_Veneziano.png",
     "glass_type": "Wine",
-    "published": false,
-    "ingredients": []
+    "published": true,
+    "ingredients": [
+      {
+        "name": "Aperol",
+        "quantity": 60,
+        "unit": "ml",
+        "type": "base wine"
+      },
+      {
+        "name": "Prosecco",
+        "quantity": 90,
+        "unit": "ml",
+        "type": "base wine"
+      },
+      {
+        "name": "Soda Water",
+        "quantity": 30,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Orange Slice",
+        "quantity": 1,
+        "unit": "piece",
+        "type": "garnish"
+      }
+    ]
   },
   {
     "name": "Tommy's Margarita",
@@ -2534,8 +2796,33 @@
     "step": "[\"將龍舌蘭、萊姆汁與龍舌蘭糖漿加入雪克杯\",\"加入冰塊充分搖盪\",\"過濾倒入裝有冰塊的古典杯中\"]",
     "image_url": "/notion-images/cocktails/Tommys_Margarita.png",
     "glass_type": "Rocks",
-    "published": false,
-    "ingredients": []
+    "published": true,
+    "ingredients": [
+      {
+        "name": "Tequila Blanco",
+        "quantity": 60,
+        "unit": "ml",
+        "type": "base wine"
+      },
+      {
+        "name": "Agave Syrup",
+        "quantity": 15,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Lime Juice",
+        "quantity": 30,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Lime Wheel",
+        "quantity": 1,
+        "unit": "piece",
+        "type": "garnish"
+      }
+    ]
   },
   {
     "name": "Caesar",
@@ -2546,8 +2833,39 @@
     "step": "[\"杯口沾鹽與香料\",\"杯中加入冰塊\",\"倒入伏特加與蛤蜊番茄汁\",\"加入調味料攪拌均勻\"]",
     "image_url": "/notion-images/cocktails/Caesar.png",
     "glass_type": "Highball",
-    "published": false,
-    "ingredients": []
+    "published": true,
+    "ingredients": [
+      {
+        "name": "Vodka",
+        "quantity": 45,
+        "unit": "ml",
+        "type": "base wine"
+      },
+      {
+        "name": "Clamato Juice",
+        "quantity": 120,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Hot Sauce",
+        "quantity": 2,
+        "unit": "dash",
+        "type": "ingredients"
+      },
+      {
+        "name": "Worcestershire Sauce",
+        "quantity": 3,
+        "unit": "dash",
+        "type": "ingredients"
+      },
+      {
+        "name": "Celery Stick",
+        "quantity": 1,
+        "unit": "piece",
+        "type": "garnish"
+      }
+    ]
   },
   {
     "name": "Sea Breeze",
@@ -2558,8 +2876,33 @@
     "step": "[\"杯中加入冰塊\",\"倒入伏特加、蔓越莓汁與葡萄柚汁\",\"輕輕攪拌均勻\"]",
     "image_url": "/notion-images/cocktails/Sea_Breeze.png",
     "glass_type": "Highball",
-    "published": false,
-    "ingredients": []
+    "published": true,
+    "ingredients": [
+      {
+        "name": "Vodka",
+        "quantity": 45,
+        "unit": "ml",
+        "type": "base wine"
+      },
+      {
+        "name": "Cranberry Juice",
+        "quantity": 90,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Grapefruit Juice",
+        "quantity": 45,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Lime Wheel",
+        "quantity": 1,
+        "unit": "piece",
+        "type": "garnish"
+      }
+    ]
   },
   {
     "name": "Army & Navy",
@@ -2570,8 +2913,33 @@
     "step": "[\"將琴酒、檸檬汁與杏仁糖漿加入雪克杯\",\"加入冰塊充分搖盪\",\"過濾倒入冰鎮的 Coupe 杯中\"]",
     "image_url": "/notion-images/cocktails/Army__Navy.png",
     "glass_type": "Coupe",
-    "published": false,
-    "ingredients": []
+    "published": true,
+    "ingredients": [
+      {
+        "name": "Gin",
+        "quantity": 60,
+        "unit": "ml",
+        "type": "base wine"
+      },
+      {
+        "name": "Lemon Juice",
+        "quantity": 20,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Orgeat",
+        "quantity": 15,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Lemon Twist",
+        "quantity": 1,
+        "unit": "piece",
+        "type": "garnish"
+      }
+    ]
   },
   {
     "name": "Brooklyn",
@@ -2582,8 +2950,39 @@
     "step": "[\"將黑麥威士忌、乾苦艾酒、櫻桃利口酒與草本苦味酒加入攪拌杯\",\"加入冰塊攪拌至冰鎮\",\"過濾倒入冰鎮杯中\"]",
     "image_url": "/notion-images/cocktails/Brooklyn.png",
     "glass_type": "Coupe",
-    "published": false,
-    "ingredients": []
+    "published": true,
+    "ingredients": [
+      {
+        "name": "Rye Whiskey",
+        "quantity": 45,
+        "unit": "ml",
+        "type": "base wine"
+      },
+      {
+        "name": "Amer Picon",
+        "quantity": 5,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Dry Vermouth",
+        "quantity": 20,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Maraschino",
+        "quantity": 10,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Cherry",
+        "quantity": 1,
+        "unit": "piece",
+        "type": "garnish"
+      }
+    ]
   },
   {
     "name": "Derby",
@@ -2594,8 +2993,33 @@
     "step": "[\"將琴酒、甜苦艾酒與橙味苦精加入攪拌杯\",\"加入冰塊攪拌\",\"過濾倒入冰鎮杯中\"]",
     "image_url": "/notion-images/cocktails/Derby.png",
     "glass_type": "Coupe",
-    "published": false,
-    "ingredients": []
+    "published": true,
+    "ingredients": [
+      {
+        "name": "Gin",
+        "quantity": 60,
+        "unit": "ml",
+        "type": "base wine"
+      },
+      {
+        "name": "Orange Bitters",
+        "quantity": 1,
+        "unit": "dash",
+        "type": "ingredients"
+      },
+      {
+        "name": "Sweet Vermouth",
+        "quantity": 15,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Lemon Twist",
+        "quantity": 1,
+        "unit": "piece",
+        "type": "garnish"
+      }
+    ]
   },
   {
     "name": "Bijou",
@@ -2606,8 +3030,33 @@
     "step": "[\"將琴酒、甜苦艾酒與綠色香甜酒加入攪拌杯\",\"加入冰塊攪拌至冰鎮\",\"過濾倒入冰鎮杯中\",\"以櫻桃裝飾\"]",
     "image_url": "/notion-images/cocktails/Bijou.png",
     "glass_type": "Coupe",
-    "published": false,
-    "ingredients": []
+    "published": true,
+    "ingredients": [
+      {
+        "name": "Gin",
+        "quantity": 30,
+        "unit": "ml",
+        "type": "base wine"
+      },
+      {
+        "name": "Sweet Vermouth",
+        "quantity": 30,
+        "unit": "ml",
+        "type": "base wine"
+      },
+      {
+        "name": "Green Chartreuse",
+        "quantity": 15,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Cherry",
+        "quantity": 1,
+        "unit": "piece",
+        "type": "garnish"
+      }
+    ]
   },
   {
     "name": "Pegu Club",
@@ -2618,8 +3067,39 @@
     "step": "[\"將琴酒、橙酒與萊姆汁加入雪克杯\",\"加入冰塊搖盪\",\"過濾倒入冰鎮杯中\"]",
     "image_url": "/notion-images/cocktails/Pegu_Club.png",
     "glass_type": "Coupe",
-    "published": false,
-    "ingredients": []
+    "published": true,
+    "ingredients": [
+      {
+        "name": "Gin",
+        "quantity": 60,
+        "unit": "ml",
+        "type": "base wine"
+      },
+      {
+        "name": "Angostura Bitters",
+        "quantity": 1,
+        "unit": "dash",
+        "type": "ingredients"
+      },
+      {
+        "name": "Lime Juice",
+        "quantity": 20,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Triple Sec",
+        "quantity": 15,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Lime Twist",
+        "quantity": 1,
+        "unit": "piece",
+        "type": "garnish"
+      }
+    ]
   },
   {
     "name": "Elderflower Spritz",
@@ -2630,8 +3110,33 @@
     "step": "[\"紅酒杯中加入冰塊\",\"倒入接骨木花利口酒\",\"加入氣泡酒與蘇打水\",\"輕輕攪拌\"]",
     "image_url": "/notion-images/cocktails/Elderflower_Spritz.png",
     "glass_type": "Wine",
-    "published": false,
-    "ingredients": []
+    "published": true,
+    "ingredients": [
+      {
+        "name": "Prosecco",
+        "quantity": 90,
+        "unit": "ml",
+        "type": "base wine"
+      },
+      {
+        "name": "Elderflower Liqueur",
+        "quantity": 45,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Soda Water",
+        "quantity": 30,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Lemon Slice",
+        "quantity": 1,
+        "unit": "piece",
+        "type": "garnish"
+      }
+    ]
   },
   {
     "name": "Death in the Afternoon",
@@ -2642,8 +3147,21 @@
     "step": "[\"香檳杯中倒入少量苦艾酒\",\"緩緩加入冰鎮香檳至滿\",\"不需攪拌\"]",
     "image_url": "/notion-images/cocktails/Death_in_the_Afternoon.png",
     "glass_type": "Champagne Flute",
-    "published": false,
-    "ingredients": []
+    "published": true,
+    "ingredients": [
+      {
+        "name": "Absinthe",
+        "quantity": 30,
+        "unit": "ml",
+        "type": "base wine"
+      },
+      {
+        "name": "Champagne",
+        "quantity": 120,
+        "unit": "ml",
+        "type": "ingredients"
+      }
+    ]
   },
   {
     "name": "Horse's Neck",
@@ -2654,8 +3172,27 @@
     "step": "[\"杯中加入冰塊\",\"倒入白蘭地或威士忌\",\"加入薑汁汽水至滿\",\"以長檸檬皮裝飾\"]",
     "image_url": "/notion-images/cocktails/Horses_Neck.png",
     "glass_type": "Highball",
-    "published": false,
-    "ingredients": []
+    "published": true,
+    "ingredients": [
+      {
+        "name": "Brandy",
+        "quantity": 45,
+        "unit": "ml",
+        "type": "base wine"
+      },
+      {
+        "name": "Ginger Ale",
+        "quantity": null,
+        "unit": "top",
+        "type": "ingredients"
+      },
+      {
+        "name": "Lemon Peel",
+        "quantity": 1,
+        "unit": "piece",
+        "type": "garnish"
+      }
+    ]
   },
   {
     "name": "Grasshopper",
@@ -2666,8 +3203,27 @@
     "step": "[\"將綠薄荷利口酒、可可利口酒與鮮奶油加入雪克杯\",\"加入冰塊搖盪\",\"過濾倒入冰鎮杯中\"]",
     "image_url": "/notion-images/cocktails/Grasshopper.png",
     "glass_type": "Coupe",
-    "published": false,
-    "ingredients": []
+    "published": true,
+    "ingredients": [
+      {
+        "name": "Crème de Cacao",
+        "quantity": 30,
+        "unit": "ml",
+        "type": "base wine"
+      },
+      {
+        "name": "Green Crème de Menthe",
+        "quantity": 30,
+        "unit": "ml",
+        "type": "base wine"
+      },
+      {
+        "name": "Cream",
+        "quantity": 30,
+        "unit": "ml",
+        "type": "ingredients"
+      }
+    ]
   },
   {
     "name": "Old Cuban",
@@ -2678,8 +3234,39 @@
     "step": "[\"將蘭姆酒、萊姆汁、糖漿與薄荷加入雪克杯\",\"加入冰塊搖盪\",\"過濾倒入杯中\",\"加入香檳至滿\"]",
     "image_url": "/notion-images/cocktails/Old_Cuban.png",
     "glass_type": "Coupe",
-    "published": false,
-    "ingredients": []
+    "published": true,
+    "ingredients": [
+      {
+        "name": "Aged Rum",
+        "quantity": 45,
+        "unit": "ml",
+        "type": "base wine"
+      },
+      {
+        "name": "Champagne",
+        "quantity": 60,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Lime Juice",
+        "quantity": 20,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Mint Leaves",
+        "quantity": 6,
+        "unit": "leaf",
+        "type": "ingredients"
+      },
+      {
+        "name": "Simple Syrup",
+        "quantity": 15,
+        "unit": "ml",
+        "type": "ingredients"
+      }
+    ]
   },
   {
     "name": "Milano-Torino",
@@ -2690,8 +3277,27 @@
     "step": "[\"杯中加入冰塊\",\"倒入甜苦艾酒與金巴利\",\"輕輕攪拌\"]",
     "image_url": "/notion-images/cocktails/Milano-Torino.png",
     "glass_type": "Rocks",
-    "published": false,
-    "ingredients": []
+    "published": true,
+    "ingredients": [
+      {
+        "name": "Campari",
+        "quantity": 45,
+        "unit": "ml",
+        "type": "base wine"
+      },
+      {
+        "name": "Sweet Vermouth",
+        "quantity": 45,
+        "unit": "ml",
+        "type": "base wine"
+      },
+      {
+        "name": "Orange Slice",
+        "quantity": 1,
+        "unit": "piece",
+        "type": "garnish"
+      }
+    ]
   },
   {
     "name": "Paradise",
@@ -2702,8 +3308,27 @@
     "step": "[\"將琴酒、杏桃白蘭地與柳橙汁加入雪克杯\",\"加入冰塊搖盪\",\"過濾倒入冰鎮杯中\"]",
     "image_url": "/notion-images/cocktails/Paradise.png",
     "glass_type": "Coupe",
-    "published": false,
-    "ingredients": []
+    "published": true,
+    "ingredients": [
+      {
+        "name": "Gin",
+        "quantity": 45,
+        "unit": "ml",
+        "type": "base wine"
+      },
+      {
+        "name": "Apricot Brandy",
+        "quantity": 15,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Orange Juice",
+        "quantity": 30,
+        "unit": "ml",
+        "type": "ingredients"
+      }
+    ]
   },
   {
     "name": "Canchánchara",
@@ -2714,8 +3339,27 @@
     "step": "[\"將蜂蜜與萊姆汁放入杯中攪拌\",\"加入蘭姆酒\",\"加入冰塊輕輕攪拌\"]",
     "image_url": "/notion-images/cocktails/Canchnchara.png",
     "glass_type": "Rocks",
-    "published": false,
-    "ingredients": []
+    "published": true,
+    "ingredients": [
+      {
+        "name": "White Rum",
+        "quantity": 60,
+        "unit": "ml",
+        "type": "base wine"
+      },
+      {
+        "name": "Honey Syrup",
+        "quantity": 15,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Lime Juice",
+        "quantity": 20,
+        "unit": "ml",
+        "type": "ingredients"
+      }
+    ]
   },
   {
     "name": "Kamikaze",
@@ -2726,8 +3370,27 @@
     "step": "[\"將伏特加、橙酒與萊姆汁加入雪克杯\",\"加入冰塊搖盪\",\"過濾倒入冰鎮杯中\"]",
     "image_url": "/notion-images/cocktails/Kamikaze.png",
     "glass_type": "Coupe",
-    "published": false,
-    "ingredients": []
+    "published": true,
+    "ingredients": [
+      {
+        "name": "Vodka",
+        "quantity": 45,
+        "unit": "ml",
+        "type": "base wine"
+      },
+      {
+        "name": "Lime Juice",
+        "quantity": 20,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Triple Sec",
+        "quantity": 20,
+        "unit": "ml",
+        "type": "ingredients"
+      }
+    ]
   },
   {
     "name": "Hanky Panky",
@@ -2738,8 +3401,27 @@
     "step": "[\"將琴酒、甜苦艾酒與草本苦味酒加入攪拌杯\",\"加入冰塊攪拌\",\"過濾倒入冰鎮杯中\"]",
     "image_url": "/notion-images/cocktails/Hanky_Panky.png",
     "glass_type": "Coupe",
-    "published": false,
-    "ingredients": []
+    "published": true,
+    "ingredients": [
+      {
+        "name": "Gin",
+        "quantity": 45,
+        "unit": "ml",
+        "type": "base wine"
+      },
+      {
+        "name": "Fernet Branca",
+        "quantity": 5,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Sweet Vermouth",
+        "quantity": 45,
+        "unit": "ml",
+        "type": "ingredients"
+      }
+    ]
   },
   {
     "name": "Ward Eight",
@@ -2750,8 +3432,33 @@
     "step": "[\"將黑麥威士忌、檸檬汁、柳橙汁與石榴糖漿加入雪克杯\",\"加入冰塊搖盪\",\"過濾倒入冰鎮杯中\"]",
     "image_url": "/notion-images/cocktails/Ward_Eight.png",
     "glass_type": "Coupe",
-    "published": false,
-    "ingredients": []
+    "published": true,
+    "ingredients": [
+      {
+        "name": "Rye Whiskey",
+        "quantity": 60,
+        "unit": "ml",
+        "type": "base wine"
+      },
+      {
+        "name": "Grenadine",
+        "quantity": 10,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Lemon Juice",
+        "quantity": 20,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Orange Juice",
+        "quantity": 20,
+        "unit": "ml",
+        "type": "ingredients"
+      }
+    ]
   },
   {
     "name": "Blue Lagoon",
@@ -2762,8 +3469,27 @@
     "step": "[\"杯中加入冰塊\",\"倒入伏特加與藍柑橘酒\",\"加入檸檬汽水至滿\",\"輕輕攪拌\"]",
     "image_url": "/notion-images/cocktails/Blue_Lagoon.png",
     "glass_type": "Highball",
-    "published": false,
-    "ingredients": []
+    "published": true,
+    "ingredients": [
+      {
+        "name": "Vodka",
+        "quantity": 45,
+        "unit": "ml",
+        "type": "base wine"
+      },
+      {
+        "name": "Blue Curaçao",
+        "quantity": 20,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Lemonade",
+        "quantity": null,
+        "unit": "top",
+        "type": "ingredients"
+      }
+    ]
   },
   {
     "name": "Champs-Élysées",
@@ -2774,8 +3500,33 @@
     "step": "[\"將干邑、黃香甜酒、檸檬汁與糖漿加入雪克杯\",\"加入冰塊搖盪\",\"過濾倒入冰鎮杯中\"]",
     "image_url": "/notion-images/cocktails/Champs-lyses.png",
     "glass_type": "Coupe",
-    "published": false,
-    "ingredients": []
+    "published": true,
+    "ingredients": [
+      {
+        "name": "Cognac",
+        "quantity": 45,
+        "unit": "ml",
+        "type": "base wine"
+      },
+      {
+        "name": "Lemon Juice",
+        "quantity": 20,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Simple Syrup",
+        "quantity": 10,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Yellow Chartreuse",
+        "quantity": 15,
+        "unit": "ml",
+        "type": "ingredients"
+      }
+    ]
   },
   {
     "name": "Mary Pickford",
@@ -2786,8 +3537,33 @@
     "step": "[\"將白蘭姆酒、鳳梨汁、櫻桃利口酒與糖漿加入雪克杯\",\"加入冰塊搖盪均勻\",\"過濾倒入冰鎮杯中\"]",
     "image_url": "/notion-images/cocktails/Mary_Pickford.png",
     "glass_type": "Coupe",
-    "published": false,
-    "ingredients": []
+    "published": true,
+    "ingredients": [
+      {
+        "name": "White Rum",
+        "quantity": 45,
+        "unit": "ml",
+        "type": "base wine"
+      },
+      {
+        "name": "Grenadine",
+        "quantity": 10,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Maraschino",
+        "quantity": 5,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Pineapple Juice",
+        "quantity": 45,
+        "unit": "ml",
+        "type": "ingredients"
+      }
+    ]
   },
   {
     "name": "Porto Flip",
@@ -2798,8 +3574,27 @@
     "step": "[\"將波特酒、白蘭地與蛋黃加入雪克杯\",\"加入冰塊搖盪\",\"過濾倒入冰鎮杯中\"]",
     "image_url": "/notion-images/cocktails/Porto_Flip.png",
     "glass_type": "Coupe",
-    "published": false,
-    "ingredients": []
+    "published": true,
+    "ingredients": [
+      {
+        "name": "Brandy",
+        "quantity": 15,
+        "unit": "ml",
+        "type": "base wine"
+      },
+      {
+        "name": "Port",
+        "quantity": 45,
+        "unit": "ml",
+        "type": "base wine"
+      },
+      {
+        "name": "Egg Yolk",
+        "quantity": 1,
+        "unit": "piece",
+        "type": "ingredients"
+      }
+    ]
   },
   {
     "name": "Barracuda",
@@ -2810,8 +3605,33 @@
     "step": "[\"將蘭姆酒、鳳梨汁與檸檬汁加入雪克杯\",\"加入冰塊搖盪\",\"過濾倒入杯中\",\"加入氣泡酒至滿\"]",
     "image_url": "/notion-images/cocktails/Barracuda.png",
     "glass_type": "Champagne Flute",
-    "published": false,
-    "ingredients": []
+    "published": true,
+    "ingredients": [
+      {
+        "name": "Gold Rum",
+        "quantity": 45,
+        "unit": "ml",
+        "type": "base wine"
+      },
+      {
+        "name": "Champagne",
+        "quantity": 60,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Galliano",
+        "quantity": 5,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Pineapple Juice",
+        "quantity": 60,
+        "unit": "ml",
+        "type": "ingredients"
+      }
+    ]
   },
   {
     "name": "Irish Coffee",
@@ -2822,8 +3642,33 @@
     "step": "[\"杯中加入愛爾蘭威士忌與糖\",\"倒入熱咖啡攪拌均勻\",\"表面鋪上輕打發鮮奶油\"]",
     "image_url": "/notion-images/cocktails/Irish_Coffee.png",
     "glass_type": "Irish Coffee",
-    "published": false,
-    "ingredients": []
+    "published": true,
+    "ingredients": [
+      {
+        "name": "Irish Whiskey",
+        "quantity": 45,
+        "unit": "ml",
+        "type": "base wine"
+      },
+      {
+        "name": "Hot Coffee",
+        "quantity": 120,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Sugar",
+        "quantity": 1,
+        "unit": "tsp",
+        "type": "ingredients"
+      },
+      {
+        "name": "Cream Float",
+        "quantity": 1,
+        "unit": "layer",
+        "type": "garnish"
+      }
+    ]
   },
   {
     "name": "Painkiller",
@@ -2834,8 +3679,39 @@
     "step": "[\"將黑蘭姆酒、鳳梨汁、柳橙汁與椰奶加入雪克杯\",\"加入冰塊搖盪\",\"倒入裝有冰塊的杯中\",\"撒上肉豆蔻粉\"]",
     "image_url": "/notion-images/cocktails/Painkiller.png",
     "glass_type": "Highball",
-    "published": false,
-    "ingredients": []
+    "published": true,
+    "ingredients": [
+      {
+        "name": "Dark Rum",
+        "quantity": 60,
+        "unit": "ml",
+        "type": "base wine"
+      },
+      {
+        "name": "Coconut Cream",
+        "quantity": 30,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Orange Juice",
+        "quantity": 30,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Pineapple Juice",
+        "quantity": 90,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Nutmeg",
+        "quantity": 1,
+        "unit": "grate",
+        "type": "garnish"
+      }
+    ]
   },
   {
     "name": "Japanese Slipper",
@@ -2846,8 +3722,27 @@
     "step": "[\"將哈密瓜利口酒、橙酒與檸檬汁加入雪克杯\",\"加入冰塊搖盪\",\"過濾倒入冰鎮杯中\"]",
     "image_url": "/notion-images/cocktails/Japanese_Slipper.png",
     "glass_type": "Coupe",
-    "published": false,
-    "ingredients": []
+    "published": true,
+    "ingredients": [
+      {
+        "name": "Midori",
+        "quantity": 30,
+        "unit": "ml",
+        "type": "base wine"
+      },
+      {
+        "name": "Lemon Juice",
+        "quantity": 30,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Triple Sec",
+        "quantity": 30,
+        "unit": "ml",
+        "type": "ingredients"
+      }
+    ]
   },
   {
     "name": "Lion's Tail",
@@ -2858,20 +3753,33 @@
     "step": "[\"將波本威士忌、萊姆汁、糖漿與多香果利口酒加入雪克杯\",\"加入冰塊搖盪\",\"過濾倒入冰鎮杯中\"]",
     "image_url": "/notion-images/cocktails/Lions_Tail.png",
     "glass_type": "Coupe",
-    "published": false,
-    "ingredients": []
-  },
-  {
-    "name": "La Paloma",
-    "prep_time": "2",
-    "strength": "Light-Medium",
-    "note": "",
-    "method": "Build",
-    "step": "[\"杯中加入冰塊\",\"倒入龍舌蘭\",\"加入葡萄柚汽水與萊姆汁\",\"輕輕攪拌\"]",
-    "image_url": "/notion-images/cocktails/La_Paloma.png",
-    "glass_type": "Highball",
-    "published": false,
-    "ingredients": []
+    "published": true,
+    "ingredients": [
+      {
+        "name": "Bourbon",
+        "quantity": 60,
+        "unit": "ml",
+        "type": "base wine"
+      },
+      {
+        "name": "Allspice Dram",
+        "quantity": 10,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Lime Juice",
+        "quantity": 20,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Simple Syrup",
+        "quantity": 15,
+        "unit": "ml",
+        "type": "ingredients"
+      }
+    ]
   },
   {
     "name": "Angel Face",
@@ -2882,8 +3790,27 @@
     "step": "[\"將琴酒、蘋果白蘭地與杏桃白蘭地加入雪克杯\",\"加入冰塊搖盪\",\"過濾倒入冰鎮杯中\"]",
     "image_url": "/notion-images/cocktails/Angel_Face.png",
     "glass_type": "Coupe",
-    "published": false,
-    "ingredients": []
+    "published": true,
+    "ingredients": [
+      {
+        "name": "Apple Brandy",
+        "quantity": 30,
+        "unit": "ml",
+        "type": "base wine"
+      },
+      {
+        "name": "Apricot Brandy",
+        "quantity": 30,
+        "unit": "ml",
+        "type": "base wine"
+      },
+      {
+        "name": "Gin",
+        "quantity": 30,
+        "unit": "ml",
+        "type": "base wine"
+      }
+    ]
   },
   {
     "name": "Remember the Maine",
@@ -2894,8 +3821,33 @@
     "step": "[\"將黑麥威士忌、甜苦艾酒與櫻桃利口酒加入攪拌杯\",\"加入冰塊攪拌\",\"過濾倒入冰鎮杯中\"]",
     "image_url": "/notion-images/cocktails/Remember_the_Maine.png",
     "glass_type": "Coupe",
-    "published": false,
-    "ingredients": []
+    "published": true,
+    "ingredients": [
+      {
+        "name": "Rye Whiskey",
+        "quantity": 60,
+        "unit": "ml",
+        "type": "base wine"
+      },
+      {
+        "name": "Absinthe",
+        "quantity": 0,
+        "unit": "rinse",
+        "type": "ingredients"
+      },
+      {
+        "name": "Cherry Liqueur",
+        "quantity": 10,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Sweet Vermouth",
+        "quantity": 15,
+        "unit": "ml",
+        "type": "ingredients"
+      }
+    ]
   },
   {
     "name": "French Martini",
@@ -2906,8 +3858,27 @@
     "step": "[\"將伏特加、覆盆子利口酒與鳳梨汁加入雪克杯\",\"加入冰塊搖盪\",\"過濾倒入冰鎮杯中\"]",
     "image_url": "/notion-images/cocktails/French_Martini.png",
     "glass_type": "Martini",
-    "published": false,
-    "ingredients": []
+    "published": true,
+    "ingredients": [
+      {
+        "name": "Vodka",
+        "quantity": 45,
+        "unit": "ml",
+        "type": "base wine"
+      },
+      {
+        "name": "Chambord",
+        "quantity": 15,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Pineapple Juice",
+        "quantity": 45,
+        "unit": "ml",
+        "type": "ingredients"
+      }
+    ]
   },
   {
     "name": "Gimlet",
@@ -2918,8 +3889,27 @@
     "step": "[\"將琴酒與萊姆汁加入雪克杯\",\"加入冰塊充分搖盪\",\"過濾倒入冰鎮杯中\"]",
     "image_url": "/notion-images/cocktails/Gimlet.png",
     "glass_type": "Coupe",
-    "published": false,
-    "ingredients": []
+    "published": true,
+    "ingredients": [
+      {
+        "name": "Gin",
+        "quantity": 60,
+        "unit": "ml",
+        "type": "base wine"
+      },
+      {
+        "name": "Lime Juice",
+        "quantity": 20,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Simple Syrup",
+        "quantity": 10,
+        "unit": "ml",
+        "type": "ingredients"
+      }
+    ]
   },
   {
     "name": "Martinez",
@@ -2930,8 +3920,33 @@
     "step": "[\"將老湯姆琴酒與甜苦艾酒加入攪拌杯\",\"加入冰塊攪拌\",\"過濾倒入冰鎮杯中\"]",
     "image_url": "/notion-images/cocktails/Martinez.png",
     "glass_type": "Coupe",
-    "published": false,
-    "ingredients": []
+    "published": true,
+    "ingredients": [
+      {
+        "name": "Old Tom Gin",
+        "quantity": 45,
+        "unit": "ml",
+        "type": "base wine"
+      },
+      {
+        "name": "Maraschino",
+        "quantity": 5,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Orange Bitters",
+        "quantity": 1,
+        "unit": "dash",
+        "type": "ingredients"
+      },
+      {
+        "name": "Sweet Vermouth",
+        "quantity": 45,
+        "unit": "ml",
+        "type": "ingredients"
+      }
+    ]
   },
   {
     "name": "Harvey Wallbanger",
@@ -2942,8 +3957,27 @@
     "step": "[\"高球杯中加入冰塊\",\"倒入伏特加與柳橙汁\",\"緩緩加入加利安奴利口酒\",\"輕輕攪拌\"]",
     "image_url": "/notion-images/cocktails/Harvey_Wallbanger.png",
     "glass_type": "Highball",
-    "published": false,
-    "ingredients": []
+    "published": true,
+    "ingredients": [
+      {
+        "name": "Vodka",
+        "quantity": 45,
+        "unit": "ml",
+        "type": "base wine"
+      },
+      {
+        "name": "Galliano",
+        "quantity": 15,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Orange Juice",
+        "quantity": 90,
+        "unit": "ml",
+        "type": "ingredients"
+      }
+    ]
   },
   {
     "name": "White Lady",
@@ -2954,8 +3988,27 @@
     "step": "[\"將琴酒、橙酒與檸檬汁加入雪克杯\",\"加入冰塊搖盪\",\"過濾倒入冰鎮杯中\"]",
     "image_url": "/notion-images/cocktails/White_Lady.png",
     "glass_type": "Coupe",
-    "published": false,
-    "ingredients": []
+    "published": true,
+    "ingredients": [
+      {
+        "name": "Gin",
+        "quantity": 45,
+        "unit": "ml",
+        "type": "base wine"
+      },
+      {
+        "name": "Lemon Juice",
+        "quantity": 20,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Triple Sec",
+        "quantity": 20,
+        "unit": "ml",
+        "type": "ingredients"
+      }
+    ]
   },
   {
     "name": "Golden Dream",
@@ -2966,8 +4019,33 @@
     "step": "[\"將橙酒、草本利口酒與鮮奶油加入雪克杯\",\"加入冰塊搖盪\",\"過濾倒入冰鎮杯中\"]",
     "image_url": "/notion-images/cocktails/Golden_Dream.png",
     "glass_type": "Coupe",
-    "published": false,
-    "ingredients": []
+    "published": true,
+    "ingredients": [
+      {
+        "name": "Galliano",
+        "quantity": 30,
+        "unit": "ml",
+        "type": "base wine"
+      },
+      {
+        "name": "Triple Sec",
+        "quantity": 30,
+        "unit": "ml",
+        "type": "base wine"
+      },
+      {
+        "name": "Cream",
+        "quantity": 20,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Orange Juice",
+        "quantity": 20,
+        "unit": "ml",
+        "type": "ingredients"
+      }
+    ]
   },
   {
     "name": "Lucien Gaudin",
@@ -2978,8 +4056,33 @@
     "step": "[\"將琴酒、金巴利、橙酒與乾苦艾酒加入攪拌杯\",\"加入冰塊攪拌\",\"過濾倒入冰鎮杯中\"]",
     "image_url": "/notion-images/cocktails/Lucien_Gaudin.png",
     "glass_type": "Coupe",
-    "published": false,
-    "ingredients": []
+    "published": true,
+    "ingredients": [
+      {
+        "name": "Gin",
+        "quantity": 30,
+        "unit": "ml",
+        "type": "base wine"
+      },
+      {
+        "name": "Campari",
+        "quantity": 15,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Dry Vermouth",
+        "quantity": 15,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Triple Sec",
+        "quantity": 15,
+        "unit": "ml",
+        "type": "ingredients"
+      }
+    ]
   },
   {
     "name": "Lemon Drop Martini",
@@ -2990,8 +4093,33 @@
     "step": "[\"將伏特加、檸檬汁與糖漿加入雪克杯\",\"加入冰塊充分搖盪\",\"過濾倒入糖邊的 Martini 杯中\"]",
     "image_url": "/notion-images/cocktails/Lemon_Drop_Martini.png",
     "glass_type": "Martini",
-    "published": false,
-    "ingredients": []
+    "published": true,
+    "ingredients": [
+      {
+        "name": "Vodka",
+        "quantity": 45,
+        "unit": "ml",
+        "type": "base wine"
+      },
+      {
+        "name": "Lemon Juice",
+        "quantity": 15,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Triple Sec",
+        "quantity": 15,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Sugar Rim",
+        "quantity": 1,
+        "unit": "coated glass",
+        "type": "garnish"
+      }
+    ]
   },
   {
     "name": "Casino",
@@ -3002,7 +4130,32 @@
     "step": "[\"將琴酒、櫻桃利口酒、橙味苦精與檸檬汁加入雪克杯\",\"加入冰塊搖盪均勻\",\"過濾倒入冰鎮杯中\"]",
     "image_url": "/notion-images/cocktails/Casino.png",
     "glass_type": "Coupe",
-    "published": false,
-    "ingredients": []
+    "published": true,
+    "ingredients": [
+      {
+        "name": "Gin",
+        "quantity": 45,
+        "unit": "ml",
+        "type": "base wine"
+      },
+      {
+        "name": "Lemon Juice",
+        "quantity": 15,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Maraschino",
+        "quantity": 10,
+        "unit": "ml",
+        "type": "ingredients"
+      },
+      {
+        "name": "Orange Bitters",
+        "quantity": 1,
+        "unit": "dash",
+        "type": "ingredients"
+      }
+    ]
   }
 ]
