@@ -90,6 +90,21 @@ function getArticlePath(article: Article): string {
   return buildArticlePathFromValue(fallbackSlug) || '/articles';
 }
 
+function upsertHeadMeta(
+  selector: string,
+  attributeName: 'name' | 'property',
+  attributeValue: string,
+  content: string,
+) {
+  let meta = document.head.querySelector<HTMLMetaElement>(selector);
+  if (!meta) {
+    meta = document.createElement('meta');
+    meta.setAttribute(attributeName, attributeValue);
+    document.head.appendChild(meta);
+  }
+  meta.setAttribute('content', content);
+}
+
 const BASE_SPIRIT_ALIASES: Record<string, string[]> = {
   gin: ['gin'],
   whisky: ['whisky', 'whiskey', 'bourbon', 'scotch', 'rye'],
@@ -325,6 +340,50 @@ function App() {
       window.removeEventListener('click', handleWindowClick);
     };
   }, [showMenu]);
+
+  useEffect(() => {
+    const defaultTitle = 'dashool';
+    const defaultDescription = 'Dashool cocktail guide and article library.';
+
+    const title = selectedArticle?.meta_title?.trim() || selectedArticle?.title || defaultTitle;
+    const description =
+      selectedArticle?.meta_description?.trim() || defaultDescription;
+    const shareImage = selectedArticle?.cover
+      ? `${window.location.origin}${selectedArticle.cover}`
+      : '';
+    const canonicalUrl = `${window.location.origin}${currentPath}`;
+
+    document.title = title;
+    upsertHeadMeta('meta[name="description"]', 'name', 'description', description);
+    upsertHeadMeta('meta[property="og:title"]', 'property', 'og:title', title);
+    upsertHeadMeta(
+      'meta[property="og:description"]',
+      'property',
+      'og:description',
+      description,
+    );
+    upsertHeadMeta('meta[property="og:url"]', 'property', 'og:url', canonicalUrl);
+    upsertHeadMeta('meta[name="twitter:title"]', 'name', 'twitter:title', title);
+    upsertHeadMeta(
+      'meta[name="twitter:description"]',
+      'name',
+      'twitter:description',
+      description,
+    );
+
+    upsertHeadMeta(
+      'meta[property="og:image"]',
+      'property',
+      'og:image',
+      shareImage,
+    );
+    upsertHeadMeta(
+      'meta[name="twitter:image"]',
+      'name',
+      'twitter:image',
+      shareImage,
+    );
+  }, [currentPath, selectedArticle]);
 
   useEffect(() => {
     if (!session) {

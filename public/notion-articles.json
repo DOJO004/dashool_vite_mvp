@@ -2528,7 +2528,7 @@
     "id": "311dcb91-e7c5-809f-aa05-cf7ebd2696ad",
     "title": "Negroni 比例解析：為什麼 1:1:1 有時候會太苦？",
     "cover": "/notion-images/articles/311dcb91e7c5809faa05cf7ebd2696ad_cover.png",
-    "category": "Curated Lists",
+    "category": "Ratio Analysis",
     "published": true,
     "slug": "/ratio/negroni-ratio-1-1-1",
     "reading_time": "5 min",
@@ -8690,14 +8690,3672 @@
   },
   {
     "id": "311dcb91-e7c5-80f0-a197-e3531aa121c8",
-    "title": "Daiquiri 比例",
-    "cover": null,
-    "category": null,
-    "published": false,
-    "slug": null,
-    "reading_time": null,
-    "meta_title": "Daiquiri 比例",
-    "meta_description": "",
-    "content": []
+    "title": "Daiquiri 比例解析：為什麼 2:1:1 才是酸甜平衡？",
+    "cover": "/notion-images/articles/311dcb91e7c580f0a197e3531aa121c8_cover.png",
+    "category": "Ratio Analysis",
+    "published": true,
+    "slug": "/ratio/daiquiri-ratio",
+    "reading_time": "5 min",
+    "meta_title": "Daiquiri 比例解析：為什麼 2:1:1 才是酸甜平衡？",
+    "meta_description": "Daiquiri 比例為什麼是 2:1:1？本篇解析 Rum、Lime、Sugar 的酸甜平衡結構，以及為什麼有時候做出來會太酸或太甜，帶你理解這杯經典調酒的真正邏輯。",
+    "content": [
+      {
+        "id": "31ddcb91-e7c5-80bc-aeb5-f9cef09649eb",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "很多人第一次做 Daiquiri，都會記住一個比例：",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-801d-8d74-f77cab6b7af6",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "2 : 1 : 1",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-80fe-81a1-c66874dbe571",
+        "type": "bulleted_list_item",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "Rum",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-8057-af5d-cfe861cd16b3",
+        "type": "bulleted_list_item",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "Lime",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-8066-a607-c9a70f630bf3",
+        "type": "bulleted_list_item",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "Sugar",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-806c-acc4-cbf2c48dcd97",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "看起來非常簡單。",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-80ca-a3f7-e10bbd3530f2",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-80b6-878c-fd6f836ea677",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "但實際做的時候，常常會遇到問題：",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-804e-8bdb-d7281e3b1701",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "太酸。",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-80c7-9797-e15c08cb0b1d",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "太甜。",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-802d-863b-fe35fb400dc8",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "或者味道很空。",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-80d4-bbec-dcc3ad812c61",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-804f-acce-e0206e782c0c",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "問題通常不是比例。",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-8000-a6bf-d5e5ab690222",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "而是酸與糖的平衡。",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-800d-9e26-c65973c5e37a",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-80e8-8ea2-e9131be9caf8",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "這篇不只講 Daiquiri 的比例，",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-8013-8942-f2bb1164c8fc",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "我們會一起拆解它背後的結構。",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-803b-87ed-d58a49cc0d52",
+        "type": "divider",
+        "has_children": false,
+        "data": {
+          "rich_text": [],
+          "color": null,
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-804e-83aa-ce2aaeb35fc1",
+        "type": "heading_2",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "Daiquiri 的由來",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-8016-8530-fd36bc8d6975",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "Daiquiri 誕生於古巴。",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-8009-bca4-ef934a6eb7e1",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "據說在 19 世紀末，美國工程師 Jennings Cox 在古巴工作時，將當地常見的材料混在一起：",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-804a-bb24-de43f4b85077",
+        "type": "bulleted_list_item",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "Rum",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-80f3-9ca9-ec54cb6a190e",
+        "type": "bulleted_list_item",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "Lime",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-8043-a04a-d5b692d4a9ea",
+        "type": "bulleted_list_item",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "Sugar",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-80db-822d-fc440c8c316d",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "這個簡單的組合，後來成為經典調酒。",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-808b-80fb-d6d2c071d930",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-8031-8454-d0ed991dc30b",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "更重要的是，它形成了一個經典公式：",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-8055-9b9f-fdebb4916e55",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "烈酒 + 酸 + 甜",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-803c-a311-e3efcf4950bb",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "許多後來的調酒，其實都延伸自這個結構。",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-8005-9163-eb2a51d60f8a",
+        "type": "divider",
+        "has_children": false,
+        "data": {
+          "rich_text": [],
+          "color": null,
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-8091-90e0-c42b46722583",
+        "type": "heading_2",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "Daiquiri 經典比例",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-8086-ae66-e91f12c893f4",
+        "type": "image",
+        "has_children": false,
+        "data": {
+          "image": {
+            "type": "file",
+            "url": "/notion-images/articles/311dcb91e7c580f0a197e3531aa121c8_image1.png"
+          },
+          "caption": [],
+          "rich_text": []
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-80ba-9dc7-f8e47bee74e6",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "標準比例為：",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-8034-9f8e-fb0d47cbc905",
+        "type": "bulleted_list_item",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "60 ml White Rum",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-800f-9f68-fa91e32dd279",
+        "type": "bulleted_list_item",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "30 ml Lime Juice",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-801e-9011-f661f7199636",
+        "type": "bulleted_list_item",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "15 ml Sugar Syrup",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-80aa-bc63-d8ee2e6d8d8c",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "將材料與冰塊一起搖盪，",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-8024-936e-d905e6bb5c34",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "過濾後倒入雞尾酒杯。",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-8091-80e1-d0d2b3447f9d",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "這就是最經典的 Daiquiri。",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-80f3-b096-c35efeac0470",
+        "type": "divider",
+        "has_children": false,
+        "data": {
+          "rich_text": [],
+          "color": null,
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-80b2-af39-c75e924f7f21",
+        "type": "heading_2",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "為什麼是 2:1:1？",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-8005-b982-e54858b733b9",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "Daiquiri 是一杯「酸甜平衡型」調酒。",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-8024-988e-c2d3f19bd98c",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "三個元素各自扮演不同角色：",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-802f-bdbf-f8b913a087f3",
+        "type": "bulleted_list_item",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "Rum → 酒體與香氣",
+              "href": null,
+              "annotations": {
+                "bold": true,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-80e6-9198-fe683ed6e954",
+        "type": "bulleted_list_item",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "Lime → 酸度結構",
+              "href": null,
+              "annotations": {
+                "bold": true,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-8099-8240-de129da6c2e4",
+        "type": "bulleted_list_item",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "Sugar → 平衡與口感",
+              "href": null,
+              "annotations": {
+                "bold": true,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-80b0-b3c2-c97fbf389c73",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "酸與甜的比例，決定了整杯酒的風味。",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-80f4-9291-ec381e2570ac",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-807c-8a0a-d09b139927e2",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "如果糖太少：",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-800a-b2c7-c865e551c5de",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "→ 酸味會變得尖銳。",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-80b9-b788-eee059ecfe9d",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-8044-bcde-cf16f7439b51",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "如果糖太多：",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-808a-912b-e7a576099c14",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "→ 酒會變得厚重、失去清爽感。",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-8042-89e7-f6ba009c1eb7",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-80e7-bfd2-ec30b9c647d9",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "真正好的 Daiquiri，",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-8002-b43f-c878d58837e4",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "酸會先出現，",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-80b8-9103-e658c991b82f",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "甜在後面接住。",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-80db-b2c2-c2f3c2dc1d07",
+        "type": "divider",
+        "has_children": false,
+        "data": {
+          "rich_text": [],
+          "color": null,
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-808e-bd7c-fe5a487db41b",
+        "type": "heading_2",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "常見錯誤比例",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-80c6-b483-dcb07805fbcc",
+        "type": "heading_3",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "太酸版本",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-805a-b1a9-e11e6bc5cd19",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "60 ml Rum",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-80ea-aab1-fbe5cab3398c",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "30 ml Lime",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-80be-85d0-ee57008b000e",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "5 ml Syrup",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-800d-a9c4-fd11ecb262ff",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "酸味會被放大，",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-80c8-8615-d421a173a0b5",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "酒體顯得尖銳。",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-80a8-9a37-f853bdb4eff2",
+        "type": "divider",
+        "has_children": false,
+        "data": {
+          "rich_text": [],
+          "color": null,
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-8054-8b07-c077496bb6e5",
+        "type": "heading_3",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "太甜版本",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-8029-8c7c-cd02be161d34",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "60 ml Rum",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-8041-bc27-db0175ff33d5",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "30 ml Lime",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-80ed-b5db-fd44ff2726c7",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "25 ml Syrup",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-804c-afd1-dfec59eacc25",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "甜度過高，",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-801b-a063-cc34a75b0bc5",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "清爽感會消失。",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-8085-877d-fd0331657664",
+        "type": "divider",
+        "has_children": false,
+        "data": {
+          "rich_text": [],
+          "color": null,
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-80c7-b2ec-c086ed307c5a",
+        "type": "heading_3",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "平衡版本",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-80ba-9fd4-dd15a8bcc7e9",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "60 ml Rum",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-8065-9d1b-ff3985d78420",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "30 ml Lime",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-804a-93ea-fdac14928fb1",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "15 ml Syrup",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-80b0-af70-d8ddf7a6b48b",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "甜與酸互相支撐，",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-80d1-80fc-e694028d5ab4",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "酒體顯得乾淨俐落。",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-809b-8ab7-d3c5d4c93232",
+        "type": "divider",
+        "has_children": false,
+        "data": {
+          "rich_text": [],
+          "color": null,
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-808d-b499-ea338e1b4e89",
+        "type": "heading_2",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "為什麼酒吧做起來比較好喝？",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-804c-9919-e5e7aeb26da5",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "很多時候，差別在三件事：",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-804a-9bac-f6296e4275a3",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "檸檬汁的新鮮度",
+              "href": null,
+              "annotations": {
+                "bold": true,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-80b7-a044-cd9677c31191",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "新鮮 Lime 的酸度比較立體。",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-80ad-b98a-f47029ca56c9",
+        "type": "divider",
+        "has_children": false,
+        "data": {
+          "rich_text": [],
+          "color": null,
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-8063-945d-fc91f42598d3",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "糖漿濃度",
+              "href": null,
+              "annotations": {
+                "bold": true,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-80c2-82a3-f7c0c1bba5fa",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "不同糖漿濃度，甜度差異很大。",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-8051-8e12-d6b19ee0467a",
+        "type": "divider",
+        "has_children": false,
+        "data": {
+          "rich_text": [],
+          "color": null,
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-80cd-b3fe-e0da1de82d42",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "稀釋控制",
+              "href": null,
+              "annotations": {
+                "bold": true,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-80a2-b168-cd5c8636d83d",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "搖盪約 10–15 秒，",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-80de-b67c-d11f673b0263",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "會帶來適當的融水。",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-800c-bf3c-fc9062ec0ea8",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-80e2-b371-d02c30175738",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "如果稀釋不足：",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-8065-a2ea-cefc024f7bab",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "→ 酸會變得尖。",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-8097-ac42-d1989f6fde42",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-8005-bcd1-e4f00efdaeb1",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "如果稀釋過多：",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-8016-b4aa-d4c276e036f6",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "→ 酒會變得空。",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-8056-9bfb-d28a17610003",
+        "type": "divider",
+        "has_children": false,
+        "data": {
+          "rich_text": [],
+          "color": null,
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-80c8-819a-cca572678b6f",
+        "type": "heading_2",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "Rum 的選擇會影響比例",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-8059-a6df-c2e48e87b8d0",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "不同 Rum 風格，會影響平衡。",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-805f-9658-facfee6b809e",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-8078-b84e-c81da9820e3f",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "使用較清爽的白蘭姆：",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-80c4-b634-d7defe39573b",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "→ 可以維持標準比例。",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-8050-8bf0-f45b87f7cc30",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-80d2-83e6-e3905fc26381",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "如果是風味較重的 Rum：",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-804d-a345-c5ff29a1bdb4",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "→ 糖可以略微增加。",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-80e8-ac80-c4773b35582e",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-8039-b70b-c856df04c83c",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "比例不是死的。",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-80ba-a85a-fdc11dcd2cd6",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "它會跟基酒個性一起變化。",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-80bc-8574-e5eca7bbce6b",
+        "type": "divider",
+        "has_children": false,
+        "data": {
+          "rich_text": [],
+          "color": null,
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-8000-8165-fa701fd90617",
+        "type": "heading_2",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "糖的選擇，其實也會改變 Daiquiri 的風味 ",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-80ed-8202-d1aa0260577d",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "糖的種類，也會改變整杯酒的個性。",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-802b-ad08-d990cc306f7c",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "最常見的是 ",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            },
+            {
+              "plain_text": "白砂糖糖漿",
+              "href": null,
+              "annotations": {
+                "bold": true,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            },
+            {
+              "plain_text": "。",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-806b-8669-dae2e7c27cfc",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "它的風味乾淨，幾乎只提供甜度，不會影響 Rum 的香氣。",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-8003-a6f1-c4c89a1ec968",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "但如果換成不同的糖，整杯酒的感覺就會不一樣。",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-806c-a7c5-dab8a2cb455b",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-80ef-b505-da8c752a2c1d",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "例如在台灣常見的：",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-80df-a017-f90a9c5efde2",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "鸚鵡糖（純蔗糖）",
+              "href": null,
+              "annotations": {
+                "bold": true,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-8073-968e-fe348af9c93e",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "甜度乾淨，做出來的 Daiquiri 會比較清爽，",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-801f-87a9-ce5f4247d4f5",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "風味也比較俐落。",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-806a-88a2-c6f78c883ec3",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-8078-91a1-ff361713a717",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "三溫糖",
+              "href": null,
+              "annotations": {
+                "bold": true,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-8010-bd3f-e192f0c37392",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "帶有淡淡焦糖與糖蜜風味，",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-80ae-8cf0-f8b0c9bfb53d",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "會讓 Daiquiri 多一點厚度與溫暖感。",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-802f-b9c5-e8034cf96618",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-80c3-87e5-c6fc18816d81",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "比例沒有改變。",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-806f-ae8c-ef01a71cb639",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "但風味已經不同。",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-800b-b069-d61245e69214",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "同樣的 2:1:1，\n也可以有很多種表情。",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-800d-b708-db58a26cb3bd",
+        "type": "divider",
+        "has_children": false,
+        "data": {
+          "rich_text": [],
+          "color": null,
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-80ce-8ccf-c49acddfc6e6",
+        "type": "heading_2",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "誰會喜歡 Daiquiri？",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-809f-bc65-f5d9d67c99d8",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "如果你喜歡：",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-8053-a2bc-e1cf89216dae",
+        "type": "bulleted_list_item",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "清爽型調酒",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-8086-9945-e6aaf053a4a2",
+        "type": "bulleted_list_item",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "柑橘風味",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-802c-92a9-fc14c56502c0",
+        "type": "bulleted_list_item",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "酸甜平衡的酒",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-80c6-a532-f5f175f07a56",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-8038-a4fd-e646f3a3af3c",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "Daiquiri 很適合你。",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-800a-884a-d0ab6d7700ef",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-809d-9c85-dea303634116",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "它看起來簡單，",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-80ce-8dd0-c7aa8ecb4953",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "但其實非常考驗比例與技術。",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-8064-8698-f503aca80c3a",
+        "type": "divider",
+        "has_children": false,
+        "data": {
+          "rich_text": [],
+          "color": null,
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-8054-8abb-ff70e9b50a28",
+        "type": "heading_2",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "FAQ",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-800c-9582-c7601ee02d9a",
+        "type": "heading_3",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "Daiquiri 一定要 2:1:1 嗎？",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-80ed-aff9-f6622475f1f1",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "不一定。",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-80cd-a1ad-ebd609c8b3c7",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "但 2:1:1 是最穩定的起點。",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-8098-9ffa-d7e5732bc27d",
+        "type": "divider",
+        "has_children": false,
+        "data": {
+          "rich_text": [],
+          "color": null,
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-8039-9757-e9d3560c9a07",
+        "type": "heading_3",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "可以用檸檬嗎？",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-8084-919d-f9a92acb7735",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "可以，但風味會不同。",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-8065-a147-d7d82d050f61",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "Daiquiri 通常使用 Lime。",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-8054-8382-de1e7a456c92",
+        "type": "divider",
+        "has_children": false,
+        "data": {
+          "rich_text": [],
+          "color": null,
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-80bd-b0e9-eff212720351",
+        "type": "heading_3",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "為什麼我的 Daiquiri 很酸？",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-80ce-88ba-df0051f83ca6",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "通常是糖比例過低，",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-8068-af13-dac5a3878f25",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "或稀釋不足。",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-80ad-bcef-d9185cf7b7d4",
+        "type": "divider",
+        "has_children": false,
+        "data": {
+          "rich_text": [],
+          "color": null,
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-80fa-b3e5-f8abb6463e18",
+        "type": "heading_2",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "總結",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-8058-adfd-f857ed0081e7",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "Daiquiri 的比例很簡單。",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-80ca-8554-c16e53c90d75",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-80dd-9f55-cf489bec2646",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "真正難的是——",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-8033-9298-c068821e7ef8",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "讓酸與甜同時存在。",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-8004-b90c-dcdfd9187651",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-80cc-b19b-d53fe0d72226",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "酸先出現，",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-80f8-9ef3-fbf1d4fbb9b1",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "甜在後面接住。",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-8043-9799-de461655b470",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-8003-abdc-e455121281af",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "那種清爽、俐落的酸甜平衡，",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-80d2-9609-c2d1c21b6a17",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [
+            {
+              "plain_text": "就是我心中好喝的 Daiquiri。",
+              "href": null,
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              }
+            }
+          ],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      },
+      {
+        "id": "31ddcb91-e7c5-80e0-bc12-eedb77e0e43e",
+        "type": "paragraph",
+        "has_children": false,
+        "data": {
+          "rich_text": [],
+          "color": "default",
+          "checked": null,
+          "language": null
+        },
+        "children": []
+      }
+    ]
   }
 ]

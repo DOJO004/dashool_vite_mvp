@@ -103,6 +103,27 @@ export default function ArticleSheet({
       const text = item?.plain_text || '';
       if (!text) return null;
 
+      let content: ReactNode = text;
+      if (item.annotations?.code) {
+        content = (
+          <code className='rounded bg-white/10 px-1 py-0.5 font-mono text-[0.95em] text-[#f3d37a]'>
+            {content}
+          </code>
+        );
+      }
+      if (item.annotations?.bold) {
+        content = <strong className='font-semibold text-white'>{content}</strong>;
+      }
+      if (item.annotations?.italic) {
+        content = <em>{content}</em>;
+      }
+      if (item.annotations?.underline) {
+        content = <span className='underline underline-offset-2'>{content}</span>;
+      }
+      if (item.annotations?.strikethrough) {
+        content = <span className='line-through'>{content}</span>;
+      }
+
       if (item?.href) {
         return (
           <a
@@ -111,12 +132,12 @@ export default function ArticleSheet({
             target='_blank'
             rel='noreferrer noopener'
             className='text-[#d4a426] underline underline-offset-2 hover:text-[#e7bc53]'>
-            {text}
+            {content}
           </a>
         );
       }
 
-      return <span key={`rt-${index}`}>{text}</span>;
+      return <span key={`rt-${index}`}>{content}</span>;
     });
   }
 
@@ -359,7 +380,7 @@ export default function ArticleSheet({
                   <img
                     src={article.cover}
                     alt={article.title}
-                    className='h-52 w-full object-cover'
+                    className='aspect-video w-full object-cover'
                     loading='lazy'
                   />
                 </figure>
