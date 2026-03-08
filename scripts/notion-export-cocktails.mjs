@@ -8,6 +8,8 @@ const databaseId = process.env.NOTION_DATA_SOURCE_ID;
 const cocktailsTable = process.env.NOTION_COCKTAILS_TABLE;
 const ingredientsTable = process.env.NOTION_COCKTAIL_INGREDIENTS_TABLE;
 const ingredientsRelationField = process.env.NOTION_INGREDIENTS_RELATION_FIELD;
+const ingredientCocktailNameField =
+  process.env.NOTION_INGREDIENT_COCKTAIL_NAME_FIELD;
 const pageSize = Number(process.env.NOTION_PAGE_SIZE || 10);
 const localizeImages = process.env.NOTION_LOCALIZE_IMAGES !== 'false';
 const imageFetchTimeoutMs = Number(
@@ -211,7 +213,9 @@ async function queryAllPages(dataSourceId) {
 }
 
 function normalizeName(name) {
-  return name.trim().toLowerCase();
+  return String(name || '')
+    .trim()
+    .toLowerCase();
 }
 
 function looksLikeId(value) {
@@ -299,6 +303,94 @@ function buildIngredientIdsByCocktailFromIngredientRows(
   }
 
   return idsByCocktail;
+}
+
+function normalizeCocktailNameKey(value) {
+  return normalizeName(value).replace(/\s+/g, ' ');
+}
+
+function readTextList(value) {
+  if (typeof value === 'string') {
+    const trimmed = value.trim();
+    if (!trimmed) return [];
+    return trimmed
+      .split(/\r?\n|,|\/|;/)
+      .map((item) => item.trim())
+      .filter(Boolean);
+  }
+
+  if (Array.isArray(value)) {
+    return value
+      .flatMap((item) => {
+        if (typeof item === 'string') return readTextList(item);
+        if (item && typeof item === 'object' && typeof item.name === 'string') {
+          return readTextList(item.name);
+        }
+        return [];
+      })
+      .filter(Boolean);
+  }
+
+  return [];
+}
+
+function findIngredientCocktailNames(ingredientRow) {
+  const preferredFields = [
+    ingredientCocktailNameField,
+    'Cocktail Name',
+    'cocktail name',
+    'Cocktail',
+    'cocktail',
+  ].filter(Boolean);
+
+  for (const fieldName of preferredFields) {
+    const value = ingredientRow.properties?.[fieldName];
+    const names = readTextList(value);
+    if (names.length > 0) return names;
+  }
+
+  for (const [key, value] of Object.entries(ingredientRow.properties || {})) {
+    if (!normalizeName(key).includes('cocktail')) continue;
+    const names = readTextList(value);
+    if (names.length > 0) return names;
+  }
+
+  return [];
+}
+
+function buildIngredientIdsByCocktailNameFromIngredientRows(
+  ingredientRows,
+  cocktailRows,
+) {
+  const idsByCocktailName = new Map();
+  const cocktailIdsByName = new Map();
+
+  for (const cocktailRow of cocktailRows) {
+    const cocktailId = normalizeNotionId(cocktailRow.id);
+    const cocktailName = getField(cocktailRow.properties, ['Name', 'name'], '');
+    const key = normalizeCocktailNameKey(cocktailName);
+    if (!cocktailId || !key) continue;
+    cocktailIdsByName.set(key, cocktailId);
+  }
+
+  for (const ingredientRow of ingredientRows) {
+    const ingredientId = normalizeNotionId(ingredientRow.id);
+    if (!ingredientId) continue;
+
+    const cocktailNames = findIngredientCocktailNames(ingredientRow);
+    for (const cocktailName of cocktailNames) {
+      const cocktailId = cocktailIdsByName.get(
+        normalizeCocktailNameKey(cocktailName),
+      );
+      if (!cocktailId) continue;
+
+      const current = idsByCocktailName.get(cocktailId) || [];
+      current.push(ingredientId);
+      idsByCocktailName.set(cocktailId, current);
+    }
+  }
+
+  return idsByCocktailName;
 }
 
 function getField(properties, names, fallback = null) {
@@ -649,9 +741,12 @@ async function main() {
       ingredientRows,
       cocktailIdsSet,
     );
+  const ingredientIdsByCocktailName =
+    buildIngredientIdsByCocktailNameFromIngredientRows(ingredientRows, rows);
 
   let matchedByDirect = 0;
   let matchedByReverse = 0;
+  let matchedByCocktailName = 0;
 
   rows = rows.map((cocktailRow) => {
     const cocktailId = normalizeNotionId(cocktailRow.id);
@@ -662,9 +757,13 @@ async function main() {
     const ingredientIds =
       directIngredientIds.length > 0
         ? directIngredientIds
-        : reverseIngredientIdsByCocktail.get(cocktailId) || [];
+        : ingredientIdsByCocktailName.get(cocktailId) ||
+          reverseIngredientIdsByCocktail.get(cocktailId) ||
+          [];
     if (directIngredientIds.length > 0) {
       matchedByDirect += 1;
+    } else if ((ingredientIdsByCocktailName.get(cocktailId) || []).length > 0) {
+      matchedByCocktailName += 1;
     } else if (ingredientIds.length > 0) {
       matchedByReverse += 1;
     }
@@ -694,7 +793,7 @@ async function main() {
     `Exported ${localizedRows.length} cocktails from table "${cocktailsTable}" to ${cocktailsOutputPath}.`,
   );
   console.error(
-    `Ingredient match summary: direct=${matchedByDirect}, reverse=${matchedByReverse}, total=${localizedRows.length}.`,
+    `Ingredient match summary: direct=${matchedByDirect}, cocktail_name=${matchedByCocktailName}, reverse=${matchedByReverse}, total=${localizedRows.length}.`,
   );
 }
 
